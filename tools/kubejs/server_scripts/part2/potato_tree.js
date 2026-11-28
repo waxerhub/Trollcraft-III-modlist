@@ -307,9 +307,18 @@ function materialsOf(s) {
   } catch (e) { }
   return out
 }
+// Story weapons the material lock never holds (owner decision 2026-11-28): the Deepdelver's Maul (deepdelver_maul.js)
+// becomes a manyullyn, hepatizon and cobalt vein hammer at Level X, which would otherwise need Masterwork and Cobalt
+// Smithing. Only the real one: a copy (no longer the Maul's serial) is locked like any other hammer.
+function storyWeapon(s) {
+  const M = global.DeepdelverMaul
+  if (!M || typeof M.isRealMaul != 'function') return false
+  try { return !!M.isRealMaul(s) } catch (e) { return false }
+}
 // The node this item needs and the player lacks, or null.
 function gearLock(p, s) {
   if (!s || s.isEmpty()) return null
+  if (storyWeapon(s)) return null
   const id = String(s.id)
   if (GEAR_NODE[id] && !has(p, GEAR_NODE[id])) return GEAR_NODE[id]
   const mats = materialsOf(s)

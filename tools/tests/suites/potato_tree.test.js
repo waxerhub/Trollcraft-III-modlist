@@ -591,6 +591,24 @@ advance(45)
 ok('locked armour is taken off into the inventory', realSlots(bo)[39].isEmpty() && countOf(bo, 'twilightforest:fiery_helmet') == 1)
 setReal(bo, 38, stack('twilightforest:knightmetal_chestplate', 1)); advance(45)
 ok('... unlocked armour stays on', realSlots(bo)[38].id == 'twilightforest:knightmetal_chestplate')
+// The Deepdelver's Maul at Level X (deepdelver_maul.js): a manyullyn vein hammer that the material lock never holds
+// (owner decision 2026-11-28). Its script tells the real one from a copy by serial; here the real serial is 7.
+const HAMMER_MATS = ['tconstruct:manyullyn', 'tconstruct:hepatizon', 'tconstruct:cobalt', 'tconstruct:manyullyn']
+const maulAt10 = serial => stack('tconstruct:vein_hammer', 1, '{tic_materials:[' + HAMMER_MATS.map(m => '"' + m + '"').join(',') +
+  '],trollcraft:{maul:{serial:' + serial + ',grit:250000}}}')
+glob.DeepdelverMaul = { isRealMaul: s => !!(s && s.parsed && s.parsed.trollcraft && s.parsed.trollcraft.maul && s.parsed.trollcraft.maul.serial == 7) }
+bo.status = []
+putInHand(bo, tool('tconstruct:vein_hammer', HAMMER_MATS))
+ok('a manyullyn vein hammer without Masterwork: no breaking, no hitting', brk2(bo) && hit(bo) && /Masterwork needed/.test(statusOf(bo)), statusOf(bo))
+putInHand(bo, maulAt10(7))
+ok('the Deepdelver\'s Maul at Level X, the same hammer: breaks, hits and right-clicks without Masterwork', !brk2(bo) && !hit(bo) && !useItem(bo, bo.mainHandItem))
+putInHand(bo, maulAt10(6))
+ok('... a copy of it (an old serial) is locked like any hammer', brk2(bo) && hit(bo))
+glob.DeepdelverMaul = { isRealMaul: () => { throw new Error('not ready') } }
+putInHand(bo, maulAt10(7))
+ok('... and when the Maul script can\'t answer, or isn\'t installed, it is locked as before', brk2(bo) && (delete glob.DeepdelverMaul, brk2(bo)))
+putInHand(bo, EMPTY())
+advance(80)   // past the action bar's cooldown, so the next refusal's note shows
 
 // ----- placing and using -----
 bo.status = []

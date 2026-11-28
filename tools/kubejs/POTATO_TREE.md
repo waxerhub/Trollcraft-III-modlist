@@ -161,6 +161,7 @@ Every block and item id was checked against the mods' jars, including the AE2WTL
 Ops, creative and spectator players are exempt. A refusal shows "<Node> needed (/potatowar tree)" on the action bar, at most once every 3 seconds.
 - **Gear:**
   - **What's checked:** a Tinkers tool or armour piece lists its materials in NBT (`tic_materials`). If any material needs a node you don't have, the gear is locked. The Twilight Forest gear listed in a node is locked the same way.
+  - **Never locked: the Deepdelver's Maul** (owner decision 2026-11-28). At Level X it becomes a Manyullyn, Hepatizon and Cobalt vein hammer, which would otherwise need Masterwork (Tier 8) and Cobalt Smithing. Only the real one: the Maul's script (`global.DeepdelverMaul.isRealMaul`) checks its serial, so a copy is locked like any other hammer, and so is the hammer if that script isn't installed.
   - **Locked gear:**
     - won't break blocks or hurt anything;
     - can't be right-clicked (bows, crossbows, shields);

@@ -38,6 +38,7 @@ Forge-touched and Iron Blood are the same at every level.
   - Tinkers ignores vanilla enchantments, so its Efficiency and Fortune become Tinkers' own **Haste V** (+20 mining speed) and **Luck III** (Fortune III, plus Looting III).
   - It mines **whole ore veins**, and Tinkers makes it slower per block for that (×0.3 mining speed). It comes with Tinkers' **Pierce II** trait, which adds armour-piercing damage of its own.
   - Its durability starts fresh. At Level X, more Grit is only counted and the hammer is never rebuilt, so anything Tinkers does to it (repairs, new modifiers) stays.
+  - **The Potato War tree doesn't lock it** (Part II; owner decision 2026-11-28). The tree locks Tinkers gear by material, and these materials need Masterwork (Tier 8) and Cobalt Smithing, so until then the hammer broke nothing and hit nothing for a holder without those nodes. `part2/potato_tree.js` now lets the real Maul through (`isRealMaul`, by serial); copies stay locked.
 - **Below Level X** the pickaxe is rebuilt at each Grit gain, keeping its wear.
 
 ## Grit
@@ -179,3 +180,4 @@ It needs Tinkers' Construct for Level X.
   - how strong White-hot and the grudge bonus feel with the hook;
   - whether Tinkers' vein mining gives Grit (and Prospector) for every ore in a vein or only the first one broken (it depends on whether Tinkers fires a break event for each block);
   - the glow's look.
+- **The Potato War tree's exemption at Level X** (2026-11-28): checked by the tree's offline tests only. In game, the real hammer should break, hit and right-click for a holder without Masterwork; a copy shouldn't.

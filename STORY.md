@@ -419,8 +419,15 @@ Starts at Blood Pool Tier 12. **The twelfth seal isn't the end of Part II; it be
   - where the vessel is kept;
   - whether the puppet's decrees are op-run or scripted.
 
-**Parked for a later reveal: the Citadel and the Minister.** The Citadel doesn't exist yet (owner decision 2026-11-13), and nothing in the final act depends on it. The ideas so far:
+**Parked for a later reveal: the Citadel and the Minister.** The Citadel doesn't exist yet (owner decision 2026-11-13), and nothing in the final act depends on it. The Minister has begun to stir (below). The ideas so far:
 - **The Citadel:** the old Ministry HQ, floating in the void behind the Bureaucratic Barrier. Players bridge or fly to it (a WorldEdit schematic).
+- **The Minister is waking** (owner, from 27 November 2026): the first signs of him in Part II, op-run messages from the console (no script), each to everyone and so to Discord.
+  - **The first sign** (27 November): a red `[MINISTRY EMERGENCY BROADCAST]` saying the Minister's beloved pet has been attacked and its house assaulted and looted, "down to the last treat", and that all citizens are suspects. It ends: *"Somewhere, the Minister is waking up."* With it (optional): a full-screen "THE MINISTER / is waking up" and a low dragon growl.
+  - **The second sign** (28 November): unsigned, with no broadcast header. The wind dies and every torch in the world burns low; in an office no one has found, a stamp comes down on an empty page, again and again. It ends in dark red between scrambled characters: *"The Minister is stirring again."* With it (optional): three heavy anvil thuds for the stamps.
+  - **The third sign** (28 November): unsigned, in the same style. The stamping stops, and in the silence a fork scrapes across an empty plate, again and again, harder. It ends: *"The Minister is hungry."* With it (optional): a slow, deep chewing sound.
+  - **The fourth sign** (28 November): unsigned. The scraping stops; a napkin is folded very neatly, a chair slides back from a long table, and a pen is uncapped. It ends: *"The Minister has supped."* With it (optional): a low burp.
+  - **The fifth sign** (28 November): the pen writes one name at the top of a fresh page, underlined twice: **WITNESS: GorukTheDwarf** (Goruk_LoHaus, his name in blue, as his nickname). It ends: *"The Minister licks his lips."* With it (optional): a pen-scribbling sound for everyone, and "You feel watched." to Goruk alone.
+  - *TBD:* what the pet is and its name, where its house was, who attacked it, and what his waking leads to.
 - **The Minister:** a troll war with phases.
   - **The Minister's tricks:** fake deaths ("he's dead!" … "Phase 2"), hotbar swaps, a Cursed Food buffet, a decoy Minister, and a paperwork phase.
   - **The players' weapon:** trolls landed on him do real damage.
@@ -489,6 +496,7 @@ Starts at Blood Pool Tier 12. **The twelfth seal isn't the end of Part II; it be
   - where the vessel is kept;
   - whether the puppet's decrees are op-run or scripted.
 - **The Castellan:** her loyalty stays unconfirmed, unless she wants a story arc later (e.g. a double-agent turn in Act III, the Seizure).
+- **The Minister's waking** (signs on 2026-11-27 and 2026-11-28): the pet and its name, where its house was, who attacked it, what he hungers for, what Goruk witnessed and what the Minister wants with him, and what comes next (his reveal is still parked, with the Citadel).
 - **Part II tiers:** decided (see BLOOD_POOL.md). Still to check on the server: Thermal's machine-frame recipes in JEI, the AlmostUnified config, and a Dragon Heart drop before Tier 10.
 - **The Potato War:**
   - tune the rank thresholds and the black market locks after a week of Part II;

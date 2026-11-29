@@ -3,6 +3,8 @@
 // other mods' weapons at 7 a hit), so the danger is sized to Blue Skies' own gear and the pay to what players chase.
 //  - Tougher monsters: every Blue Skies monster that comes into either dimension gets more health, harder hits, a little
 //    more speed and a longer sight range (TOUGHER). The bosses and what they summon are left as Blue Skies made them.
+//    Their melee goes through their attack damage; their spit, other projectiles and special attacks are raised
+//    (OTHER_DAMAGE) through startup_scripts/harsh_skies_hooks.js, which needs a restart to go in.
 //  - Packs: Blue Skies' monsters pass only 1 spawn try in 150 on the surface (1 in 50 in caves below sea level), built
 //    into the mod, so they're rare. Every PACK_SECONDS a small pack of the biome's own monsters comes in behind each
 //    survival player there, up to PACK_CAP nearby. Never within PEARL_RADIUS of a Warding Pearl, in a Blue Skies dungeon,
@@ -34,6 +36,11 @@ const DIM_NAMES = { 'blue_skies:everbright': 'the Everbright', 'blue_skies:everd
 
 // Every Blue Skies monster in those dimensions: multipliers on its own base values, and the least sight range in blocks.
 const TOUGHER = { health: 2.0, damage: 1.5, speed: 1.15, followRange: 32 }
+// Every other way a toughened monster deals damage, which its attack damage doesn't reach (a Venom Spider's spit and other
+// projectiles, special attacks): multiplied by this, before armour, through startup_scripts/harsh_skies_hooks.js. Its
+// ordinary melee hit is left alone, since TOUGHER.damage (and an Elite's Strength) already raised it. Elites get more
+// here because Strength doesn't reach projectiles.
+const OTHER_DAMAGE = { ordinary: 1.5, elite: 2.0 }
 // Elites: their health instead of TOUGHER's (damage and speed as above, plus the effects), and knockback resistance.
 const ELITE_CHANCE = 0.1                 // of each monster in a pack
 const ELITE = { health: 4.0, knockbackResistance: 0.6, prefix: 'Elite ', nameColor: 'gold',
@@ -313,6 +320,18 @@ function toughen(e, elite) {
   if (elite) scaleBase(e, 'KNOCKBACK_RESISTANCE', 1, ELITE.knockbackResistance)
   try { e.setHealth(e.getMaxHealth()) } catch (err) { }
   e.addTag(TAG_TOUGH)
+}
+// The damage hook's question (startup_scripts/harsh_skies_hooks.js, Forge's LivingHurtEvent): what a hit by a toughened
+// monster becomes, or null to leave it. Toughened monsters keep this even while the system is off, as they keep the rest.
+function hurtAmount(target, source, amount) {
+  const a = killerOf(source)
+  if (!a || !hasTag(a, TAG_TOUGH)) return null
+  let d = null
+  try { d = typeof source.getImmediate == 'function' ? source.getImmediate() : source.getDirectEntity() } catch (err) { }
+  let melee = false
+  try { melee = !!d && uuidOf(d) == uuidOf(a) && damageType(source) == 'mob' } catch (err) { }
+  if (melee) return null
+  return Number(amount) * (hasTag(a, TAG_ELITE) ? OTHER_DAMAGE.elite : OTHER_DAMAGE.ordinary)
 }
 function trackBoss(e) { S.bosses[uuidOf(e)] = e }
 function nearBoss(e) {
@@ -788,7 +807,9 @@ ServerEvents.commandRegistry(event => {
       reply(ctx, 'Conquerors: ' + (conq.length ? conq.join(', ') : 'none yet') + '.')
       let t = 0
       try { t = Number(server.getAverageTickTime()) } catch (e) { }
-      reply(ctx, 'Ticks: ' + Math.round(t * 10) / 10 + ' ms (packs wait above ' + PACK_MAX_TICK_MS + '). Warding Pearls ' + (PearlKey ? 'are' : 'are NOT') + ' respected.')
+      reply(ctx, 'Ticks: ' + Math.round(t * 10) / 10 + ' ms (packs wait above ' + PACK_MAX_TICK_MS + '). Warding Pearls ' + (PearlKey ? 'are' : 'are NOT') + ' respected. ' +
+        (global.harshSkiesHooksInstalled ? 'Ranged and special attacks: x' + OTHER_DAMAGE.ordinary + ' (Elites x' + OTHER_DAMAGE.elite + ').' :
+          'Ranged and special attacks are NOT raised: startup_scripts/harsh_skies_hooks.js isn\'t installed (it needs a restart).'))
       return 1
     })))
     .then(Commands.literal('on').requires(op).executes(setOn(true)))
@@ -810,6 +831,8 @@ ServerEvents.commandRegistry(event => {
 global.HarshSkies = {
   // For the Anamian Axe and the Deepdelver's Maul: does this Blue Skies boss's death pay? (See bossPays above.)
   bossPays: e => bossPays(e),
+  // For startup_scripts/harsh_skies_hooks.js: a hit's new amount, or null (see hurtAmount above).
+  hurtAmount: (target, source, amount) => hurtAmount(target, source, amount),
   bosses: BOSSES,
   enabled: () => db().enabled,
   conquered: u => { const c = db().conquest[String(u).toLowerCase()]; return !!(c && c.granted) },

@@ -24,6 +24,10 @@ and the pay is in what mid-game players chase. Details: `research/dimensions/BLU
   - `economy/black_market.js` (`global.Economy`): Hush Coins for Elites, and its AFK check for the packs.
   - `startup_scripts/potato_press.js` for the Enchanted Potato item, and Farmer's Delight for potato crates. Without an
     item, none is dropped and the log says so once.
+- `tools/kubejs/startup_scripts/harsh_skies_hooks.js` → `<server>/kubejs/startup_scripts/` (server only), then **restart**
+  the server (`/reload` doesn't load startup scripts). It raises the monsters' ranged and special attacks (see "Tougher
+  monsters"); without it, only their melee is raised, and `/harshskies status` says so. It only hands Forge's damage event
+  to the server script, so the rules stay reloadable.
 - `anamian_axe.js` and `deepdelver_maul.js` (changed with it): the four bosses are in `BOSS_SOULS` and `BOSS_GRIT`, and
   each asks `global.HarshSkies.bossPays` before counting one as a boss (see "Once a dungeon").
 - Tests: `tools/tests/suites/harsh_skies.test.js`, and new checks in `anamian_axe.test.js` and `deepdelver_maul.test.js`.
@@ -38,10 +42,22 @@ The changes are to its base values, which are saved with the creature.
 |---|---|---|
 | Health | ×2 | ×4 |
 | Damage (melee) | ×1.5 | ×1.5, plus Strength I |
+| Damage (spit, other projectiles, special attacks; needs the hook) | ×1.5 | ×2 |
 | Speed (walking and flying) | ×1.15 | ×1.15, plus Speed I |
 | Sight range | at least 32 blocks | at least 32 blocks |
 | Knockback resistance | own | at least 0.6 |
 | Look | own | named "Elite …" in gold, glowing |
+
+How the damage is raised:
+- **Melee** uses the monster's attack damage, which is raised as it arrives. An Elite's Strength I adds 3 more.
+- **Everything else** a toughened monster deals goes through the hook, before armour. That covers a Venom Spider's spit
+  (a fixed 3, so 4.5, or 6 from an Elite), other projectiles, and special attacks of other damage types.
+- **No doubling:** the hook leaves alone the one kind of hit the attack damage already covers, a monster's own hit with
+  the ordinary mob damage type.
+- Toughened monsters keep all of this while the system is off.
+- **Blue Skies' own cap:** in its dimensions, any indirect hit (a projectile, or anything with a separate shooter) is held
+  to 5 after armour, whoever made it. So an Elite's spit (6) lands at 5 against an unarmoured target; armour usually
+  brings it under 5 anyway. Direct special attacks aren't capped.
 
 Left as Blue Skies made them: the four bosses, their summons (Artificial Golems, Nested Spiders, the Starlit Crusher's
 roots, walls and leaves), and anything that comes in within 48 blocks of a living boss (the Crusher's Spewters and owls).
@@ -146,7 +162,7 @@ own gear works at full strength in both dimensions, and everyone online is told.
 
 ## Settings (top of `harsh_skies.js`)
 
-- `TOUGHER`, `ELITE`, `ELITE_CHANCE`, `MINIONS`, `BOSS_RADIUS`.
+- `TOUGHER`, `OTHER_DAMAGE` (ranged and special attacks), `ELITE`, `ELITE_CHANCE`, `MINIONS`, `BOSS_RADIUS`.
 - Packs: `PACK_SECONDS`, `PACK_JITTER`, `PACK_SIZE`, `PACK_CAP`, `PACK_COUNT_RADIUS`, `PACK_DISTANCE`, `PACK_SPREAD`,
   `PACK_GAP`, `PACK_TRIES`, `PACK_MAX_TICK_MS`, `PEARL_RADIUS`, `CHECK_TICKS`, and `BIOME_PACKS` / `DIM_PACKS` (what
   comes where).
@@ -227,6 +243,16 @@ in the server's player list.
 - **Packs left behind:** packs a player outruns stay where they came, beyond the monsters' 32-block sight, and despawn
   once the player is far enough away.
 - **Ticks:** 11 to 13 ms with one player and packs around.
+
+**The ranged-damage hook** (after a restart, 28 November 2026; the server's `/damage` command hit fresh 10-health pigs):
+- The hook loaded (6 of 6 startup scripts, 0 errors), and `/harshskies status` reported it.
+- A 2-damage projectile from a toughened Venom Spider (a real `blue_skies:venom_spit` as the projectile) did 3; from an
+  Elite it did 4.
+- The spider's own direct magic hit of 4 did 6.
+- Its ordinary melee hit of 4 did 4, so melee isn't doubled.
+- A projectile from something untoughened was untouched.
+- Larger indirect hits (4 boosted to 6 or 8) landed at 5: that's Blue Skies' own cap on indirect hits in its dimensions,
+  and a plain 6-damage projectile was cut to 5 the same way.
 
 ## What couldn't be verified
 

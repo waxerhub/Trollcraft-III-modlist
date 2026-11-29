@@ -528,4 +528,43 @@ W.spawn('blue_skies:polargeist', EB, 0, 0)
 ok('unreadable saved data: a copy is kept and it starts afresh', Object.keys(W.persistent).some(k => /^harsh_skies_unreadable_/.test(k)) && W.global.HarshSkies.enabled() === true)
 ok('no errors logged along the way, apart from that one', W.errors.length == 1 && /could not be read/.test(W.errors[0]), W.errors.join(' | '))
 
+// ===================== RANGED AND SPECIAL ATTACKS (the startup hook) =====================
+const HOOK = fs.readFileSync(REPO_ROOT + '/tools/kubejs/startup_scripts/harsh_skies_hooks.js', 'utf8')
+W = world()
+load(W); start(W)
+const HS = W.global.HarshSkies
+const victim = W.player('Vic', ED, 0, 0)
+const spider = W.spawn('blue_skies:venom_spider', ED, 3, 0)
+const eliteSpider = W.spawn('blue_skies:venom_spider', ED, 4, 0, { tags: ['harsh_skies_pack', 'harsh_skies_elite'] })
+const wildSpider = W.spawn('blue_skies:venom_spider', OW, 3, 0)          // never toughened (the Overworld)
+const spit = W.entity('blue_skies:venom_spit', ED, 3, 64, 0, { category: 'MISC' })
+// A damage source as KubeJS shows it: the attacker (getActual), what touched (getImmediate), its type's message id.
+const src = (attacker, direct, msg) => ({ getActual: () => attacker, getImmediate: () => direct, getMsgId: () => msg })
+ok('a toughened Venom Spider\'s spit (a fixed 3): x1.5, so 4.5', HS.hurtAmount(victim, src(spider, spit, 'venomSpit'), 3) == 4.5)
+ok('... an Elite\'s: x2, so 6 (Strength never reaches projectiles)', HS.hurtAmount(victim, src(eliteSpider, spit, 'venomSpit'), 3) == 6)
+ok('its ordinary melee hit: left alone (its attack damage is raised already), so nothing doubles', HS.hurtAmount(victim, src(spider, spider, 'mob'), 4.5) === null)
+ok('a special attack of its own, of another type (magic, say): x1.5', HS.hurtAmount(victim, src(spider, spider, 'magic'), 4) == 6)
+ok('an untoughened monster, a player, or no attacker at all (a fall): left alone', HS.hurtAmount(victim, src(wildSpider, spit, 'venomSpit'), 3) === null &&
+  HS.hurtAmount(spider, src(victim, victim, 'player'), 8) === null && HS.hurtAmount(victim, src(null, null, 'fall'), 3) === null)
+cmd(W, 'harshskies off')
+ok('off: monsters toughened already keep it, as they keep the rest', HS.hurtAmount(victim, src(spider, spit, 'venomSpit'), 3) == 4.5)
+cmd(W, 'harshskies on')
+r = cmd(W, 'harshskies status', W.player('Op9', OW, 0, 0, { op: true }))
+ok('/harshskies status says when the hook isn\'t installed, and that it needs a restart', /Ranged and special attacks are NOT raised: startup_scripts\/harsh_skies_hooks\.js isn't installed \(it needs a restart\)/.test(r[3]), r[3])
+// The hook itself, against the same global.
+const forge = {}, hookLogs = []
+new Function('ForgeEvents', 'global', 'console', HOOK)({ onEvent: (name, h) => { forge[name.split('.').pop()] = h } }, W.global,
+  { info: m => hookLogs.push('INFO ' + m), warn: m => hookLogs.push('WARN ' + m), error: m => hookLogs.push('ERROR ' + m) })
+ok('the hook listens to Forge\'s LivingHurtEvent and marks itself installed, logging nothing at start', typeof forge.LivingHurtEvent == 'function' && W.global.harshSkiesHooksInstalled === 1 && hookLogs.length == 0)
+r = cmd(W, 'harshskies status', W.player('Op8', OW, 0, 0, { op: true }))
+ok('... /harshskies status then says ranged and special attacks are x1.5 (Elites x2)', /Ranged and special attacks: x1\.5 \(Elites x2\)\./.test(r[3]), r[3])
+const hurt = (attacker, direct, msg, amount) => { const ev = { set: null, getEntity: () => victim, getSource: () => src(attacker, direct, msg), getAmount: () => amount, setAmount(n) { this.set = n } }; forge.LivingHurtEvent(ev); return ev.set }
+ok('... the spit hits for 4.5 through it, the melee hit is untouched', hurt(spider, spit, 'venomSpit', 3) == 4.5 && hurt(spider, spider, 'mob', 6.75) === null)
+const keep = W.global.HarshSkies
+W.global.HarshSkies = undefined
+ok('... without the server script it does nothing', hurt(spider, spit, 'venomSpit', 3) === null)
+W.global.HarshSkies = { hurtAmount: () => { throw new Error('boom') } }
+ok('... and a failing server script only warns (never an error, never the hit lost)', hurt(spider, spit, 'venomSpit', 3) === null && hookLogs.some(l => /^WARN \[HarshSkies\] Hurt hook: Error: boom/.test(l)) && !hookLogs.some(l => /^ERROR/.test(l)))
+W.global.HarshSkies = keep
+
 console.log(fails ? fails + ' FAILED' : 'ALL PASSED')

@@ -103,6 +103,13 @@ const SITES = [
   { name: 'dragon lair', chance: 0.25, books: OVERWORLD_BOOKS,
     tables: ['fire', 'ice', 'lightning'].map(t => ['female_cave', 'male_cave', 'roost'].map(k => 'iceandfire:chest/' + t + '_dragon_' + k))
       .reduce((a, b) => a.concat(b), []) },
+  // Deeper and Darker's Otherside temples (deeperdarker-forge-1.20.1-1.3.3): the Minister's lair, under the buried city
+  // the books speak of (owner decision 2026-11-28; part2/otherside.js). The apex and secret rooms are its vaults.
+  { name: 'Otherside temple vault', chance: 0.5, books: OVERWORLD_BOOKS,
+    tables: ['deeperdarker:chests/ancient_temple_apex', 'deeperdarker:chests/ancient_temple_secret'] },
+  { name: 'Otherside temple', chance: 0.15, books: OVERWORLD_BOOKS,
+    tables: ['deeperdarker:chests/ancient_temple_basement', 'deeperdarker:chests/ancient_temple_storage',
+      'deeperdarker:chests/ancient_temple_fountain'] },
 ]
 function tf(names) { return names.map(n => 'twilightforest:chests/' + n) }
 

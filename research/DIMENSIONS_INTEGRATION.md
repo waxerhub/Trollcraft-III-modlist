@@ -400,13 +400,16 @@ Gating one would follow `dimension_gates.js` (players sent back), but nothing he
    - and put the table itself at Tier 3 with a place lock, for a fresh world.
 3. **Boss Blood:**
    - the eight dimension bosses at the amounts in section 3 (recommended). *Blue Skies' four: built 2026-11-28
-     (`harsh_skies.js`); the Aether's and the Stalker are still open;*
+     (`harsh_skies.js`). The Stalker (250, temple ones only) and the Warden (500, each player's first) built the same day
+     (`otherside.js`). The Aether's are still open;*
    - the Warden and the Wither: each player's first kill (recommended), every kill, or not at all;
    - the Ender Dragon: the server's first kill (recommended), or not at all.
 4. **Bonus loot:** crates and spoils in the Aether's Treasure Chests and from key-summoned Blue Skies bosses (recommended).
    *The Blue Skies part: built 2026-11-28 (`harsh_skies.js`). The Aether's Treasure Chests are still open.*
 5. **Deep Records:**
-   - the Otherside's temples, the Aether's Treasure Chests and Blue Skies' libraries at 50%, books 1–5 (recommended);
+   - the Otherside's temples, the Aether's Treasure Chests and Blue Skies' libraries at 50%, books 1–5 (recommended).
+     *The Otherside's temples: built 2026-11-28 (vaults 50%, other rooms 15%), with the Otherside as the Minister's lair
+     (`otherside.js`). The Aether's and Blue Skies' are still open;*
    - the lesser chests at 10–30% (optional);
    - a record of the Otherside's own (a story call).
 6. **The tree:**

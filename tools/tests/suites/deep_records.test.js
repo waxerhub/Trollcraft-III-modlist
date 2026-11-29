@@ -184,6 +184,20 @@ const lair2 = chestAt(402, 'iceandfire:chest/ice_dragon_female_cave'); openChest
 ok('... but a 30% roll misses', books(lair2.c).length == 0)
 rand = 0
 
+// The Otherside's temples, the Minister's lair (owner decision 2026-11-28): the vaults 50%, the other rooms 15%
+rand = 0.45
+const apex = chestAt(410, 'deeperdarker:chests/ancient_temple_apex'); openChest(apex)
+ok('an Otherside temple\'s apex vault can hold a book (50%: a 45% roll hits), never books 6-8', books(apex.c).length == 1 && ['pump', 'power_budget', 'full_measure'].indexOf(idOf(books(apex.c)[0])) < 0)
+const secret = chestAt(411, 'deeperdarker:chests/ancient_temple_secret'); openChest(secret)
+ok('... and so can its secret room', books(secret.c).length == 1)
+const basement = chestAt(412, 'deeperdarker:chests/ancient_temple_basement'); openChest(basement)
+ok('... but its basement, at 15%, misses a 45% roll', books(basement.c).length == 0)
+rand = 0.1
+const storage = chestAt(413, 'deeperdarker:chests/ancient_temple_storage'); openChest(storage)
+const fountain = chestAt(414, 'deeperdarker:chests/ancient_temple_fountain'); openChest(fountain)
+ok('... and its storage and fountain rooms hit a 10% roll', books(storage.c).length == 1 && books(fountain.c).length == 1)
+rand = 0
+
 // the Surveyor's notes never drop, whatever the chest
 BP.t = 12
 rand = 0

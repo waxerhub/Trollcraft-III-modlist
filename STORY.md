@@ -427,7 +427,14 @@ Starts at Blood Pool Tier 12. **The twelfth seal isn't the end of Part II; it be
   - **The third sign** (28 November): unsigned, in the same style. The stamping stops, and in the silence a fork scrapes across an empty plate, again and again, harder. It ends: *"The Minister is hungry."* With it (optional): a slow, deep chewing sound.
   - **The fourth sign** (28 November): unsigned. The scraping stops; a napkin is folded very neatly, a chair slides back from a long table, and a pen is uncapped. It ends: *"The Minister has supped."* With it (optional): a low burp.
   - **The fifth sign** (28 November): the pen writes one name at the top of a fresh page, underlined twice: **WITNESS: GorukTheDwarf** (Goruk_LoHaus, his name in blue, as his nickname). It ends: *"The Minister licks his lips."* With it (optional): a pen-scribbling sound for everyone, and "You feel watched." to Goruk alone.
-  - *TBD:* what the pet is and its name, where its house was, who attacked it, and what his waking leads to.
+  - *TBD:* the pet's name, and what his waking leads to beyond the lair (below).
+- **The Otherside is the Minister's lair** (owner decision, 28 November 2026: option A of three; the others were the Otherside as the Ministry's Deep Archive, or as the pipe of its siphon). Deeper and Darker's dimension becomes a central plot point and much more lethal (`part2/otherside.js`, see [OTHERSIDE.md](tools/kubejs/OTHERSIDE.md)).
+  - **The pet is the Warden:** Records Security since the dragon died (the Deep Records). Players killed Wardens for the Heart of the Deep that opens the Otherside: that was "the pet attacked". Looting the ancient cities was "its house assaulted and looted, down to the last treat".
+  - **The Minister sleeps below the buried old world,** in the Otherside. Woken, and hungry, he has been drinking the Blood Pool from underneath ("Something on the other side has learned the taste of it"): a third leak beside the Purges' Tithe and the Harvest. *For now only told, never taken from the Pool: a real drain would be a balance call.*
+  - **Goruk's people dug the ancient cities.** Their carvings answered him ("Speak, and receive your lineage once again"). The Minister wants the one witness who can read what the Ministry buried.
+  - **Act III moves there:** the Seizure (#39) carries a relic down into the Otherside, and the Outpost Raid (#40) becomes a raid on the Minister's deep outpost. His full reveal stays parked, with the Citadel.
+  - **The Otherside listens:** it hunts the noisy, for the Minister. Its monsters are tougher, Stalkers stalk, and Elites carry pay; the Stalker and each player's first Warden pay Drops of Blood, and the Deep Records turn up in its temples.
+  - *TBD (owner):* how the Seizure plays out, what the deep outpost is (a built structure, or a temple taken over), Goruk's part (a guide, a target, or both), and whether the Pool really drains while the Minister feeds.
 - **The Minister:** a troll war with phases.
   - **The Minister's tricks:** fake deaths ("he's dead!" … "Phase 2"), hotbar swaps, a Cursed Food buffet, a decoy Minister, and a paperwork phase.
   - **The players' weapon:** trolls landed on him do real damage.
@@ -496,7 +503,7 @@ Starts at Blood Pool Tier 12. **The twelfth seal isn't the end of Part II; it be
   - where the vessel is kept;
   - whether the puppet's decrees are op-run or scripted.
 - **The Castellan:** her loyalty stays unconfirmed, unless she wants a story arc later (e.g. a double-agent turn in Act III, the Seizure).
-- **The Minister's waking** (signs on 2026-11-27 and 2026-11-28): the pet and its name, where its house was, who attacked it, what he hungers for, what Goruk witnessed and what the Minister wants with him, and what comes next (his reveal is still parked, with the Citadel).
+- **The Minister's waking** (signs on 2026-11-27 and 2026-11-28): decided on 2026-11-28 that the Otherside is his lair, the pet is the Warden, he hungers for the Blood Pool, and Goruk descends from the builders of the ancient cities (see "The Otherside is the Minister's lair"). Still open: the pet's name, how the Seizure plays out, what the deep outpost is, Goruk's part, whether the Pool really drains, and his reveal (still parked, with the Citadel).
 - **Part II tiers:** decided (see BLOOD_POOL.md). Still to check on the server: Thermal's machine-frame recipes in JEI, the AlmostUnified config, and a Dragon Heart drop before Tier 10.
 - **The Potato War:**
   - tune the rank thresholds and the black market locks after a week of Part II;

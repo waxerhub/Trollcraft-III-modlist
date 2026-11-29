@@ -345,12 +345,18 @@ function inDungeon(p) {
   if (!EntityUtil) return false
   try { return !!EntityUtil.isInDungeon(levelOf(p), p.blockPosition()) } catch (err) { warnOnce('dungeon', 'the dungeon check failed: ' + err); return false }
 }
-// Warding Pearls near a player: [{ x, y, z }].
+// Warding Pearls near a player: [{ x, y, z }]. The stream is read with toArray: Stream.toList() gives one of Java's own
+// hidden list classes, whose methods Rhino can't call (IllegalAccessException, checked on the test server, 2026-11-28).
 function pearlsNear(p) {
   if (!EntityUtil || !PearlKey) return []
   try {
-    let found = EntityUtil.getPoisInCircle(p, PearlKey, PEARL_RADIUS + PACK_DISTANCE[1]).toList()
-    return list(found).map(r => { let b = r.getPos(); return { x: Number(b.getX()), y: Number(b.getY()), z: Number(b.getZ()) } })
+    let found = EntityUtil.getPoisInCircle(p, PearlKey, PEARL_RADIUS + PACK_DISTANCE[1]).toArray()
+    let out = []
+    for (let i = 0; i < found.length; i++) {
+      let b = found[i].getPos()
+      out.push({ x: Number(b.getX()), y: Number(b.getY()), z: Number(b.getZ()) })
+    }
+    return out
   } catch (err) { warnOnce('pearls', 'the Warding Pearl lookup failed, so packs ignore them: ' + err); return [] }
 }
 function peaceful(level) {

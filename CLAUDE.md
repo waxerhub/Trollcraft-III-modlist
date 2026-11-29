@@ -44,6 +44,7 @@ Server-admin work for the **Trollcraft III** modpack: KubeJS scripts, progressio
 - Text components are built with `Component$Serializer.fromJsonLenient`.
 - Cross-script APIs live on `global.*` and are looked up lazily (`economy/` loads before `factions/`).
 - Minecraft's `closeContainer()` is exposed to scripts as `closeMenu()`.
+- **Java's hidden collection classes can't be read from Rhino:** the list `Stream.toList()` returns (`java.util.ImmutableCollections$ListN`) throws `IllegalAccessException` on `size()`. Read a stream with `toArray()` (checked on the test server: it broke the Warding Pearl lookup in `harsh_skies.js`). Mocks must do the same.
 - `level.dimension` is the id itself, not a method: calling it throws. (Checked on the test server. Mocks must do the same, or a broken hook passes the tests: the chunk loader hook did.)
 - **An overloaded Java method** Rhino calls ambiguous can be called by its full signature: `obj['forceChunk(net.minecraft.server.level.ServerLevel,java.lang.String,java.util.UUID,int,int,boolean,boolean)'](…)` (checked on the test server).
 - **A startup script must never log with `console.error` while the game starts:** KubeJS counts it as a startup error and refuses to start the server (checked on the test server). Use `console.warn`.

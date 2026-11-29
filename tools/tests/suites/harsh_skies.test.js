@@ -139,8 +139,13 @@ function load(W, opts) {
       if (opts.noBlueSkies) throw new Error('no class')
       return {
         isInDungeon: (lvl, bp) => !!W.dungeon,
-        getPoisInCircle: (ent, key, r) => ({ toList: () => jlist(W.pearls.filter(q => q.dim == ent.dim && flat(q, ent) <= r)
-          .map(q => ({ getPos: () => ({ getX: () => q.x, getY: () => q.y, getZ: () => q.z }) }))) }),
+        // Like the live server: the stream's toArray() works, but the list toList() gives (Java's hidden ImmutableCollections
+        // class) can't be read from Rhino (IllegalAccessException, test server 2026-11-28).
+        getPoisInCircle: (ent, key, r) => {
+          const found = W.pearls.filter(q => q.dim == ent.dim && flat(q, ent) <= r).map(q => ({ getPos: () => ({ getX: () => q.x, getY: () => q.y, getZ: () => q.z }) }))
+          const hidden = () => { throw new Error('java.lang.IllegalAccessException: cannot access a member of class java.util.ImmutableCollections$ListN') }
+          return { toArray: () => found, toList: () => ({ size: hidden, get: hidden }), findAny: () => ({ isPresent: () => found.length > 0 }) }
+        },
       }
     }
     if (name == 'com.legacy.blue_skies.registries.SkiesPoiTypes') return { WARDING_PEARL: { getKey: () => 'blue_skies:warding_pearl' } }

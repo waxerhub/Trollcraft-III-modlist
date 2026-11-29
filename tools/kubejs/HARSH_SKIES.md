@@ -182,27 +182,44 @@ own gear works at full strength in both dimensions, and everyone online is told.
 8. `/harshskies conquer <player>`, then hit a monster with a netherite sword: full damage (8, not 2.4).
    `/harshskies unconquer <player>`: 2.4 again.
 
+## Checked on the test server (28 November 2026)
+
+No real player was online. Packs were sent at a Forge stand-in player through `/harshskies pack` (a temporary probe).
+- **The classes load:** Minecraft's `Attributes`, and Blue Skies' `EntityUtil` and `SkiesPoiTypes`. KubeJS's class
+  filter allows them, and all 27 scripts loaded with 0 errors and 0 warnings.
+- **Tougher monsters:** a summoned Polargeist had health 52/52 (from 26), damage 6.75, speed 0.265, sight 32 and the
+  `harsh_skies` tag.
+- **A pack with an Elite:**
+  - The Elite was an Elite Polargeist with 104/104 health, 0.6 knockback resistance, glowing, Strength and Speed, its
+    name shown.
+  - Its packmate was an Armored Frost Spirit with 40/40 health.
+  - Both came 18 blocks behind the player, on the ground.
+- **Ground and biome lookups:** they work, and a snow layer counts as clear ground.
+- **Warding Pearls:**
+  - A placed pearl is found.
+  - Of 12 packs forced next to it, the closest monster came 25.1 blocks from it.
+  - This found and fixed a bug: reading the lookup with `Stream.toList()` gives one of Java's hidden list classes, which
+    Rhino can't read. The script now uses `toArray()`, and the test mock fails on `toList()` the same way.
+- **The dungeon check:** it answers, and returns false on open ground.
+- **Boss methods:** `isDungeonSpawned`, `isBossRespawned` and `getHome` can be called from a script. A summoned Summoner
+  isn't dungeon-spawned, so `bossPays` says no. Its saved `BossHomePos` is `{X, Y, Z}`, the form the fallback reads.
+- **The hoards:** `/loot spawn` from the Arachnarch's table gave 46 potato crates and 4 spoils.
+- **Fake players:** Forge's fake players aren't in the server's player list, so a machine's kill never pays.
+- **`/reload`:** five reloads, each loading all 27 scripts with 0 errors and 0 warnings. That the old pack loop stops on a
+  reload is checked by the offline tests only: the loop acts only for real players.
+
 ## What couldn't be verified
 
-**Not run on the test server yet** (28 November 2026: the owner's game was open, and the server needs more memory than
-was free). The offline tests cover the logic. In game, still to confirm:
-- **KubeJS reaching the classes:**
-  - Minecraft's `Attributes` (with Mojang's names) and `getAttribute` / `setBaseValue` on a creature;
-  - Blue Skies' `EntityUtil` and `SkiesPoiTypes` (its Warding Pearl lookup and dungeon check), which KubeJS's class filter
-    could refuse;
-  - each failure logs a warning at load and falls back (health only; packs ignore pearls and dungeons).
-- **The Elites' summon data on 1.20.1:**
-  - `ActiveEffects` with `Id` numbers and `Duration:-1` (never ending);
-  - `CustomName` and `CustomNameVisible`.
-- **Blue Skies' boss methods from a script** (`isDungeonSpawned`, `isBossRespawned`, `getHome`), and whether arc and key
-  summons set them as read from its classes.
-- **The conquest:**
-  - that `execute as <player> run blue_skies set_progression …` acts on that player;
-  - that progression 3 in both dimensions really lifts the penalty (read from `EntityUtil.hasPlayerCompletedProgression`,
-    not tried);
-  - what else progression 3 opens in Blue Skies, if anything.
-- **Packs in real terrain:** spots in caves, forests (treetops count as ground), shores and steep ground, and how the
-  monsters behave when summoned (`MobSpawnType.COMMAND`; Blue Skies' own spawn filter only cancels natural spawns).
-- **The hoards:** that a loot table made with `ServerEvents.genericLootTables` works with `/loot spawn`.
+**With a real player** (the stand-in can't do it):
+- **The conquest command:** Blue Skies keeps progression in its own player data, which Forge's stand-in players don't
+  have, so its command returned 0 for the stand-in. A real player always has that data, but `/harshskies conquer
+  <player>` still needs one try, ideally on the test server: check the reply says they've conquered the Skies, then hit a
+  monster with a netherite sword in the Everbright (full damage rather than 2.4). `unconquer` should bring the 2.4 back.
+  What else progression 3 opens in Blue Skies, if anything, is unknown.
+- **The automatic packs:** the timer, the AFK check and the first-visit message, which run only for players in the
+  server's player list.
+- **The pay:** Elite and crate drops for a real player's kills, the coins, and a key-summoned boss in a real dungeon
+  paying once (and its arc re-summon not paying). The offline tests cover all of it.
+- **Packs in harder terrain:** caves, forests (treetops count as ground), shores and steep ground.
 - **The balance and the cost:** whether ×2 health and packs of 2–3 a minute feel right against Blue Skies' own gear,
   whether the pay is worth the trip, and the tick cost with players there.

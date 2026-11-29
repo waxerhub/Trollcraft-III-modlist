@@ -305,9 +305,10 @@ and charms against `generic_kill`, and which mod's damage handling runs first.
 ## 6. Open decisions for the owner
 
 ### His body: three options
-1. **CustomNPCs** (an unofficial 1.20.1 port by Goodbird, last released April 2025), maybe with the CNPC-ImmersiveBoss
-   add-on (animated GeckoLib models, hitboxes that follow the animation, custom boss bars; GeckoLib 4.8.4 is already in
-   the pack).
+1. **CustomNPCs** (an unofficial 1.20.1 port by Goodbird, still maintained: its latest release on Modrinth is
+   1.20.1.20260227, from 1 March 2026, 10.3 MB, with no declared dependencies), maybe with the CNPC-ImmersiveBoss add-on
+   (CurseForge only: animated GeckoLib models, hitboxes that follow the animation, custom boss bars; GeckoLib 4.8.4 is
+   already in the pack).
    - **Gives:** a real humanoid with any skin, dialogue trees (his monologues, a literal paperwork phase), decoys as
      copies, minions, projectiles with any item's look, teleports.
    - **Costs:** every player must install it (a modpack update); it's unofficial, so it needs a test-server trial first;

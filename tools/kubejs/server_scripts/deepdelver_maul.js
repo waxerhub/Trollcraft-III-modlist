@@ -94,6 +94,9 @@ const BOSS_GRIT = {
   'twilightforest:alpha_yeti': 400, 'twilightforest:snow_queen': 500,
   'minecraft:ender_dragon': 500, 'minecraft:wither': 300,
   'iceandfire:fire_dragon': 150, 'iceandfire:ice_dragon': 150, 'iceandfire:lightning_dragon': 150,
+  // Blue Skies (Part II), paid like the Twilight bosses they rank with (Lich, Knight Phantoms, Hydra, Ur-Ghast). They can be
+  // summoned again, so only a dungeon's first kill counts: part2/harsh_skies.js decides (skiesBossPays below).
+  'blue_skies:summoner': 150, 'blue_skies:alchemist': 200, 'blue_skies:starlit_crusher': 300, 'blue_skies:arachnarch': 300,
 }
 // Finding it: until the first Maul exists, each fresh loot container FINDER opens (a chest, barrel or the like with a
 // loot table, opened for the first time) has FIND_CHANCE of holding it. Once one has been forged (found or given), no
@@ -584,6 +587,14 @@ function isShadowClone(e) {
   try { return !!e.getNbt().getBoolean('ShadowClone') } catch (err) { }
   return false
 }
+// A Blue Skies boss counts as a boss only when part2/harsh_skies.js says its death pays (the first key-summoned kill in
+// its dungeon); summoned again, or without that script, it's an ordinary kill. Every other boss counts.
+function skiesBossPays(e, id) {
+  if (id.indexOf('blue_skies:') != 0) return true
+  const H = global.HarshSkies
+  if (!H || typeof H.bossPays != 'function') return false
+  try { return !!H.bossPays(e) } catch (err) { return false }
+}
 // The Knight Phantoms come six to a group: another of them still alive near this one (Twilight Forest uses 64 blocks
 // too) means the group isn't beaten yet. As in anamian_axe.js and part2/boss_blood.js.
 function otherKnightsAlive(server, e) {
@@ -637,7 +648,7 @@ EntityEvents.death(event => {
       grit += GRIT_GRUDGE
       tellAll(server, voice('A grudge is settled. ' + nameOf(e) + ' has paid ' + nameOf(killer) + ' in full.', 'gold'))
     }
-  } else if (BOSS_GRIT[id] != null) {
+  } else if (BOSS_GRIT[id] != null && skiesBossPays(e, id)) {
     if (id == 'twilightforest:lich' && isShadowClone(e)) return
     if (id == 'twilightforest:knight_phantom' && otherKnightsAlive(server, e)) grit = GRIT_HOSTILE   // the group pays once, with its last knight
     else {

@@ -3,7 +3,15 @@
 How the three dimension mods added in November 2026 could tie into the server's systems: **the Aether 1.5.2**,
 **Deeper and Darker 1.3.3** (the Otherside) and **Blue Skies 1.3.31** (the Everbright and the Everdawn).
 
-**A proposal: nothing is built.** Every balance and story call here is the owner's. Each section gives the options
+**Update, 28 November 2026: Blue Skies' bosses are built.** The owner said yes to making the Everbright and the
+Everdawn deadlier and worth the trip (`tools/kubejs/HARSH_SKIES.md`, `part2/harsh_skies.js`). That covers this page's
+Boss Blood (#3) and bonus loot (#4) for the four Blue Skies bosses, as proposed: once a dungeon, the amounts in section
+3, crates and spoils on the Twilight peers' scale, and Souls and Grit for the Axe and the Maul. It also adds tougher
+monsters, packs, Elites and the conquest (progression 3 in both dimensions after all four bosses, which lifts Blue Skies'
+penalty on outside gear). The Aether's, the Warden's, the Wither's and the Dragon's parts of #3 and #4, and the rest of
+this page, are still proposals.
+
+**A proposal: nothing else is built.** Every balance and story call here is the owner's. Each section gives the options
 and a recommendation, and the decisions are gathered at the end. The evidence is in [`dimensions/`](dimensions/), with
 each claim marked as read from the jars or inferred:
 - [`BLUE_SKIES_GEAR.md`](dimensions/BLUE_SKIES_GEAR.md): Blue Skies' gear, its own rules, ladder, numbers and leaks;
@@ -391,10 +399,12 @@ Gating one would follow `dimension_gates.js` (players sent back), but nothing he
    - and/or put the sorting and mining saplings in their nodes' `places`;
    - and put the table itself at Tier 3 with a place lock, for a fresh world.
 3. **Boss Blood:**
-   - the eight dimension bosses at the amounts in section 3 (recommended);
+   - the eight dimension bosses at the amounts in section 3 (recommended). *Blue Skies' four: built 2026-11-28
+     (`harsh_skies.js`); the Aether's and the Stalker are still open;*
    - the Warden and the Wither: each player's first kill (recommended), every kill, or not at all;
    - the Ender Dragon: the server's first kill (recommended), or not at all.
 4. **Bonus loot:** crates and spoils in the Aether's Treasure Chests and from key-summoned Blue Skies bosses (recommended).
+   *The Blue Skies part: built 2026-11-28 (`harsh_skies.js`). The Aether's Treasure Chests are still open.*
 5. **Deep Records:**
    - the Otherside's temples, the Aether's Treasure Chests and Blue Skies' libraries at 50%, books 1–5 (recommended);
    - the lesser chests at 10–30% (optional);

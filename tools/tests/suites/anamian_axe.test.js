@@ -332,6 +332,33 @@ bo.online = true
 }
 ok('/anamian stats is op-only and reports', run(['stats'], anamy)[0] == 'DENIED' && /Serial 1, held by Bo/.test(run(['stats'], admin)[0]))
 ok('/anamian give force forges a new one; the old serial stops counting', /Forged/.test(run(['give', 'Admin', 'force'], admin)[0]) && !global.AnamianAxe.isRealAxe(held))
+
+// ---------- Blue Skies' bosses: part2/harsh_skies.js decides whether a death pays ----------
+{
+  admin.selected = admin.slots.indexOf(axeOf(admin))
+  const asked = []
+  global.HarshSkies = { bossPays: e => { asked.push(e.type); return !!e.pays } }
+  let s0 = soulsOf(admin)
+  kill(mob('blue_skies:arachnarch', 2, 0, { hostile: true, extra: { pays: true } }), admin)
+  ok('a Blue Skies boss whose dungeon pays (the Arachnarch): +300 Souls, as the Ur-Ghast', soulsOf(admin) == s0 + 300 && asked.join() == 'blue_skies:arachnarch', (soulsOf(admin) - s0) + ' ' + asked.join())
+  s0 = soulsOf(admin)
+  kill(mob('blue_skies:summoner', 2, 0, { hostile: true, extra: { pays: false } }), admin)
+  ok('... summoned again, or its dungeon has paid: an ordinary kill (+3)', soulsOf(admin) == s0 + 3, soulsOf(admin) - s0)
+  global.HarshSkies = { bossPays: () => { throw new Error('not ready') } }
+  s0 = soulsOf(admin)
+  kill(mob('blue_skies:alchemist', 2, 0, { hostile: true }), admin)
+  ok('... harsh_skies.js failing: an ordinary kill', soulsOf(admin) == s0 + 3, soulsOf(admin) - s0)
+  delete global.HarshSkies
+  s0 = soulsOf(admin)
+  kill(mob('blue_skies:starlit_crusher', 2, 0, { hostile: true }), admin)
+  ok('... and without harsh_skies.js', soulsOf(admin) == s0 + 3, soulsOf(admin) - s0)
+  s0 = soulsOf(admin)
+  asked.length = 0
+  global.HarshSkies = { bossPays: () => { asked.push('asked'); return false } }
+  kill(mob('twilightforest:naga', 2, 0, { hostile: true }), admin)
+  ok('... other bosses never ask it: the Naga still pays 100', soulsOf(admin) == s0 + 100 && !asked.length, soulsOf(admin) - s0)
+  delete global.HarshSkies
+}
 ok('no errors logged', !logs.some(l => /^ERR/.test(l)), logs.filter(l => /^ERR/.test(l)).join('; '))
 
 console.log(fails ? fails + ' FAILED' : 'ALL PASSED')

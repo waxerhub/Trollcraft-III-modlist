@@ -550,6 +550,34 @@ mine(ana, 0, 10, 0)
 ok('... mining with the old one earns nothing', M().state().grit == before && ana.slots[0] === mx)
 ok('preview(6500) shows a Level X hammer that is never the real Maul', M().preview(6500).id == 'tconstruct:vein_hammer' && !M().isRealMaul(M().preview(6500)))
 ok('/maul stats (op)', /Serial 3, held by Bob\. Kills \d+ .*ore \d+, grudges settled 1/.test(run(['stats'], admin)[0]))
+
+// ---------- Blue Skies' bosses: part2/harsh_skies.js decides whether a death pays ----------
+{
+  bob.selected = bob.slots.indexOf(maulOf(bob))
+  const asked = []
+  const bossMob = (id, pays) => { const e = mob(id, 52, 0, true); e.pays = pays; return e }
+  global.HarshSkies = { bossPays: e => { asked.push(e.type); return !!e.pays } }
+  let g0 = M().state().grit
+  kill(bossMob('blue_skies:starlit_crusher', true), bob)
+  ok('a Blue Skies boss whose dungeon pays (the Starlit Crusher): +300 Grit, as the Hydra', M().state().grit == g0 + 300 && asked.join() == 'blue_skies:starlit_crusher', (M().state().grit - g0) + ' ' + asked.join())
+  g0 = M().state().grit
+  kill(bossMob('blue_skies:alchemist', false), bob)
+  ok('... summoned again, or its dungeon has paid: an ordinary kill (+3)', M().state().grit == g0 + 3, M().state().grit - g0)
+  global.HarshSkies = { bossPays: () => { throw new Error('not ready') } }
+  g0 = M().state().grit
+  kill(bossMob('blue_skies:summoner', true), bob)
+  ok('... harsh_skies.js failing: an ordinary kill', M().state().grit == g0 + 3, M().state().grit - g0)
+  delete global.HarshSkies
+  g0 = M().state().grit
+  kill(bossMob('blue_skies:arachnarch', true), bob)
+  ok('... and without harsh_skies.js', M().state().grit == g0 + 3, M().state().grit - g0)
+  asked.length = 0
+  global.HarshSkies = { bossPays: () => { asked.push('asked'); return false } }
+  g0 = M().state().grit
+  kill(mob('twilightforest:naga', 52, 0, true), bob)
+  ok('... other bosses never ask it: the Naga still pays 100', M().state().grit == g0 + 100 && !asked.length, M().state().grit - g0)
+  delete global.HarshSkies
+}
 ok('no errors logged', !logs.some(l => /^ERR/.test(l)), logs.filter(l => /^ERR/.test(l)).join(' | '))
 
 Date.now = realNow

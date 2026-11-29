@@ -3,6 +3,10 @@
 Killing a Twilight Forest boss pays Drops of Blood into the Blood Pool. The harder the boss, the more it pays. The
 ranking is the same one the boss chests use (`part2/twilight_bosses.js`, see `TWILIGHT_BOSSES.md`).
 
+Blue Skies' four bosses pay on the same ladder, but through `part2/harsh_skies.js` (`HARSH_SKIES.md`), since they can
+be summoned again and pay only once a dungeon: the Summoner 400, the Alchemist 500, the Starlit Crusher 650 and the
+Arachnarch 800, the amounts of the Lich, the Knight Phantoms, the Hydra and the Ur-Ghast.
+
 ## Files
 
 - `tools/kubejs/server_scripts/part2/boss_blood.js` → `<server>/kubejs/server_scripts/part2/`, then `/reload`.

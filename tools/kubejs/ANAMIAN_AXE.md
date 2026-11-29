@@ -42,6 +42,7 @@ Kills and logs only count when the axe is in the **main hand**.
 | Twilight Forest bosses | Naga 100, Lich 150, Minoshroom 175, Knight Phantoms 200 (once per group), Hydra 300, Ur-Ghast 300, Alpha Yeti 400, Snow Queen 500 |
 | Ender Dragon / Wither | 500 / 300 |
 | Ice and Fire dragon | 150 |
+| Blue Skies bosses (Part II, since 2026-11-28) | Summoner 150, Alchemist 200, Starlit Crusher 300, Arachnarch 300: only a dungeon's first key-summoned kill, as `part2/harsh_skies.js` decides (`HARSH_SKIES.md`). Summoned again with an arc or bought keys, or without that script, it's a hostile mob (3) |
 | Log broken (Timber logs included) | 1 each |
 | `/anamian offer coins <n>` | 15 per Hush Coin |
 | `/anamian offer potatoes <n>` | 5 per 100 potatoes (they don't count toward the Potato War or the Blood Pool) |

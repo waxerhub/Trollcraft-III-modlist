@@ -45,6 +45,9 @@ const BOSS_SOULS = {
   'twilightforest:alpha_yeti': 400, 'twilightforest:snow_queen': 500,
   'minecraft:ender_dragon': 500, 'minecraft:wither': 300,
   'iceandfire:fire_dragon': 150, 'iceandfire:ice_dragon': 150, 'iceandfire:lightning_dragon': 150,
+  // Blue Skies (Part II), paid like the Twilight bosses they rank with (Lich, Knight Phantoms, Hydra, Ur-Ghast). They can be
+  // summoned again, so only a dungeon's first kill counts: part2/harsh_skies.js decides (skiesBossPays below).
+  'blue_skies:summoner': 150, 'blue_skies:alchemist': 200, 'blue_skies:starlit_crusher': 300, 'blue_skies:arachnarch': 300,
 }
 // Abilities
 const TIMBER_MAX = 128
@@ -257,6 +260,14 @@ function isShadowClone(e) {
   try { return !!e.getNbt().getBoolean('ShadowClone') } catch (err) { }
   return false
 }
+// A Blue Skies boss counts as a boss only when part2/harsh_skies.js says its death pays (the first key-summoned kill in
+// its dungeon); summoned again, or without that script, it's an ordinary kill. Every other boss counts.
+function skiesBossPays(e, id) {
+  if (id.indexOf('blue_skies:') != 0) return true
+  const H = global.HarshSkies
+  if (!H || typeof H.bossPays != 'function') return false
+  try { return !!H.bossPays(e) } catch (err) { return false }
+}
 function otherKnightsAlive(server, e) {
   const d = dimOf(e), here = pos(e)
   return list(server.entities).some(o => {
@@ -278,7 +289,7 @@ EntityEvents.death(event => {
   const id = typeOf(e), victimIsPlayer = isPlayer(e)
   let souls = 0, big = false
   if (victimIsPlayer) { souls = SOULS_PLAYER; big = true }
-  else if (BOSS_SOULS[id] != null) {
+  else if (BOSS_SOULS[id] != null && skiesBossPays(e, id)) {
     if (id == 'twilightforest:lich' && isShadowClone(e)) return
     if (id == 'twilightforest:knight_phantom' && otherKnightsAlive(server, e)) return
     souls = BOSS_SOULS[id]

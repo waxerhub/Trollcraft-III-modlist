@@ -1154,6 +1154,35 @@ ok('the gear check\'s tier moves (26 Nov): resonarium armour 7, sea serpent 7, K
   BPg.tierOf('tinker_rapier:rapier_tic') == 8 && BPg.tierOf('botania:terra_sword') == 6 && BPg.lockTierOf('botania:thunder_sword') == 6 &&
   BPg.lockTierOf('botania:star_sword') == 6 && BPg.tierOf('twilightforest:giant_sword') == 5 && BPg.tierOf('twilightforest:arctic_helmet') == 5 &&
   BPg.tierOf('ars_nouveau:enchanters_sword') == 5 && BPg.tierOf('extrautilitiesreborn:healing_axe') == 7)
+// Mystical Agriculture's essence gear, placed by its numbers (owner decision 2026-11-29); its farm items stay.
+ok('Mystical Agriculture\'s gear (29 Nov): Inferium 5, Prudentium 6, Tertium 7, Imperium 8, Supremium 9, Awakened Supremium 11; watering cans, essences and Supremium ingots unchanged',
+  BPg.tierOf('mysticalagriculture:inferium_sword') == 5 && BPg.tierOf('mysticalagriculture:inferium_boots') == 5 &&
+  BPg.tierOf('mysticalagriculture:prudentium_chestplate') == 6 && BPg.tierOf('mysticalagriculture:tertium_scythe') == 7 &&
+  BPg.tierOf('mysticalagriculture:imperium_sword') == 8 && BPg.tierOf('mysticalagriculture:imperium_fishing_rod') == 8 &&
+  BPg.tierOf('mysticalagriculture:supremium_bow') == 9 && BPg.tierOf('mysticalagriculture:awakened_supremium_helmet') == 11 &&
+  BPg.tierOf('mysticalagriculture:imperium_watering_can') == 1 && BPg.tierOf('mysticalagriculture:imperium_essence') == 1 &&
+  BPg.tierOf('mysticalagriculture:supremium_ingot') == 6)
+ok('... at Tier 5 their upgrade recipes are sealed by id too (Cucumber\'s own type), Inferium\'s and the watering cans\' are not',
+  remById('mysticalagriculture:gear/imperium_sword') && remById('mysticalagriculture:gear/prudentium_chestplate') &&
+  remById('mysticalagriculture:gear/awakened_supremium_crossbow') && !remById('mysticalagriculture:gear/inferium_sword') &&
+  !remById('mysticalagriculture:gear/imperium_watering_can') && !remById('mysticalagriculture:gear/supremium_watering_can'))
+setReal(bo, bo.selected, stack('mysticalagriculture:imperium_sword', 1)); bo.status = []
+ok('... an Imperium sword made while it was open can\'t hit or mine, and the action bar says Tier 8', !hit(bo) && !breakWith(bo) &&
+  bo.status.some(l => /imperium_sword> is sealed until the Blood Pool opens Tier 8/.test(l)), bo.status.join(' | '))
+ok('... nor a Tertium scythe or a Prudentium pickaxe, while an Inferium sword (netherite\'s numbers) hits',
+  (setReal(bo, bo.selected, stack('mysticalagriculture:tertium_scythe', 1)), !hit(bo)) &&
+  (setReal(bo, bo.selected, stack('mysticalagriculture:prudentium_pickaxe', 1)), !breakWith(bo)) &&
+  (setReal(bo, bo.selected, stack('mysticalagriculture:inferium_sword', 1)), hit(bo)))
+ok('... an Imperium bow and a Supremium crossbow can\'t be drawn; an Inferium bow can', !useItem(bo, stack('mysticalagriculture:imperium_bow', 1)) &&
+  !useItem(bo, stack('mysticalagriculture:supremium_crossbow', 1)) && useItem(bo, stack('mysticalagriculture:inferium_bow', 1)))
+setReal(bo, bo.selected, heldSave)
+setReal(bo, 38, stack('mysticalagriculture:imperium_chestplate', 1)); setReal(bo, 37, stack('mysticalagriculture:inferium_leggings', 1))
+ticks(20)
+ok('... a worn Imperium chestplate is taken off into the inventory; Inferium leggings stay on', bo.inventory.getItem(38).count <= 0 &&
+  bo.inventory.slots.slice(0, 36).some(s => s.id == 'mysticalagriculture:imperium_chestplate') &&
+  bo.inventory.getItem(37).id == 'mysticalagriculture:inferium_leggings')
+for (let i = 0; i < 36; i++) { if (bo.inventory.getItem(i).id == 'mysticalagriculture:imperium_chestplate') setReal(bo, i, EMPTY()) }
+setReal(bo, 37, EMPTY())
 // Kit items from the arena, the Purge and the Shrine are never held (the arena's troll and Terra Knight kits are sealed gear).
 setReal(bo, bo.selected, stack('iceandfire:troll_weapon_hammer', 1, '{GladiatorKit:1b}'))
 ok('a Gladiator Arena kit\'s troll hammer still hits (kit items are never held)', hit(bo))
@@ -1203,6 +1232,10 @@ ok('at Tier 6, dragon scale armour, the gorgon head and the terra blade open; dr
   (setReal(bo, bo.selected, stack('iceandfire:dragonsteel_fire_sword', 1)), !hit(bo)) &&
   (setReal(bo, bo.selected, stack('extrautilitiesreborn:kikoku', 1)), !hit(bo)))
 setReal(bo, 39, EMPTY()); setReal(bo, bo.selected, heldSave)
+ok('at Tier 6, Prudentium gear opens (its sword hits, its bow draws); Tertium (7) stays held',
+  (setReal(bo, bo.selected, stack('mysticalagriculture:prudentium_sword', 1)), hit(bo)) && useItem(bo, stack('mysticalagriculture:prudentium_bow', 1)) &&
+  (setReal(bo, bo.selected, stack('mysticalagriculture:tertium_sword', 1)), !hit(bo)))
+setReal(bo, bo.selected, heldSave)
 ok('Tier 6 open: the raygun works for everyone', useItem(bo, gun()) && useItem(admin, gun()))
 cmd('bloodpool settier 5', admin); advance(25); reload()
 ok('... and it\'s refused again back at Tier 5 (after a reload too)', !useItem(bo, gun()))

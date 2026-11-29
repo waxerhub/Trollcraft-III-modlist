@@ -63,6 +63,20 @@ const DRAGON_SCALES = ['amythest', 'black', 'blue', 'bronze', 'copper', 'electri
   'silver', 'white'].map(c => 'armor_' + c)                      // Ice and Fire's dragon scale armour, by colour
 const SEA_SERPENTS = ['blue', 'bronze', 'deepblue', 'green', 'purple', 'red', 'teal'].map(c => 'tide_' + c)
 const DRAGONSTEEL = ['fire', 'ice', 'lightning'].map(e => 'dragonsteel_' + e)
+// Mystical Agriculture's essence gear, placed by its numbers (owner decision 2026-11-29, research/GEAR_BALANCE.md):
+// Inferium 5, Prudentium 6, Tertium 7, Imperium 8, Supremium 9, Awakened Supremium 11. Each tier's digging tools, sickle
+// and scythe carry the same damage bonus as its sword, so they hit like weapons too. The mod's watering cans, furnaces,
+// essences and seeds stay where they were; its staffs have no recipe.
+const MA_HITS = ['sword', 'axe', 'pickaxe', 'shovel', 'hoe', 'sickle', 'scythe']
+const MA_DRAWS = ['bow', 'crossbow']
+const MA_GEAR = name => SETS('mysticalagriculture', [name]).concat(
+  TOOLS('mysticalagriculture', [name], MA_HITS.concat(MA_DRAWS, ['shears', 'fishing_rod'])))
+// Its gear recipes by id too: each upgrade is Cucumber's own type (cucumber:shaped_transfer_damage, keeping the lower
+// tier's enchantments and augments), whose result an output filter may not see.
+const MA_GEAR_RECIPES = name => new RegExp('^mysticalagriculture:gear/' + name + '_(' +
+  PIECES.concat(MA_HITS, MA_DRAWS, ['shears', 'fishing_rod']).join('|') + ')$')
+// Held by the wear, wield and use locks: every tier above Inferium (whose numbers are netherite's).
+const MA_LOCKED = ['prudentium', 'tertium', 'imperium', 'supremium', 'awakened_supremium']
 // A compat recipe in one mod that makes ANOTHER mod's sealed item (Ender IO's SAG mill and alloy smelter,
 // Thermal's machines, Botania's elven trade). Their results are tags or secondary outputs, so KubeJS cannot
 // see them (kubejsSeesIt: false) and an item lock misses them. Found in game by /bloodpool audit at Tier 5.
@@ -252,11 +266,15 @@ const TIERS = [
         // (16 / 8, below yeti and fiery, was 7) fit here.
         'ars_nouveau:enchanters_sword', 'twilightforest:giant_sword', 'twilightforest:giant_pickaxe',
         'twilightforest:arctic_fur', 'twilightforest:arctic_helmet', 'twilightforest:arctic_chestplate',
-        'twilightforest:arctic_leggings', 'twilightforest:arctic_boots'],
+        'twilightforest:arctic_leggings', 'twilightforest:arctic_boots'].concat(
+        // Mystical Agriculture's Inferium gear (was 1): an 8-damage sword like netherite's, armour between diamond and
+        // netherite (owner decision 2026-11-29; MA_GEAR)
+        MA_GEAR('inferium')),
       tags: [],
       recipes: [
         // Tinkers' nahuatl (the best handle, +25%; an all-nahuatl sword equals netherite), owner decision 2026-11-26
         TINKERS_MATERIALS(['nahuatl']), /^tconstruct:tables\/recycling\/twilightforest\/arctic_/,
+        MA_GEAR_RECIPES('inferium'),
         // Netherite's other routes: results that are tags or secondary outputs, or that make ancient debris itself
         TINKERS_CASTING(['netherite']), TINKERS_MELTING(['netherite', 'molten_debris']), /^tconstruct:smeltery\/alloys\/molten_netherite$/,
         /^tconstruct:tools\/modifiers\/(salvage\/)?upgrade\/netherite$/,
@@ -296,7 +314,9 @@ const TIERS = [
         'twilightforest:fiery_ingot', 'twilightforest:fiery_block',
         'twilightforest:fiery_helmet', 'twilightforest:fiery_chestplate', 'twilightforest:fiery_leggings',
         'twilightforest:fiery_boots', 'twilightforest:fiery_sword', 'twilightforest:fiery_pickaxe',
-        'twilightforest:yeti_helmet', 'twilightforest:yeti_chestplate', 'twilightforest:yeti_leggings', 'twilightforest:yeti_boots'],
+        'twilightforest:yeti_helmet', 'twilightforest:yeti_chestplate', 'twilightforest:yeti_leggings', 'twilightforest:yeti_boots'].concat(
+        // Mystical Agriculture's Prudentium gear (was 1): a 10-damage sword, armour like fiery's (owner decision 2026-11-29)
+        MA_GEAR('prudentium')),
       tags: [],
       recipes: [
         TINKERS_MATERIALS(['electrum', 'invar', 'constantan', 'silver', 'lead', 'pewter', 'aluminum', 'fiery']),
@@ -307,6 +327,7 @@ const TIERS = [
         MA_ESSENCE('botania', ['terrasteel_ingot', 'elementium_ingot']), MA_ESSENCE('common', ['uranium_ingot']),
         MA_ESSENCE('twilightforest', ['fiery_ingot']),
         MA_SEEDS(['certus_quartz', 'fluix', 'sky_stone', 'terrasteel', 'elementium', 'yellorium', 'cyanite', 'uranium', 'uraninite', 'fiery_ingot']),
+        MA_GEAR_RECIPES('prudentium'),
         COMPAT(6)] } },
 
   { tier: 7, name: 'A River', drops: 700000, unlocks: {
@@ -335,13 +356,16 @@ const TIERS = [
         // (Twilight's arctic armour moved to Tier 5, 2026-11-26)
         'twilightforest:charm_of_keeping_3',
         'twilightforest:twilight_scepter', 'twilightforest:zombie_scepter',
-        'twilightforest:lifedrain_scepter', 'twilightforest:fortification_scepter']),
+        'twilightforest:lifedrain_scepter', 'twilightforest:fortification_scepter'],
+        // Mystical Agriculture's Tertium gear (was 1): a 13-damage sword, armour like warden's (owner decision 2026-11-29)
+        MA_GEAR('tertium')),
       tags: [],
       recipes: [
         TINKERS_MELTING(['refined_obsidian']),
         TINKERS_CASTING(['refined_obsidian']), 'tconstruct:compat/refined_obsidian_ingot', 'tconstruct:smeltery/alloys/molten_refined_obsidian',
         /^mysticalagriculture:essence\/redstone_arsenal\//, MA_ESSENCE('mekanism', ['refined_obsidian_ingot']),
         MA_SEEDS(['flux_infused_ingot', 'flux_infused_gem', 'refined_obsidian']),
+        MA_GEAR_RECIPES('tertium'),
         COMPAT(7)] } },
 
   { tier: 8, name: 'A Flood', drops: 1000000, unlocks: {
@@ -360,7 +384,10 @@ const TIERS = [
         'hexerei:mahogany_broom', 'hexerei:broom_netherite_tip',
         'alexsmobs:tarantula_hawk_elytra',
         // (Twilight's giant sword and pickaxe moved to Tier 5, 2026-11-26)
-        'kubejs:potato_oven'],   // Enchanted Baked Potatoes, for Tiers 9-12 (startup_scripts/potato_press.js)
+        'kubejs:potato_oven'].concat(   // Enchanted Baked Potatoes, for Tiers 9-12 (startup_scripts/potato_press.js)
+        // Mystical Agriculture's Imperium gear (was 1): a 17-damage sword like the dread knight's, armour between warden
+        // and refined obsidian (owner decision 2026-11-29)
+        MA_GEAR('imperium')),
       tags: [],
       recipes: [
         TINKERS_MATERIALS(['manyullyn', 'hepatizon', 'queens_slime', 'cinderslime', 'necronium', 'blazing_bone', 'blazewood',
@@ -372,6 +399,7 @@ const TIERS = [
         MA_ESSENCE('tconstruct', ['manyullyn_ingot', 'hepatizon_ingot', 'queens_slime_ingot']),
         MA_ESSENCE('minecraft', ['netherite_ingot']),
         MA_SEEDS(['manyullyn', 'hepatizon', 'queens_slime', 'netherite', 'diamond', 'emerald']),
+        MA_GEAR_RECIPES('imperium'),
         COMPAT(8)] } },
 
   { tier: 9, name: 'A Tide', drops: 1400000, unlocks: {
@@ -391,7 +419,10 @@ const TIERS = [
         'iceandfire:dragonforge_lightning_core_disabled',
         'iceandfire:dragonsteel_fire_ingot', 'iceandfire:dragonsteel_ice_ingot', 'iceandfire:dragonsteel_lightning_ingot',
         'alexscaves:quarry', 'alexscaves:conversion_crucible', 'alexscaves:extinction_spear',
-        'mekanism:boiler_casing', 'mekanismgenerators:turbine_casing'],
+        'mekanism:boiler_casing', 'mekanismgenerators:turbine_casing'].concat(
+        // Mystical Agriculture's Supremium gear (was 6, with its ingots, which stay there): a 24-damage unbreakable sword
+        // like dragonsteel's, refined obsidian's armour, and the only gear the Flight augment fits (owner decision 2026-11-29)
+        MA_GEAR('supremium')),
       tags: [],
       recipes: [
         TINKERS_MATERIALS(['dragon_scale']),
@@ -404,6 +435,7 @@ const TIERS = [
         'iceandfire:dragonforge/dragonsteel_lightning_ingot',
         /^mysticalagriculture:essence\/draconicevolution\//, MA_ESSENCE('enderio', ['end_steel_ingot']),
         MA_SEEDS(['draconium', 'end_steel']),
+        MA_GEAR_RECIPES('supremium'),
         COMPAT(9)] } },
 
   { tier: 10, name: 'A Sea', drops: 1900000, unlocks: {
@@ -441,9 +473,12 @@ const TIERS = [
         'evilcraft:garmonbozia', 'evilcraft:sanguinary_environmental_accumulator', 'evilcraft:mace_of_destruction',
         'numina:battery_ultimate', 'numina:component_ion_thruster',
         'extrautilitiesreborn:ender_quarry', 'extrautilitiesreborn:rainbow_generator',
-        'alexsmobs:dimensional_carver', 'alexscaves:tremorzilla_egg', 'alexscaves:nuclear_bomb'],
+        'alexsmobs:dimensional_carver', 'alexscaves:tremorzilla_egg', 'alexscaves:nuclear_bomb'].concat(
+        // Mystical Agriculture's Awakened Supremium gear, with its ingots (a 29-damage sword), named so its locks hold
+        // (owner decision 2026-11-29)
+        MA_GEAR('awakened_supremium')),
       tags: [],
-      recipes: [/^mekanism:nucleosynthesizing\//, COMPAT(11)] } },
+      recipes: [/^mekanism:nucleosynthesizing\//, MA_GEAR_RECIPES('awakened_supremium'), COMPAT(11)] } },
 
   // Tier 12 unlocks no recipes. It's the last seal, and it begins the final act (STORY.md, Act V).
   { tier: 12, name: 'Full Measure', drops: 4400000, unlocks: { mods: [], items: [], tags: [], recipes: [] } },
@@ -623,6 +658,8 @@ const USE_LOCKS = {
   'botania:missile_rod': 'use', 'botania:king_key': 'use', 'botania:flugel_eye': 'use',
   'draconicevolution:advanced_dislocator': 'use', 'draconicevolution:player_dislocator': 'use',               // Tier 9
 }
+// Mystical Agriculture's essence bows and crossbows above Inferium, Tiers 6 to 11 (owner decision 2026-11-29; MA_LOCKED)
+TOOLS('mysticalagriculture', MA_LOCKED, MA_DRAWS).forEach(id => { USE_LOCKS[id] = 'use' })
 // PLACE_LOCKS: blocks that can't be placed until their tier opens, by a player, a fake player (a Deployer) or any
 // other entity.
 const PLACE_LOCKS = ['alexscaves:nuclear_bomb', 'alexscaves:tremorzilla_egg', 'extrautilitiesreborn:ender_quarry']   // Tier 11
@@ -671,7 +708,10 @@ const WEAR_LOCKS = [
   // Tiers 10 and 11: the MekaSuit (100% of most damage absorbed), Draconic chestpieces (shields, flight; also worn in
   // the Curios body slot).
   EACH('mekanism', ['mekasuit_helmet', 'mekasuit_bodyarmor', 'mekasuit_pants', 'mekasuit_boots']),
-  EACH('draconicevolution', ['wyvern_chestpiece', 'draconic_chestpiece', 'chaotic_chestpiece']))
+  EACH('draconicevolution', ['wyvern_chestpiece', 'draconic_chestpiece', 'chaotic_chestpiece']),
+  // Tiers 6 to 11: Mystical Agriculture's essence armour above Inferium, from Prudentium (like fiery's) to Awakened
+  // Supremium (owner decision 2026-11-29; MA_LOCKED).
+  SETS('mysticalagriculture', MA_LOCKED))
 // Worn pieces whose power also works from main inventory slot 3 (the 4th hotbar slot), worn or not: Deeper and
 // Darker's warden armour clears Blindness and Darkness in inventoryTick when its slot index is 3, and Forge counts that
 // index within each part of the inventory, so the worn helmet and that hotbar slot both match (WardenArmorItem,
@@ -727,7 +767,10 @@ const WIELD_LOCKS = [
   // Tiers 10 and 11: the Meka-Tool, Draconic tools, weapons and staffs (damage modules: see tools/serverconfig/ModuleStats.cfg).
   ['mekanism:meka_tool'],
   TOOLS('draconicevolution', ['wyvern', 'draconic', 'chaotic'], ['sword', 'axe', 'pickaxe', 'shovel', 'hoe']),
-  EACH('draconicevolution', ['draconic_staff', 'chaotic_staff']))
+  EACH('draconicevolution', ['draconic_staff', 'chaotic_staff']),
+  // Tiers 6 to 11: Mystical Agriculture's essence weapons and tools above Inferium, a 10- to 29-damage sword (owner
+  // decision 2026-11-29; MA_LOCKED). Their bows and crossbows are in USE_LOCKS.
+  TOOLS('mysticalagriculture', MA_LOCKED, MA_HITS))
 // CARRY_LOCKS: items that work from the inventory or a Curios slot, without being worn or held: death prevention, fall
 // and fire immunity, keeping the inventory on death. Nothing stops them but taking them out, so a sealed one found on a
 // player goes into their ender chest (or is dropped at their feet if that's full), checked with the wear lock.

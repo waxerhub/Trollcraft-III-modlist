@@ -54,6 +54,7 @@ tier	set	pieces	armour	toughness	knockback	10	20	40
 5	create:netherite_diving	4	12	12	0.40	6.00	13.60	33.60
 5	create:netherite_backtank	2	16	6	0.20	4.74	11.77	32.69
 5	twilightforest:knightmetal	4	20	4	0.00	3.33	9.33	29.33
+5	mysticalagriculture:inferium	4	21	8	0.00	2.60	7.20	22.40
 5	minecraft:netherite	4	20	12	0.40	2.80	7.20	20.80
 6	iceandfire:blindfold	1	1	0	0.00	9.92	19.84	39.68
 6	iceandfire:earplugs	1	1	0	0.00	9.92	19.84	39.68
@@ -78,6 +79,7 @@ tier	set	pieces	armour	toughness	knockback	10	20	40
 6	deeperdarker:resonarium	4	18	4	0.00	4.13	10.93	32.53
 6	twilightforest:yeti	4	20	12	0.00	2.80	7.20	20.80
 6	twilightforest:fiery	4	24	6	0.00	2.00	5.37	19.89
+6	mysticalagriculture:prudentium	4	23	9	0.00	2.00	5.36	18.26
 6	iceandfire:tide_blue	4	23	10	0.00	2.00	5.16	17.42
 6	iceandfire:tide_bronze	4	23	10	0.00	2.00	5.16	17.42
 6	iceandfire:tide_deepblue	4	23	10	0.00	2.00	5.16	17.42
@@ -108,14 +110,18 @@ tier	set	pieces	armour	toughness	knockback	10	20	40
 7	twilightforest:arctic	4	16	8	0.00	4.60	11.20	30.40
 7	redstone_arsenal:flux	4	20	4	0.00	3.33	9.33	29.33
 7	deeperdarker:warden	4	24	16	0.40	2.00	4.00	12.27
+7	mysticalagriculture:tertium	4	26	10	0.00	2.00	4.00	12.62
 8	alexsmobs:tarantula_hawk_elytra	1	3	0	0.00	9.76	19.52	39.04
 8	mekanismtools:lapis_lazuli	4	9	0	0.00	8.40	18.56	37.12
 8	mekanismtools:refined_glowstone	4	20	0	0.00	4.00	12.00	33.60
 8	mekanismtools:bronze	4	18	4	0.00	4.13	10.93	32.53
 8	mekanismtools:steel	4	20	8	0.00	3.00	8.00	24.00
 8	mekanismtools:osmium	4	21	12	0.40	2.40	6.40	19.20
+8	mysticalagriculture:imperium	4	27	11	0.00	2.00	4.00	10.27
 8	mekanismtools:refined_obsidian	4	31	20	0.80	2.00	4.00	8.00
+9	mysticalagriculture:supremium	4	29	12	0.00	2.00	4.00	8.00
 10	mekanism:mekasuit_bodyarmor	1	8	3	0.10	8.25	18.72	37.44
+11	mysticalagriculture:awakened_supremium	4	36	14	0.40	2.00	4.00	8.00
 
 # Weapons (damage a hit; a second at the shown speed)
 tier	item	damage	speed	per_second	ability
@@ -209,12 +215,16 @@ tier	item	damage	speed	per_second	ability
 4	mekanism:atomic_disassembler	5	1.6	8.0	hits for 21 at sword speed; mines anything at up to 128 speed
 4	tinker_rapier:estoc_tic	2.5	1.8	4.5	trait piercing (bonus damage through armour); right-click lunge
 4	tinker_rapier:rapier_tic	1.5	2.75	4.1	sting: on hitting a living target without a chestplate, an extra 0.8 x (0.75 x A x (0.2 + 
+5	mysticalagriculture:inferium_axe	11	1	11.0	an augment slot (tier 1)
 5	minecraft:netherite_axe	10	1	10.0	disables shields (vanilla axe)
 5	twilightforest:knightmetal_axe	10	1	10.0	+2 damage to unarmoured targets (armour value 0)
+5	mysticalagriculture:inferium_scythe	9	1.2	10.8	an augment slot (tier 1)
+5	mysticalagriculture:inferium_sword	8	1.6	12.8	an augment slot (tier 1)
 5	minecraft:netherite_sword	8	1.6	12.8	sweep (vanilla)
 5	twilightforest:knightmetal_sword	7	1.6	11.2	+2 damage to armoured targets (x armour cover fraction, rounded down; +2 if armour value b
 5	enderio:dark_steel_sword	7	1.6	11.2	"The Ender": 7% chance of a mob head on kill; empowered upgrade (energy shields durability
 5	aether:zanite_sword	6	1.6	9.6	Damage rises as it wears: tooltip = 6 + max(0, round(d/25 - 2.5)), d = durability used (0-
+5	mysticalagriculture:inferium_pickaxe	6	1.2	7.2	an augment slot (tier 1)
 5	twilightforest:knightmetal_pickaxe	5	1.2	6.0	+2 damage to armoured targets (as sword)
 6	iceandfire:dragonsteel_fire_axe	30	1	30.0	sets target alight 15 s + knockback 1; disables shields
 6	iceandfire:dragonsteel_ice_axe	30	1	30.0	freezes target 15 s + Slowness III 15 s + knockback 1; disables shields
@@ -234,13 +244,17 @@ tier	item	damage	speed	per_second	ability
 6	iceandfire:troll_weapon_trunk	17	0.5	8.5	swing only lands at >= 95% charge
 6	iceandfire:troll_weapon_trunk_frost	17	0.5	8.5	swing only lands at >= 95% charge
 6	iceandfire:dread_knight_sword	17	1.6	27.2	none beyond stats (17 per hit at sword speed)
+6	mysticalagriculture:prudentium_axe	13	1	13.0	an augment slot (tier 2)
 6	iceandfire:tide_trident	13	1.1	14.3	thrown: 12 damage (vanilla trident 8)
+6	mysticalagriculture:prudentium_scythe	11	1.2	13.2	an augment slot (tier 2)
 6	iceandfire:ghost_sword	11	3	33.0	each swing also fires a spectral sword (base damage = attack modifiers x 0.5 = 5)
+6	mysticalagriculture:prudentium_sword	10	1.6	16.0	an augment slot (tier 2)
 6	iceandfire:dragonbone_axe	10	1	10.0	disables shields
 6	iceandfire:dragonbone_sword_fire	9.5	1.6	15.2	vs ice dragons +13.5 (inFire); sets target alight 5 s; knockback 1
 6	iceandfire:dragonbone_sword_ice	9.5	1.6	15.2	vs fire dragons +13.5 (drown); frozen + Slowness III and Mining Fatigue III 5 s; knockback
 6	iceandfire:dragonbone_sword_lightning	9.5	1.6	15.2	lightning bolt on target (not at <=20% swing charge); vs fire/ice dragons +9.5; knockback 
 6	alexscaves:primitive_club	9	0.25	2.3	Stunned 7.5 s on hit (chance; 4 s on players I)
+6	mysticalagriculture:prudentium_pickaxe	8	1.2	9.6	an augment slot (tier 2)
 6	twilightforest:fiery_sword	8	1.6	12.8	sets target alight 15 s (not fire-immune targets); no Fire Aspect; fire-resistant item
 6	iceandfire:dragonbone_sword	8	1.6	12.8	
 6	iceandfire:silver_axe	7	1	7.0	extra magic hit of (sword stat + 3) against undead (I: hurt cooldown leaves only the exces
@@ -270,8 +284,12 @@ tier	item	damage	speed	per_second	ability
 6	iceandfire:myrmex_jungle_pickaxe	3	1.2	3.6	extra generic hit of (stat + 5) on non-arthropods and death worms (I: excess over first hi
 6	iceandfire:copper_pickaxe	2	1.2	2.4	
 6	iceandfire:hippocampus_slapper	2	1.6	3.2	Slowness III + Nausea III 5 s, knockback 3
+7	mysticalagriculture:tertium_axe	16	1	16.0	an augment slot (tier 3)
+7	mysticalagriculture:tertium_scythe	14	1.2	16.8	an augment slot (tier 3)
 7	extrautilitiesreborn:kikoku	14	3.2	44.8	14 damage at 3.2 swings/s, never wears out
+7	mysticalagriculture:tertium_sword	13	1.6	20.8	an augment slot (tier 3)
 7	deeperdarker:warden_axe	11	1	11.0	none: a plain vanilla AxeItem; fire-resistant item; enchantability 18; level 5 is not in F
+7	mysticalagriculture:tertium_pickaxe	11	1.2	13.2	an augment slot (tier 3)
 7	redstone_arsenal:flux_trident	10.5	1.1	11.6	+2 reach; throwable; plunge attack on landing (fall damage x0.4 while plunging)
 7	redstone_arsenal:flux_axe	10	1	10.0	
 7	redstone_arsenal:flux_hammer	9.5	0.6	5.7	area mining; empowered shockwave (FluxHammerShockwave)
@@ -285,9 +303,13 @@ tier	item	damage	speed	per_second	ability
 7	extrautilitiesreborn:healing_axe	5	6	30.0	hitting changes the target's health by up to 4 (heals the living, XU2 style); heals its ho
 7	extrautilitiesreborn:destruction_pickaxe	5	1	5.0	
 7	powersuits:powerfist	2	4	8.0	tool modules (pickaxe, axe, shovel, hoe, shears, AOE, vein miner); weapon modules: plasma 
+8	mysticalagriculture:imperium_axe	20	1	20.0	an augment slot (tier 4)
+8	mysticalagriculture:imperium_scythe	18	1.2	21.6	an augment slot (tier 4)
+8	mysticalagriculture:imperium_sword	17	1.6	27.2	an augment slot (tier 4)
 8	mekanismtools:refined_obsidian_paxel	17	1.6	27.2	pickaxe+axe+shovel in one; axe-level damage at sword speed
 8	mekanismtools:refined_obsidian_axe	16	1.1	17.6	
 8	mekanism_weaponry:railgun	16	1	16.0	steel-rod projectile, 5 rods per load (reload 55 ticks); second mode scales stats x2; scop
+8	mysticalagriculture:imperium_pickaxe	15	1.2	18.0	an augment slot (tier 4)
 8	mekanismtools:osmium_paxel	14	1.6	22.4	pickaxe+axe+shovel in one; axe-level damage at sword speed
 8	mekanismtools:osmium_axe	13	0.7	9.1	
 8	twilightforest:giant_sword	12	0.5	6.0	+2.5 block reach and +2.5 entity reach (main hand)
@@ -328,8 +350,12 @@ tier	item	damage	speed	per_second	ability
 8	create_sabers:double_zinc_saber	4	1.8	7.2	Scattered Zinc 10 s on hit; twin_blade preset; held lit: Better Combat two-handed; blockin
 8	mekanismtools:lapis_lazuli_pickaxe	3	1.2	3.6	
 8	mekanism_weaponry:tesla_minigun	2.5	5	12.5	electric bolts: 12.5 damage per second; heat 5 per shot; a Fire Rate Chip 4 takes the cool
+9	mysticalagriculture:supremium_axe	27	1	27.0	an augment slot (tier 5)
+9	mysticalagriculture:supremium_scythe	25	1.2	30.0	an augment slot (tier 5)
+9	mysticalagriculture:supremium_sword	24	1.6	38.4	an augment slot (tier 5)
 9	draconicevolution:chaotic_axe	22.5	2	45.0	AOE attack module (sweeps 1.5x range); modules: damage, speed, AOE, energy, tree harvest; 
 9	draconicevolution:chaotic_staff	22.5	1	22.5	pickaxe+axe+shovel+hoe+sword; AOE; elemental damage modules (fire/ice/lightning)
+9	mysticalagriculture:supremium_pickaxe	22	1.2	26.4	an augment slot (tier 5)
 9	draconicevolution:chaotic_sword	17.5	3.2	56.0	AOE attack module (sweeps 1.5x range); modules: damage, speed, AOE, energy, fire-immune it
 9	draconicevolution:draconic_axe	15.75	1.5	23.6	AOE attack module (sweeps 1.5x range); modules: damage, speed, AOE, energy, tree harvest; 
 9	draconicevolution:draconic_staff	15.75	0.75	11.8	pickaxe+axe+shovel+hoe+sword; AOE; elemental damage modules (fire/ice/lightning)
@@ -342,3 +368,7 @@ tier	item	damage	speed	per_second	ability
 9	botania:terra_sword	8	1.6	12.8	full-charge swing fires a beam: 8 damage (4 + tier 4) to each living entity it passes, up 
 9	draconicevolution:wyvern_pickaxe	6.25	1.5	9.4	modules: damage, speed, AOE, energy, fire-immune item; energy-powered (no durability)
 10	mekanism:meka_tool	5	1.6	8.0	attack amplification x4 (+4/8/16/24/32; 2,000 J per 4 bonus damage = 16 kJ/hit at +32); te
+11	mysticalagriculture:awakened_supremium_axe	32	1	32.0	two augment slots (tier 5)
+11	mysticalagriculture:awakened_supremium_scythe	30	1.2	36.0	two augment slots (tier 5)
+11	mysticalagriculture:awakened_supremium_sword	29	1.6	46.4	two augment slots (tier 5)
+11	mysticalagriculture:awakened_supremium_pickaxe	27	1.2	32.4	two augment slots (tier 5)

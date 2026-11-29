@@ -208,18 +208,34 @@ No real player was online. Packs were sent at a Forge stand-in player through `/
 - **`/reload`:** five reloads, each loading all 27 scripts with 0 errors and 0 warnings. That the old pack loop stops on a
   reload is checked by the offline tests only: the loop acts only for real players.
 
+**With the owner playing** (the same day, on the test server). The stand-in couldn't do these: Blue Skies keeps
+progression in its own player data, which Forge's stand-in players don't have, and the packs and pay act only for players
+in the server's player list.
+- **The penalty, then the conquest:**
+  - Before the conquest, about 22 netherite sword hits took a 52-health Polargeist only to 15.6, about 1.7 a hit (2.4 at
+    most for a full swing).
+  - `/harshskies conquer` worked: Blue Skies' own command succeeded for the real player.
+  - Afterwards, 9 hits killed a fresh one, about 5.8 a hit (8 for a full swing). So the conquest lifts the penalty.
+  - `/harshskies unconquer` worked too, setting progression 2 in both dimensions.
+- **Automatic packs:** the first came 55 seconds after packs were switched on, and more followed about once a minute. In
+  the Slushlands they included Shrumpties, that biome's own monster.
+- **Elites for a real player:**
+  - Two Elites at 4× health: an Armored Frost Spirit at 80 and a Shrumpty at 64. One was forced, the other won its own
+    10% roll.
+  - Killing them dropped 4 Enchanted Potatoes, which the player picked up, and gave 3 Hush Coins (the black market's log:
+    "+2 coins (Harsh Skies Elite)", then "+1").
+- **Packs left behind:** packs a player outruns stay where they came, beyond the monsters' 32-block sight, and despawn
+  once the player is far enough away.
+- **Ticks:** 11 to 13 ms with one player and packs around.
+
 ## What couldn't be verified
 
-**With a real player** (the stand-in can't do it):
-- **The conquest command:** Blue Skies keeps progression in its own player data, which Forge's stand-in players don't
-  have, so its command returned 0 for the stand-in. A real player always has that data, but `/harshskies conquer
-  <player>` still needs one try, ideally on the test server: check the reply says they've conquered the Skies, then hit a
-  monster with a netherite sword in the Everbright (full damage rather than 2.4). `unconquer` should bring the 2.4 back.
-  What else progression 3 opens in Blue Skies, if anything, is unknown.
-- **The automatic packs:** the timer, the AFK check and the first-visit message, which run only for players in the
-  server's player list.
-- **The pay:** Elite and crate drops for a real player's kills, the coins, and a key-summoned boss in a real dungeon
-  paying once (and its arc re-summon not paying). The offline tests cover all of it.
+- **A boss in a real dungeon:** a key-summoned boss paying once (the hoard, Drops, Souls and Grit), and its arc re-summon
+  not paying. Only the parts were tried: the boss methods, `bossPays`, and the hoard table. The offline tests cover the
+  rest.
+- **Crates:** about ten ordinary pack monsters were killed and none dropped one, which is ordinary luck at 10% each.
+- **The first-visit message and the AFK check:** not watched for in the test.
+- **What else progression 3 opens in Blue Skies,** if anything.
 - **Packs in harder terrain:** caves, forests (treetops count as ground), shores and steep ground.
-- **The balance and the cost:** whether ×2 health and packs of 2–3 a minute feel right against Blue Skies' own gear,
-  whether the pay is worth the trip, and the tick cost with players there.
+- **The balance and the cost with a full server:** whether ×2 health and packs of 2–3 a minute feel right against Blue
+  Skies' own gear, whether the pay is worth the trip, and the tick cost with many players there.

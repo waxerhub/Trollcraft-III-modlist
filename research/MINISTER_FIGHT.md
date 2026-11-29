@@ -1,5 +1,8 @@
 # The Minister: the final boss (design brief)
 
+**On hold** (owner, 29 November 2026: "let's put this project on hold for a bit"). Nothing is designed or built yet;
+pick up from the open decisions in section 6, and the CustomNPCs trial, when the owner says.
+
 Compiled on 29 November 2026 to start designing the fight with the Minister at the end of Part II, and to make sure it
 can stand up to end-game gear. **A brief, not a design:** every story and balance call in it is the owner's. It gathers
 what the story already says, what the Blood Pool track gives players by the end, the numbers on their gear, and what that

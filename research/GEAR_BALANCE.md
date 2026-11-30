@@ -14,6 +14,9 @@ make sure abilities are locked and make sure the whole thing is balanced". This 
 - **29 November, Mystical Agriculture** (the owner: Imperium gear "is very powerful to be unlocked at tier 1"): each
   essence set placed by its numbers, Inferium 5, Prudentium 6, Tertium 7, Imperium 8, Supremium 9 and Awakened
   Supremium 11. Copies players made while it was open are held until their tier, by the 25 November rule.
+- **30 November, Tinkers' dragonsteel stays at Tier 9:** accepted as the Tinkers top end, though a dragonsteel Tinker's
+  Rapier (42.5 to 63 a hit) out-hits the Tier 10 Meka-Tool. Ice and Fire's own dragonsteel (Tier 9) was checked too and
+  fits its tier.
 
 The tables below show the tiers after the moves.
 

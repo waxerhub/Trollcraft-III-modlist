@@ -193,6 +193,7 @@ tier	item	damage	speed	per_second	ability
 2	botania:thunder_sword	8	2.5	20.0	on hit chains to 4 mobs within 8 blocks (10 in a thunderstorm) for 5, 4, 3, 2 damage (11..
 2	botania:star_sword	8	1.6	12.8	swinging calls falling stars at the target spot (5 damage, 25% chance 10); 12-tick interva
 2	ars_nouveau:enchanters_sword	8	1.6	12.8	casts its inscribed spell on each hit; mana discount
+2	reliquary:mercy_cross	7	1.6	11.2	against undead the damage modifier is 12 (13 total)
 2	botania:manasteel_sword	6	1.6	9.6	repairs with mana
 2	botania:elementium_sword	6	1.6	9.6	repairs with mana; boosts pixies (I)
 2	botania:ender_dagger	6	2.75	16.5	+20 damage hit to endermen (Soulscribe)
@@ -260,7 +261,6 @@ tier	item	damage	speed	per_second	ability
 6	iceandfire:silver_axe	7	1	7.0	extra magic hit of (sword stat + 3) against undead (I: hurt cooldown leaves only the exces
 6	iceandfire:myrmex_desert_axe	7	1	7.0	extra generic hit of (stat + 5) on non-arthropods and death worms (I: excess over first hi
 6	iceandfire:myrmex_jungle_axe	7	1	7.0	extra generic hit of (stat + 5) on non-arthropods and death worms (I: excess over first hi
-6	reliquary:mercy_cross	7	1.6	11.2	against undead the damage modifier is 12 (13 total)
 6	iceandfire:hippogryph_sword	6.5	1.6	10.4	every player hit also sweeps all mobs within 3 blocks of the target (1 + sweeping ratio x 
 6	twilightforest:fiery_pickaxe	6	1.2	7.2	auto-smelts drops; sets target alight 15 s
 6	iceandfire:copper_axe	6	1	6.0	disables shields
@@ -278,7 +278,6 @@ tier	item	damage	speed	per_second	ability
 6	iceandfire:copper_sword	4	1.6	6.4	
 6	alexscaves:limestone_spear	4	1	4.0	throwable spear
 6	alexscaves:sharpened_candy_cane	4	8	32.0	very fast stabs
-6	reliquary:magicbane	4	1.6	6.4	on hit random harmful effects (Weakness/Slowness/Poison, 5 s, level up to III)
 6	iceandfire:silver_pickaxe	3	1.2	3.6	extra magic hit of (sword stat + 3) against undead (I: hurt cooldown leaves only the exces
 6	iceandfire:myrmex_desert_pickaxe	3	1.2	3.6	extra generic hit of (stat + 5) on non-arthropods and death worms (I: excess over first hi
 6	iceandfire:myrmex_jungle_pickaxe	3	1.2	3.6	extra generic hit of (stat + 5) on non-arthropods and death worms (I: excess over first hi
@@ -337,6 +336,7 @@ tier	item	damage	speed	per_second	ability
 8	mekanismtools:osmium_pickaxe	6	1.2	7.2	
 8	mekanismtools:refined_glowstone_sword	6	1.6	9.6	
 8	mekanism_weaponry:gauntlet	6	1	6.0	launches the target (0.55 knockback)
+8	reliquary:magicbane	5	1.6	8.0	5 damage plus 1 for every enchantment level on it (no cap read; about 27 with Sharpness V 
 8	mekanismtools:lapis_lazuli_sword	5	1.6	8.0	
 8	mekanismtools:steel_pickaxe	5	1.2	6.0	
 8	mekanismtools:bronze_pickaxe	4	1.2	4.8	

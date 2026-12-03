@@ -60,15 +60,15 @@ Copy them, restart once (for the startup scripts), then `/reload` after any late
 |---|---|---|---|---|
 | 0 | (start) | | | Vanilla, Twilight Forest, the Aether and Deeper and Darker's Otherside (each minus its later gear), Tinkers up to the smeltery, and every mod not listed |
 | 1 | A Trickle | 20,000 | First Sparks | Create, Mystical Agriculture (its essence gear comes later, Tiers 5 to 11: below) |
-| 2 | A Puddle | 60,000 | The Green Art | Botania, Ars Nouveau, EvilCraft, Hexerei's cauldron; Extra Utilities' spikes and compressed cobblestone, ahead of the rest of the mod at Tier 7 (owner decision, 10 November 2026) |
+| 2 | A Puddle | 60,000 | The Green Art | Botania, Ars Nouveau, EvilCraft, Hexerei's cauldron; Reliquary's tools and conveniences (its stronger items come later, Tiers 4 to 10: below); Extra Utilities' spikes and compressed cobblestone, ahead of the rest of the mod at Tier 7 (owner decision, 10 November 2026) |
 | 3 | A Basin | 120,000 | Iron and Oil | Immersive Engineering, steel, Create brass; **the Nether** |
-| 4 | A Font | 200,000 | The First Circuit | Mekanism (2×), Create mechanical crafting, TF steeleaf, the Aether's gravitite, resonarium tools |
-| 5 | A Spring | 320,000 | The Nether Forge | Thermal, Ender IO, the Tinkers foundry and cobalt, netherite, Mekanism 3×, the Infusion Altar, TF knightmetal, the zanite sword; Tinkers' nahuatl, TF's giant sword and pickaxe and arctic armour, Ars Nouveau's enchanter's sword (gear check, 26 November 2026); Mystical Agriculture's Inferium gear (29 November); **the price revealed**, and the Potato Press |
-| 6 | A Stream | 480,000 | Terrasteel and Storage | AE2 and addons, Extreme Reactors, Reliquary, Alex's Caves, Ice and Fire, Terrasteel and the terra blade, Mekanism 4×, TF fiery and yeti, Supremium ingots, Mystical Agriculture's Prudentium gear |
+| 4 | A Font | 200,000 | The First Circuit | Mekanism (2×), Create mechanical crafting, TF steeleaf, the Aether's gravitite, resonarium tools; Reliquary's Angelic Feather, Infernal Claws and Pedestal |
+| 5 | A Spring | 320,000 | The Nether Forge | Thermal, Ender IO, the Tinkers foundry and cobalt, netherite, Mekanism 3×, the Infusion Altar, TF knightmetal, the zanite sword; Tinkers' nahuatl, TF's giant sword and pickaxe and arctic armour, Ars Nouveau's enchanter's sword (gear check, 26 November 2026); Mystical Agriculture's Inferium gear (29 November); Reliquary's Infernal Chalice (2 December); **the price revealed**, and the Potato Press |
+| 6 | A Stream | 480,000 | Terrasteel and Storage | AE2 and addons, Extreme Reactors, Alex's Caves, Ice and Fire, Terrasteel and the terra blade, Mekanism 4×, TF fiery and yeti, Supremium ingots, Mystical Agriculture's Prudentium gear; Reliquary's Rending Gale, Phoenix Down, Mob Charms, Interdiction Torch and grenade |
 | 7 | A River | 700,000 | Power and Rails | RFTools, Modular Powersuits, Redstone Arsenal, Blue Power, Extra Utilities, Create trains, Mekanism 5×, TF carminite, Deeper and Darker's warden gear and resonarium armour, Ice and Fire's sea serpent armour, Mystical Agriculture's Tertium gear |
-| 8 | A Flood | 1,000,000 | The Deep Forge | TAIGA, TC Integrations, Create Big Cannons, Mekanism Tools and Weaponry, Advanced AE, the Tinkers end-game alloys, Tinker's Rapier, Ice and Fire's dread knight and ghost swords and dragonbone arrows, Mystical Agriculture's Imperium gear, the Potato Oven |
-| 9 | A Tide | 1,400,000 | Wither and Star | Draconic Evolution, Gaia, the End tier of Ender IO, dragonsteel, the sonorous staff, Kikoku and the Etheric Sword, TAIGA's alloys that need End ores, Mystical Agriculture's Supremium gear; **the End** |
-| 10 | A Sea | 1,900,000 | Fission and Wyvern | RFTools Dimensions, fission, the MekaSuit, Draconic Wyvern, AE2 quantum and spatial |
+| 8 | A Flood | 1,000,000 | The Deep Forge | TAIGA, TC Integrations, Create Big Cannons, Mekanism Tools and Weaponry, Advanced AE, the Tinkers end-game alloys, Tinker's Rapier, Ice and Fire's dread knight and ghost swords and dragonbone arrows, Mystical Agriculture's Imperium gear, Reliquary's handgun, Magicbane and Tome of Alkahestry, the Potato Oven |
+| 9 | A Tide | 1,400,000 | Wither and Star | Draconic Evolution, Gaia, the End tier of Ender IO, dragonsteel, the sonorous staff, Kikoku and the Etheric Sword, TAIGA's alloys that need End ores, Mystical Agriculture's Supremium gear, Reliquary's Twilight Cloak and Eye of Ender staffs; **the End** |
+| 10 | A Sea | 1,900,000 | Fission and Wyvern | RFTools Dimensions, fission, the MekaSuit, Draconic Wyvern, AE2 quantum and spatial, Reliquary's Apothecary potions |
 | 11 | An Ocean | 2,400,000 | Awakened | Mekanism SPS and antimatter, Draconic Awakened and Chaotic, Advanced AE quantum, Awakened Supremium and its gear, the Ender Quarry, the nuke |
 | 12 | Full Measure | 4,400,000 | | No recipes of its own: the last seal, which begins the final act (STORY.md, Act V). Renamed from "The Siege" and raised from 3,000,000 (owner decisions, 13 November 2026). The Blood God's power is full: every tier's crafting and every upgrade-tree node open for everyone (`OPEN_ALL_TIER`, owner decision, 15 November 2026) |
 
@@ -106,6 +106,22 @@ Copy them, restart once (for the startup scripts), then `/reload` after any late
 - **What stays:** the watering cans, essences, ingots, seeds, furnaces and the rest of the mod.
 - **The upgrade recipes** (each set is made from the one below it) are Cucumber's own type, `cucumber:shaped_transfer_damage`, which keeps the lower piece's enchantments and augments. They're sealed by id as well as by item (`MA_GEAR_RECIPES`), in case the output filter can't read their result. They still have no rank check (PROGRESSION_AUDIT.md, section 2).
 - **Copies made while they were open are locked** until their tier: Prudentium and up can't be worn, hit, mine or be drawn (`MA_LOCKED`). Inferium has netherite's numbers and is left alone.
+
+**Reliquary by item** (owner decision, 2 December 2026). The whole mod was sealed at Tier 6, so its farm lily pad waited as long as its handgun. Now the mod opens at Tier 2 and each stronger item waits for the tier its power fits. Every item's numbers and the reasons are in [research/RELIQUARY_TIERS.md](../../research/RELIQUARY_TIERS.md):
+
+| Tier | Items | Why |
+|---|---|---|
+| 2 | The mod itself: Lilypad of Fertility, Harvest Rod, Coin of Fortune, Void Tear, the torch and shear tools, Hero's Medallion, Kraken Shell, Cross of Mercy, the two snowball staffs, Destruction Catalyst, display pedestals and the rest | Tools and conveniences |
+| 4 | Angelic Feather, Infernal Claws, the working Pedestal (`RELIQUARY_PEDESTALS`) | No fall damage and fire immunity, paid in hunger; a Pedestal hits mobs for its owner, like a Deployer |
+| 5 | Infernal Chalice | Lava immunity and 500 buckets of lava carried |
+| 6 | Rending Gale, Phoenix Down, Angelheart Vial, Witherless Rose, Interdiction Torch, Mob Charms, Charm Belt and fragments, Rod of Lyssa, Holy Hand Grenade | Where the mod was: flight, pocket totems, mob repelling, stealing |
+| 8 | Hunter's Handgun with its parts, bullets and magazines (`RELIQUARY_GUN`); Magicbane; Tome of Alkahestry | 23 to 45 damage a second at range; 1 more damage for every enchantment level; a diamond for 64 redstone |
+| 9 | Twilight Cloak; Ender Staff, Salamander's Eye, Pyromancer's Staff, Serpent Staff; the Tome's nether star recipe | No monster targets the cloak's holder in the dark, which is all of the Otherside. The other four need an Eye of Ender |
+| 10 | Apothecary Mortar and Cauldron, potion essence, condensed potions, tipped arrows (`RELIQUARY_POTIONS`) | Three ingredients and glowstone reach level V, and Resistance V is no damage at all |
+
+- **Recipes of Reliquary's own types are sealed by id too,** since an output filter may not read their result: the Mob Charm, fragments into spawn eggs, potion bullets and every magazine, tipped arrows, and the Tome's recipes, which make ordinary items (`RELIQUARY_ALKAHESTRY`).
+- **The locks follow the new tiers.** The Glacial Staff, Ice Magus Rod, Destruction Catalyst, Cross of Mercy and Kraken Shell, now Tier 2 and weak, left the lock lists. The Holy Hand Grenade, Serpent Staff, potions, Infernal Chalice, Mob Charms and tipped arrows joined them.
+- **Not changed** (the proposal's open choices): potions aren't capped by config, charms can still be made for vindicators and pillagers (the Shrine's Inspectors), and the Rod of Lyssa still steals from players.
 
 **Unlocking a tier:** the players break the seal by vote (owner decision, 10 November 2026).
 1. **When the Pool reaches a tier,** everyone sees "[BLOOD GOD] The Blood Pool overflows. Tier 3 (A Basin) waits for the Ministry's seal to break." (it goes to Discord too). Nothing opens yet.
@@ -196,16 +212,16 @@ A sealed mod, item, tag or recipe **can't be crafted** until its tier opens. Its
 **The exception: what Part I players brought (`USE_LOCKS`, `PLACE_LOCKS`, `SPAWN_LOCKS`).** Players kept their whole Part I inventory, and everything was craftable in Part I, so a sealed item made then would work from day one. These items can't be used or placed until their tier opens, however a player got one. Each item's tier is its own in `TIERS`, so it works again the moment that tier opens. The player is told why on the action bar ("The Raygun is sealed until the Blood Pool opens Tier 6 (A Stream).").
 
 - **History:** owner requests, 9 November 2026. First the Raygun, after one carried over from Part I still fired. Then the right-click items and Tier 11 blocks from the carry-over list. A Part I player file from 20 October had a Nuclear Bomb, among other things.
-- **Use locks (`USE_LOCKS`):** 73 items that work by being used (39 from 9 November, 24 more on 25 November with the rest of the sealed gear, below, and Mystical Agriculture's bows and crossbows from Prudentium up on 29 November). Each has a mode:
+- **Use locks (`USE_LOCKS`):** 75 items that work by being used (39 from 9 November, 24 more on 25 November with the rest of the sealed gear, below, Mystical Agriculture's bows and crossbows from Prudentium up on 29 November, and Reliquary's by item on 2 December: three weak ones out, five in). Each has a mode:
   - `use`: right-clicking with it is refused, in the air or on a block or mob that doesn't take the click.
   - `block`: that, and right-clicking a block with it, for tools that act on the block they're used on. A gun is only `use`, so holding one doesn't stop a player opening a chest.
   - `mob`: that, and right-clicking a mob with it.
 
   | Kind | Items (tier) |
   |---|---|
-  | Guns and bows | IE Railgun, Revolver, Chemthrower (3); Mekanism Electric Bow, Flamethrower (4); Raygun, Dreadbow, AE2 Matter Cannon, Reliquary Handgun (6); Flux Bow, Flux Trident (7); Mekanism Weaponry Railgun, Tesla Minigun (8); Draconic wyvern, draconic and chaotic bows (9) |
-  | Staffs, maces, grenades | EvilCraft Necromancer Staff, Mace of Distortion, Lightning Grenade (2); Reliquary Pyromancer Staff, Glacial Staff, Ice Magus Rod, Destruction Catalyst (`block`), Galena Gauntlet (6); Mace of Destruction (11) |
-  | Travel and flight | EvilCraft broom, Rod of the Skies (2); Portable Teleporter (4); Staff of Travelling (5); Ender Staff, Rending Gale (6); Dislocator (9); Dimensional Carver (11) |
+  | Guns and bows | IE Railgun, Revolver, Chemthrower (3); Mekanism Electric Bow, Flamethrower (4); Raygun, Dreadbow, AE2 Matter Cannon (6); Flux Bow, Flux Trident (7); Mekanism Weaponry Railgun, Tesla Minigun, Reliquary Handgun (8); Draconic wyvern, draconic and chaotic bows (9) |
+  | Staffs, maces, grenades | EvilCraft Necromancer Staff, Mace of Distortion, Lightning Grenade (2); Galena Gauntlet, Reliquary's Holy Hand Grenade (6); Reliquary's Pyromancer Staff and Serpent Staff (9); Reliquary's potions, drunk or thrown (10); Mace of Destruction (11) |
+  | Travel and flight | EvilCraft broom, Rod of the Skies (2); Portable Teleporter (4); Staff of Travelling (5); Rending Gale (6); Dislocator, Ender Staff (9); Dimensional Carver (11) |
   | Used on blocks or mobs | Rods of the Lands, the Highlands and the Shifting Crust (`block`), Rod of Terra Firma (2); Entropy Manipulator (`block`), Totem of Possession (`mob`) (6) |
 - **Place locks (`PLACE_LOCKS`):** the **Nuclear Bomb**, the **Tremorzilla Egg** and the **Ender Quarry** (all Tier 11) can't be placed by a player, a fake player (a Deployer) or anything else.
 - **Spawn locks (`SPAWN_LOCKS`):** a dispenser fires a Nuclear Bomb as a primed bomb, with no block placed. That's Alex's Caves' own dispenser behaviour (`ACItemRegistry$7`, read with `javap`), so the place lock can't catch it. So a `alexscaves:nuclear_bomb` entity is stopped from spawning until Tier 11, and the log says so. The dispenser still uses up the bomb. It also stops `/summon` of a primed bomb.
@@ -221,6 +237,7 @@ A sealed mod, item, tag or recipe **can't be crafted** until its tier opens. Its
   - **22 November 2026 (owner decision):** the Aether's dungeons hand out the zanite sword and gravitite gear, which crafting locks can't touch, and Deeper and Darker's gear could be traded or brought. So both mods' sealed gear can't be worn or fought with until its tier opens.
   - **25 November 2026 (owner decision):** "lock all sealed gear". Every sealed item with a real power is held now, however it was got (a Part I inventory, loot, a drop, a trade). The gear check behind the lists is [research/GEAR_BALANCE.md](../../research/GEAR_BALANCE.md).
   - **29 November 2026 (owner decision):** Mystical Agriculture's essence gear from Prudentium up, 65 more locks (20 worn, 35 wielded, 10 drawn). It was craftable from Tier 1 until then, so players may already own some: it's held until its new tier.
+  - **2 December 2026 (owner decision):** Reliquary by item. Its locks follow each item's new tier (above).
 - **Who:** the player is told why on the action bar, ops in survival are held too, and creative players are exempt.
 - **Kit items** handed out by the Gladiator Arena, the Purge or the Shrine's night (marked `GladiatorKit`, `PurgeKit` or `ShrineKit`, `KIT_MARKS`) are never held. The arena's Troll Smasher and Terra Knight kits carry sealed gear.
 - **Which tier:** each lock opens at the item's own tier in `TIERS`, or at a later one in `LOCK_TIERS`.
@@ -238,24 +255,26 @@ A sealed mod, item, tag or recipe **can't be crafted** until its tier opens. Its
   - **When they're checked:** every second (`WEAR_CHECK_TICKS`), each player's armour slots and Curios slots are checked, and a piece put on from the inventory screen or by a dispenser comes off at once (`PlayerEvents.inventoryChanged`). A sealed piece is taken off into the inventory, or dropped at the player's feet if it's full, and the log says whose and what.
   - **Right-clicking one to put it on is refused** (armour, and Curios' right-click equip).
   - **Warden armour in main slot 3** (the 4th hotbar slot) clears Blindness and Darkness worn or not (`SLOT_3_LOCKS`). So a sealed piece there is moved out, and pieces taken off are never put back there.
-- **Wield (`WIELD_LOCKS`, 162 items):**
+- **Wield (`WIELD_LOCKS`, 161 items):**
   - **The first 17:** gravitite and resonarium tools (Tier 4), the zanite sword (5), warden tools (7) and the sonorous staff (9).
   - **The rest:**
     - **Tier 5:** Ars Nouveau's enchanter's sword, and Twilight's giant sword and pickaxe.
-    - **Tier 6:** Ice and Fire's troll weapons, elemental dragonbone swords, tide trident and others; Twilight's fiery sword and pickaxe; the Terra Blade, Thundercaller, Starcaller, Terra Shatterer and Terra Truncator; Alex's Caves' weapons; Reliquary's swords.
+    - **Tier 6:** Ice and Fire's troll weapons, elemental dragonbone swords, tide trident and others; Twilight's fiery sword and pickaxe; the Terra Blade, Thundercaller, Starcaller, Terra Shatterer and Terra Truncator; Alex's Caves' weapons.
     - **Tier 7:** the Healing Axe, Redstone Arsenal's flux tools, the power fist and the Atomic Disassembler.
-    - **Tier 8:** Ice and Fire's dread knight and ghost swords, Tinker's Rapier and estoc, Create's sabers, the gauntlet, refined obsidian gear and Mekanism Tools' paxels.
+    - **Tier 8:** Ice and Fire's dread knight and ghost swords, Tinker's Rapier and estoc, Create's sabers, the gauntlet, Reliquary's Magicbane, refined obsidian gear and Mekanism Tools' paxels.
     - **Tier 9:** dragonsteel tools, Kikoku, the Etheric Sword and the extinction spear.
     - **Tiers 10 and 11:** the Meka-Tool and Draconic's tools, swords and staffs.
     - **Tiers 6 to 11:** Mystical Agriculture's essence swords, axes, pickaxes, shovels, hoes, sickles and scythes from Prudentium up (their bows and crossbows are use locks).
   - **With one in either hand, a hit does nothing** (the damage is cancelled). Either hand, because Better Combat (in the pack) lets two one-handed weapons take turns: its off-hand swing uses the off-hand weapon, while scripts still see the main-hand item.
   - **With one in the main hand, no block can be broken.**
   - **Right-clicking with it is refused,** in the air or on a block, in either hand (the use locks' `block` mode): a gravitite tool can't float a block, the staff can't fire, a spear can't be thrown and a saber or shield can't block.
-- **Carry (`CARRY_LOCKS`, 10 items):** items that work from the inventory or a Curios slot without being worn or held. A sealed one found on a player (main inventory, off hand, Curios) goes into their ender chest, or is dropped at their feet if that's full, checked with the wear lock:
-  - **Tier 6:** Reliquary's phoenix down, angelheart vial, angelic feather, infernal claws, kraken shell, twilight cloak and witherless rose;
+- **Carry (`CARRY_LOCKS`, 12 items):** items that work from the inventory or a Curios slot without being worn or held. A sealed one found on a player (main inventory, off hand, Curios) goes into their ender chest, or is dropped at their feet if that's full, checked with the wear lock:
+  - **Tier 4:** Reliquary's angelic feather and infernal claws;
+  - **Tier 5:** Reliquary's infernal chalice;
+  - **Tier 6:** Reliquary's phoenix down, angelheart vial, witherless rose, mob charms and charm belt;
   - **Tier 7:** Extra Utilities' advanced chicken wing ring and Twilight's charm of keeping III;
-  - **Tier 9:** the salamander eye.
-- **Projectiles (`PROJECTILE_LOCKS`):** a sealed arrow fired by a player hits for nothing: Ice and Fire's dragonbone arrow (30 a shot from any bow, Tier 8) and hydra arrow (Tier 6).
+  - **Tier 9:** Reliquary's salamander eye and twilight cloak.
+- **Projectiles (`PROJECTILE_LOCKS`):** a sealed arrow fired by a player hits for nothing: Ice and Fire's dragonbone arrow (30 a shot from any bow, Tier 8) and hydra arrow (Tier 6), and Reliquary's tipped arrows, which carry its potions (Tier 10).
 - **Left alone on purpose:**
   - **weak sealed gear** (no better than netherite and no ability): lapis and bronze tools, Ice and Fire's silver, copper, myrmex and deathworm gear, Botania's elementium, Twilight's arctic armour (Tier 5 since 26 November);
   - **gear already open on the live server;**
@@ -535,13 +554,13 @@ floor        5x5 chiseled nether bricks
 | `STANDING_CRAFTING` | true | Rank gates crafting-table recipes for players and placing autocrafters. false = it only gates the black market |
 | `AUTOCRAFTERS` | 11 blocks (see "Autocrafters only make") | Autocrafters that need their tier's rank to place. `{ name }`, or `{ name, rank }` for a fixed rank |
 | `BANNED_CRAFTERS` | Fancy Crafters, Wixie Cauldron, Wixie Charm | Autocrafters no check can reach: recipes removed, placing and using refused. Take an id out to allow it again, which breaks the autocrafter rule for that block |
-| `USE_LOCKS` | 73 items, each `use`, `block` or `mob` | Items that can't be used until their tier opens, however they were got (see "The exception: what Part I players brought"). Creative players are exempt; ops in survival aren't |
+| `USE_LOCKS` | 75 items, each `use`, `block` or `mob` | Items that can't be used until their tier opens, however they were got (see "The exception: what Part I players brought"). Creative players are exempt; ops in survival aren't |
 | `PLACE_LOCKS` | Nuclear Bomb, Tremorzilla Egg, Ender Quarry | Blocks that can't be placed until their tier opens, by anyone but a creative player |
 | `SPAWN_LOCKS` | `alexscaves:nuclear_bomb` (the primed bomb) | Entities stopped from spawning while the item named for them is sealed |
 | `WEAR_LOCKS` | 179 armour pieces and worn accessories (built from family lists: `SETS`, `EACH`) | Gear that's taken off (armour and Curios slots) while sealed, however it was got, and can't be put on with a right-click. Creative players are exempt |
 | `SLOT_3_LOCKS` | the four warden armour pieces | Worn pieces that also work from main inventory slot 3: moved out of it while sealed |
-| `WIELD_LOCKS` | 162 weapons and tools | Gear that can't hit (in either hand), break blocks or be right-clicked while sealed. Creative players are exempt |
-| `CARRY_LOCKS` | 10 items | Items that work by being carried: moved to the ender chest (or dropped) while sealed |
+| `WIELD_LOCKS` | 161 weapons and tools | Gear that can't hit (in either hand), break blocks or be right-clicked while sealed. Creative players are exempt |
+| `CARRY_LOCKS` | 12 items | Items that work by being carried: moved to the ender chest (or dropped) while sealed |
 | `PROJECTILE_LOCKS` | `iceandfire:dragon_arrow`, `iceandfire:hydra_arrow` (entity → item) | Projectiles whose hits do nothing while their item is sealed |
 | `LOCK_TIERS` | 74 items | Items whose use, wear, wield or carry lock waits for a later tier than their own in `TIERS` (dragonsteel 9, terrasteel 6, Botania's Gaia gear 9, the MekaSuit 10, Draconic 10 and 11, the Atomic Disassembler 7). Crafting and ranks don't change |
 | `KIT_MARKS` | `GladiatorKit`, `PurgeKit`, `ShrineKit` | NBT marks of event kit items, which no lock holds |

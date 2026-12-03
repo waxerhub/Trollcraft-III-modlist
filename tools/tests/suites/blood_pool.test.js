@@ -1199,9 +1199,9 @@ fire('inventoryChanged', { player: bo, item: stack('reliquary:phoenix_down', 1) 
 ok('a sealed phoenix down (Reliquary, Tier 6) carried goes into the ender chest at once, and the action bar says so',
   bo.inventory.getItem(5).count <= 0 && ender.some(s => s.id == 'reliquary:phoenix_down') &&
   bo.status.some(l => /phoenix_down> is sealed until the Blood Pool opens Tier 6 \(A Stream\)\. It's in your ender chest\./.test(l)), bo.status.join(' | '))
-setReal(bo, 40, stack('reliquary:angelic_feather', 1))
+setReal(bo, 40, stack('reliquary:witherless_rose', 1))
 ticks(20)
-ok('... from the off hand too, at the check', bo.inventory.getItem(40).count <= 0 && ender.some(s => s.id == 'reliquary:angelic_feather'))
+ok('... from the off hand too, at the check', bo.inventory.getItem(40).count <= 0 && ender.some(s => s.id == 'reliquary:witherless_rose'))
 const curioCarry = [stack('twilightforest:charm_of_keeping_3', 1)]
 bo.curios = { getSlots: () => 1, getStackInSlot: i => curioCarry[i], setStackInSlot: (i, s) => { curioCarry[i] = s } }
 ticks(20)
@@ -1213,9 +1213,42 @@ const dropsCarry = W.drops.length
 ticks(20)
 ok('... with a full ender chest it\'s dropped at the player\'s feet', bo.inventory.getItem(6).count <= 0 &&
   W.drops.slice(dropsCarry).some(d => d.item == 'reliquary:angelheart_vial'))
-setReal(bo, 7, stack('reliquary:mob_charm', 1))
+setReal(bo, 7, stack('reliquary:fortune_coin', 1))
 ticks(20)
-ok('... unlisted items stay put', bo.inventory.getItem(7).id == 'reliquary:mob_charm')
+ok('... unlisted items stay put', bo.inventory.getItem(7).id == 'reliquary:fortune_coin')
+// Reliquary by item (owner decision 2026-12-02, research/RELIQUARY_TIERS.md): the mod opens at Tier 2 (it was 6) and its
+// stronger items at Tiers 4 to 10.
+ok('Reliquary by item (2 Dec): the mod 2; feather, claws and Pedestal 4; chalice 5; gale, totems, charms and grenade 6; handgun, Magicbane and Tome 8; cloak and Eye of Ender staffs 9; potions 10',
+  BPg.tierOf('reliquary:fertile_lily_pad') == 2 && BPg.tierOf('reliquary:mercy_cross') == 2 && BPg.tierOf('reliquary:void_tear') == 2 &&
+  BPg.tierOf('reliquary:pedestals/passive/white_passive_pedestal') == 2 &&
+  BPg.tierOf('reliquary:angelic_feather') == 4 && BPg.tierOf('reliquary:infernal_claws') == 4 && BPg.tierOf('reliquary:pedestals/white_pedestal') == 4 &&
+  BPg.tierOf('reliquary:infernal_chalice') == 5 &&
+  BPg.tierOf('reliquary:rending_gale') == 6 && BPg.tierOf('reliquary:phoenix_down') == 6 && BPg.tierOf('reliquary:mob_charm') == 6 &&
+  BPg.tierOf('reliquary:holy_hand_grenade') == 6 && BPg.tierOf('reliquary:interdiction_torch') == 6 &&
+  BPg.tierOf('reliquary:handgun') == 8 && BPg.tierOf('reliquary:bullets/seeker_bullet') == 8 && BPg.tierOf('reliquary:magazines/ender_magazine') == 8 &&
+  BPg.tierOf('reliquary:magicbane') == 8 && BPg.tierOf('reliquary:alkahestry_tome') == 8 &&
+  BPg.tierOf('reliquary:twilight_cloak') == 9 && BPg.tierOf('reliquary:ender_staff') == 9 && BPg.tierOf('reliquary:pyromancer_staff') == 9 &&
+  BPg.tierOf('reliquary:apothecary_cauldron') == 10 && BPg.tierOf('reliquary:lingering_potion') == 10 && BPg.tierOf('reliquary:tipped_arrow') == 10)
+ok('... at Tier 5 the mod itself is open, and its later items are sealed by item',
+  !rem().some(s => /"(mod|output)":"@?reliquary"/.test(s)) && rem().some(s => /"output":"reliquary:handgun"/.test(s)) &&
+  rem().some(s => /"output":"reliquary:phoenix_down"/.test(s)) && rem().some(s => /"output":"reliquary:potion"/.test(s)) &&
+  !rem().some(s => /"output":"reliquary:(infernal_chalice|angelic_feather|fertile_lily_pad)"/.test(s)))
+ok('... and the recipes of its own types by id: the charm, spawn eggs, bullets, the Tome\'s diamonds and nether stars, tipped arrows; not the lily pad\'s',
+  remById('reliquary:mob_charm') && remById('reliquary:uncrafting/spawn_egg') && remById('reliquary:mob_charm_fragments/zombie') &&
+  remById('reliquary:bullets/neutral_bullet_potion') && remById('reliquary:magazines/seeker_magazine') &&
+  remById('reliquary:alkahestry/crafting/diamond') && remById('reliquary:alkahestry/charging/redstone') &&
+  remById('reliquary:alkahestry/crafting/nether_star') && remById('reliquary:tipped_arrow') &&
+  !remById('reliquary:fertile_lily_pad') && !remById('reliquary:uncrafting/gunpowder_witch_hat') && !remById('reliquary:alkahestry_altar'))
+for (let i = 0; i < 27; i++) ender[i] = EMPTY()
+const relSave = [8, 9, 10, 11, 12].map(i => bo.inventory.getItem(i))
+setReal(bo, 8, stack('reliquary:angelic_feather', 1)); setReal(bo, 9, stack('reliquary:infernal_chalice', 1))
+setReal(bo, 10, stack('reliquary:mob_charm', 1)); setReal(bo, 11, stack('reliquary:twilight_cloak', 1)); setReal(bo, 12, stack('reliquary:kraken_shell', 1))
+ticks(20)
+ok('... carried at Tier 5: the feather (4), the chalice (5) and the Kraken Shell (2) stay; a Mob Charm (6) and the Twilight Cloak (9) go to the ender chest',
+  bo.inventory.getItem(8).id == 'reliquary:angelic_feather' && bo.inventory.getItem(9).id == 'reliquary:infernal_chalice' &&
+  bo.inventory.getItem(12).id == 'reliquary:kraken_shell' && bo.inventory.getItem(10).count <= 0 && bo.inventory.getItem(11).count <= 0 &&
+  ender.some(s => s.id == 'reliquary:mob_charm') && ender.some(s => s.id == 'reliquary:twilight_cloak'))
+;[8, 9, 10, 11, 12].forEach((slot, n) => setReal(bo, slot, relSave[n]))
 setReal(bo, 7, EMPTY()); delete bo.enderChestInventory
 // Sealed arrows: the hit of a dragonbone arrow fired from any bow does nothing.
 const shoot = (p, type) => { const ev = { entity: entity('minecraft:zombie', OW, 0, 64, 0, []), source: { player: p, actual: p, directEntity: entity(type, OW, 0, 64, 0, []), getMsgId: () => 'arrow' }, cancel() { throw new Exit() } }; fire('hurt', ev); return !ev.cancelled }
@@ -1223,6 +1256,13 @@ setReal(bo, bo.selected, stack('minecraft:bow', 1)); bo.status = []
 ok('a dragonbone arrow (Ice and Fire, Tier 8 since 26 Nov) shot from an open bow hits for nothing, and says why',
   !shoot(bo, 'iceandfire:dragon_arrow') && bo.status.some(l => /item\.iceandfire\.dragonbone_arrow> is sealed until the Blood Pool opens Tier 8/.test(l)), bo.status.join(' | '))
 ok('... an ordinary arrow hits', shoot(bo, 'minecraft:arrow'))
+ok('Reliquary at Tier 5: the handgun (8), the grenade (6), the Serpent Staff (9) and its potions (10) can\'t be used, Magicbane (8) can\'t hit, and a tipped arrow (10) hits for nothing',
+  !useItem(bo, stack('reliquary:handgun', 1)) && !useItem(bo, stack('reliquary:holy_hand_grenade', 1)) && !useItem(bo, stack('reliquary:serpent_staff', 1)) &&
+  !useItem(bo, stack('reliquary:potion', 1)) && !useItem(bo, stack('reliquary:splash_potion', 1)) && !useItem(bo, stack('reliquary:lingering_potion', 1)) &&
+  (setReal(bo, bo.selected, stack('reliquary:magicbane', 1)), !hit(bo)) && !shoot(bo, 'reliquary:tipped_arrow'))
+ok('... while its Tier 2 items work: the Glacial Staff, the Ice Magus Rod, the Destruction Catalyst and the Cross of Mercy',
+  useItem(bo, stack('reliquary:glacial_staff', 1)) && useItem(bo, stack('reliquary:ice_magus_rod', 1)) && useItem(bo, stack('reliquary:destruction_catalyst', 1)) &&
+  (setReal(bo, bo.selected, stack('reliquary:mercy_cross', 1)), hit(bo)))
 setReal(bo, bo.selected, heldSave)
 cmd('bloodpool settier 6', admin); advance(25)
 ok('at Tier 6, dragon scale armour, the gorgon head and the terra blade open; dragonbone arrows (8), dragonsteel (9) and Kikoku (9) stay held',

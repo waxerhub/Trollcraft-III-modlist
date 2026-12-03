@@ -77,6 +77,25 @@ const MA_GEAR_RECIPES = name => new RegExp('^mysticalagriculture:gear/' + name +
   PIECES.concat(MA_HITS, MA_DRAWS, ['shears', 'fishing_rod']).join('|') + ')$')
 // Held by the wear, wield and use locks: every tier above Inferium (whose numbers are netherite's).
 const MA_LOCKED = ['prudentium', 'tertium', 'imperium', 'supremium', 'awakened_supremium']
+// Reliquary by item (owner decision 2026-12-02, research/RELIQUARY_TIERS.md). The mod opens at Tier 2 (it was 6), and
+// each stronger item waits for the tier its power fits: Tiers 4, 5, 6, 8, 9 and 10 in TIERS below.
+const RELIQUARY_DYES = ['white', 'orange', 'magenta', 'light_blue', 'yellow', 'lime', 'pink', 'gray', 'light_gray', 'cyan',
+  'purple', 'blue', 'brown', 'green', 'red', 'black']
+const RELIQUARY_SHOTS = ['neutral', 'exorcism', 'blaze', 'ender', 'concussive', 'buster', 'seeker', 'sand', 'storm']
+// The working Pedestal (a sword in one hits mobs for its owner; it fishes, shears and milks too). Display pedestals stay.
+const RELIQUARY_PEDESTALS = EACH('reliquary', RELIQUARY_DYES.map(c => 'pedestals/' + c + '_pedestal'))
+// The Hunter's Handgun with its parts, bullets and magazines
+const RELIQUARY_GUN = EACH('reliquary', ['handgun', 'barrel_assembly', 'grip_assembly', 'hammer_assembly',
+  'bullets/empty_bullet', 'magazines/empty_magazine'].concat(
+  RELIQUARY_SHOTS.map(s => 'bullets/' + s + '_bullet'), RELIQUARY_SHOTS.map(s => 'magazines/' + s + '_magazine')))
+// The Apothecary's potions: three ingredients and glowstone reach level V (Resistance V is no damage at all)
+const RELIQUARY_POTIONS = EACH('reliquary', ['apothecary_mortar', 'apothecary_cauldron', 'empty_potion_vial',
+  'potion_essence', 'potion', 'splash_potion', 'lingering_potion', 'tipped_arrow'])
+// The Tome of Alkahestry's recipes (it duplicates items for redstone), all but the nether star's
+const RELIQUARY_ALKAHESTRY = new RegExp('^reliquary:alkahestry/(charging/|drain/|crafting/(' + ['charcoal', 'clay',
+  'copper_ingot', 'diamond', 'dirt', 'emerald', 'end_stone', 'flint', 'gold_ingot', 'gravel', 'gunpowder', 'iron_ingot',
+  'lapis_lazuli', 'netherrack', 'obsidian', 'sand', 'sandstone', 'silver_ingot', 'soul_sand', 'steel_ingot',
+  'tin_ingot'].join('|') + ')$)')
 // A compat recipe in one mod that makes ANOTHER mod's sealed item (Ender IO's SAG mill and alloy smelter,
 // Thermal's machines, Botania's elven trade). Their results are tags or secondary outputs, so KubeJS cannot
 // see them (kubejsSeesIt: false) and an item lock misses them. Found in game by /bloodpool audit at Tier 5.
@@ -179,7 +198,9 @@ const TIERS = [
         'create_aquatic_ambitions:crushing/prismarine_to_lapis'] } },
 
   { tier: 2, name: 'A Puddle', drops: 60000, unlocks: {
-      mods: ['botania', 'ars_nouveau', 'evilcraft'],
+      // Reliquary (was 6): its tools and conveniences open here, and its stronger items are named at Tiers 4 to 10
+      // (owner decision 2026-12-02, research/RELIQUARY_TIERS.md)
+      mods: ['botania', 'ars_nouveau', 'evilcraft', 'reliquary'],
       items: ['hexerei:mixing_cauldron', 'hexerei:blood_bottle',
         // Extra Utilities' spikes, ahead of the rest of the mod (Tier 7) (owner decision, 2026-11-10). Stone spikes are
         // made with its compressed cobblestone, so that opens too.
@@ -219,7 +240,10 @@ const TIERS = [
         'twilightforest:steeleaf_helmet', 'twilightforest:steeleaf_chestplate',
         'twilightforest:steeleaf_leggings', 'twilightforest:steeleaf_boots',
         'twilightforest:steeleaf_sword', 'twilightforest:steeleaf_pickaxe',
-        'twilightforest:steeleaf_axe', 'twilightforest:steeleaf_shovel', 'twilightforest:steeleaf_hoe'],
+        'twilightforest:steeleaf_axe', 'twilightforest:steeleaf_shovel', 'twilightforest:steeleaf_hoe',
+        // Reliquary: no fall damage (like the gravitite set) and fire immunity, both paid in hunger; and the working
+        // Pedestal, which hits mobs for its owner like a Deployer (owner decision 2026-12-02)
+        'reliquary:angelic_feather', 'reliquary:infernal_claws'].concat(RELIQUARY_PEDESTALS),
       tags: [],
       recipes: [
         TINKERS_MATERIALS(['osmium', 'steeleaf']), TINKERS_CASTING(['osmium', 'steeleaf']),
@@ -269,7 +293,10 @@ const TIERS = [
         'twilightforest:arctic_leggings', 'twilightforest:arctic_boots'].concat(
         // Mystical Agriculture's Inferium gear (was 1): an 8-damage sword like netherite's, armour between diamond and
         // netherite (owner decision 2026-11-29; MA_GEAR)
-        MA_GEAR('inferium')),
+        MA_GEAR('inferium'),
+        // Reliquary's Infernal Chalice: lava immunity, like the netherite diving set, and 500 buckets of lava carried
+        // (owner decision 2026-12-02)
+        ['reliquary:infernal_chalice']),
       tags: [],
       recipes: [
         // Tinkers' nahuatl (the best handle, +25%; an all-nahuatl sword equals netherite), owner decision 2026-11-26
@@ -299,7 +326,7 @@ const TIERS = [
 
   { tier: 6, name: 'A Stream', drops: 480000, unlocks: {
       mods: ['ae2', 'ae2additions', 'ae2wtlib', 'ae2insertexportcard', 'appliedcooking', 'appbot',
-             'appmek', 'createappliedkinetics', 'bigreactors', 'reliquary', 'alexscaves', 'iceandfire'],
+             'appmek', 'createappliedkinetics', 'bigreactors', 'alexscaves', 'iceandfire'],
       items: [
         // Botania's terra blade (8 plus an 8 beam, was 9) with terrasteel (owner decision 2026-11-26)
         'botania:terra_sword',
@@ -316,7 +343,12 @@ const TIERS = [
         'twilightforest:fiery_boots', 'twilightforest:fiery_sword', 'twilightforest:fiery_pickaxe',
         'twilightforest:yeti_helmet', 'twilightforest:yeti_chestplate', 'twilightforest:yeti_leggings', 'twilightforest:yeti_boots'].concat(
         // Mystical Agriculture's Prudentium gear (was 1): a 10-damage sword, armour like fiery's (owner decision 2026-11-29)
-        MA_GEAR('prudentium')),
+        MA_GEAR('prudentium'),
+        // Reliquary's Tier 6, where the whole mod was until 2026-12-02: flight (the Rending Gale, with Hexerei's brooms),
+        // pocket totems (Phoenix Down, Angelheart Vial), the Witherless Rose, the mob-repelling Interdiction Torch, Mob
+        // Charms (a monster type never targets the holder), the Rod of Lyssa (steals from players) and the grenade
+        EACH('reliquary', ['rending_gale', 'phoenix_down', 'angelheart_vial', 'witherless_rose', 'interdiction_torch',
+          'mob_charm', 'mob_charm_belt', 'mob_charm_fragment', 'rod_of_lyssa', 'holy_hand_grenade'])),
       tags: [],
       recipes: [
         TINKERS_MATERIALS(['electrum', 'invar', 'constantan', 'silver', 'lead', 'pewter', 'aluminum', 'fiery']),
@@ -328,6 +360,8 @@ const TIERS = [
         MA_ESSENCE('twilightforest', ['fiery_ingot']),
         MA_SEEDS(['certus_quartz', 'fluix', 'sky_stone', 'terrasteel', 'elementium', 'yellorium', 'cyanite', 'uranium', 'uraninite', 'fiery_ingot']),
         MA_GEAR_RECIPES('prudentium'),
+        // Reliquary's Mob Charm is its own recipe type, its fragments carry data, and nine fragments make a spawn egg
+        'reliquary:mob_charm', /^reliquary:mob_charm_fragments\//, 'reliquary:uncrafting/spawn_egg',
         COMPAT(6)] } },
 
   { tier: 7, name: 'A River', drops: 700000, unlocks: {
@@ -387,7 +421,11 @@ const TIERS = [
         'kubejs:potato_oven'].concat(   // Enchanted Baked Potatoes, for Tiers 9-12 (startup_scripts/potato_press.js)
         // Mystical Agriculture's Imperium gear (was 1): a 17-damage sword like the dread knight's, armour between warden
         // and refined obsidian (owner decision 2026-11-29)
-        MA_GEAR('imperium')),
+        MA_GEAR('imperium'),
+        // Reliquary (was 6, owner decision 2026-12-02): the Hunter's Handgun (4 shots a second, 23 to 45 damage a second
+        // at range), Magicbane (5 damage plus 1 for every enchantment level, about 27 fully enchanted) and the Tome of
+        // Alkahestry (a diamond for 64 redstone; Mystical Agriculture's diamond seeds are here too)
+        RELIQUARY_GUN, ['reliquary:magicbane', 'reliquary:alkahestry_tome']),
       tags: [],
       recipes: [
         TINKERS_MATERIALS(['manyullyn', 'hepatizon', 'queens_slime', 'cinderslime', 'necronium', 'blazing_bone', 'blazewood',
@@ -400,6 +438,9 @@ const TIERS = [
         MA_ESSENCE('minecraft', ['netherite_ingot']),
         MA_SEEDS(['manyullyn', 'hepatizon', 'queens_slime', 'netherite', 'diamond', 'emerald']),
         MA_GEAR_RECIPES('imperium'),
+        // Reliquary: bullets and magazines (the potion ones are its own recipe type), and the Tome's recipes, which
+        // make ordinary items (the nether star's waits for Tier 9)
+        /^reliquary:(bullets|magazines)\//, RELIQUARY_ALKAHESTRY,
         COMPAT(8)] } },
 
   { tier: 9, name: 'A Tide', drops: 1400000, unlocks: {
@@ -422,7 +463,10 @@ const TIERS = [
         'mekanism:boiler_casing', 'mekanismgenerators:turbine_casing'].concat(
         // Mystical Agriculture's Supremium gear (was 6, with its ingots, which stay there): a 24-damage unbreakable sword
         // like dragonsteel's, refined obsidian's armour, and the only gear the Flight augment fits (owner decision 2026-11-29)
-        MA_GEAR('supremium')),
+        MA_GEAR('supremium'),
+        // Reliquary (was 6, owner decision 2026-12-02): the Twilight Cloak (no monster targets its holder in the dark,
+        // which is all of the Otherside), and the four that need an Eye of Ender, sealed here already
+        EACH('reliquary', ['twilight_cloak', 'ender_staff', 'salamander_eye', 'pyromancer_staff', 'serpent_staff'])),
       tags: [],
       recipes: [
         TINKERS_MATERIALS(['dragon_scale']),
@@ -436,6 +480,7 @@ const TIERS = [
         /^mysticalagriculture:essence\/draconicevolution\//, MA_ESSENCE('enderio', ['end_steel_ingot']),
         MA_SEEDS(['draconium', 'end_steel']),
         MA_GEAR_RECIPES('supremium'),
+        'reliquary:alkahestry/crafting/nether_star',   // the Tome of Alkahestry: a nether star for 256 redstone
         COMPAT(9)] } },
 
   { tier: 10, name: 'A Sea', drops: 1900000, unlocks: {
@@ -452,8 +497,11 @@ const TIERS = [
         'bigreactors:reprocessorcasing', 'bigreactors:blutonium_ingot', 'bigreactors:ludicrite_ingot',
         'bigreactors:ridiculite_ingot', 'bigreactors:inanite_ingot', 'bigreactors:magentite_ingot',
         'ae2:cell_component_64k', 'ae2:cell_component_256k', 'ae2:singularity', 'ae2:quantum_ring',
-        'ae2:quantum_link', 'ae2:spatial_io_port', 'ae2:me_p2p_tunnel', 'ae2:spatial_cell_component_2'],
-      tags: [], recipes: [COMPAT(10)] } },
+        'ae2:quantum_link', 'ae2:spatial_io_port', 'ae2:me_p2p_tunnel', 'ae2:spatial_cell_component_2'].concat(
+        // Reliquary's Apothecary potions (was 6, owner decision 2026-12-02): Resistance V, no damage at all, sits with
+        // the MekaSuit
+        RELIQUARY_POTIONS),
+      tags: [], recipes: ['reliquary:tipped_arrow', COMPAT(10)] } },
 
   { tier: 11, name: 'An Ocean', drops: 2400000, unlocks: {
       mods: [],
@@ -623,24 +671,24 @@ const USE_LOCKS = {
   'immersiveengineering:railgun': 'use', 'immersiveengineering:revolver': 'use',
   'immersiveengineering:chemthrower': 'use',                                                  // Tier 3
   'mekanism:electric_bow': 'use', 'mekanism:flamethrower': 'use',                             // Tier 4
-  'alexscaves:raygun': 'use', 'alexscaves:dreadbow': 'use', 'ae2:matter_cannon': 'use',
-  'reliquary:handgun': 'use',                                                                 // Tier 6
+  'alexscaves:raygun': 'use', 'alexscaves:dreadbow': 'use', 'ae2:matter_cannon': 'use',       // Tier 6
   'redstone_arsenal:flux_bow': 'use', 'redstone_arsenal:flux_trident': 'use',                 // Tier 7
-  'mekanism_weaponry:railgun': 'use', 'mekanism_weaponry:tesla_minigun': 'use',               // Tier 8
+  'mekanism_weaponry:railgun': 'use', 'mekanism_weaponry:tesla_minigun': 'use',
+  'reliquary:handgun': 'use',                                                                 // Tier 8
   'draconicevolution:wyvern_bow': 'use', 'draconicevolution:draconic_bow': 'use',
   'draconicevolution:chaotic_bow': 'use',                                                     // Tier 9
   // Staffs, maces and grenades
   'evilcraft:necromancer_staff': 'use', 'evilcraft:mace_of_distortion': 'use',
   'evilcraft:lightning_grenade': 'use',                                                       // Tier 2
-  'reliquary:pyromancer_staff': 'use', 'reliquary:glacial_staff': 'use', 'reliquary:ice_magus_rod': 'use',
-  'reliquary:destruction_catalyst': 'block', 'alexscaves:galena_gauntlet': 'use',             // Tier 6
+  'alexscaves:galena_gauntlet': 'use',                                                        // Tier 6
+  'reliquary:pyromancer_staff': 'use',                                                        // Tier 9
   'evilcraft:mace_of_destruction': 'use',                                                     // Tier 11
   // Travel and flight
   'evilcraft:broom': 'use', 'botania:tornado_rod': 'use',                                     // Tier 2
   'mekanism:portable_teleporter': 'use',                                                      // Tier 4
   'enderio:staff_of_travelling': 'use',                                                       // Tier 5
-  'reliquary:ender_staff': 'use', 'reliquary:rending_gale': 'use',                            // Tier 6
-  'draconicevolution:dislocator': 'use',                                                      // Tier 9
+  'reliquary:rending_gale': 'use',                                                            // Tier 6
+  'draconicevolution:dislocator': 'use', 'reliquary:ender_staff': 'use',                      // Tier 9
   'alexsmobs:dimensional_carver': 'use',                                                      // Tier 11
   // Used on blocks or mobs
   'botania:dirt_rod': 'block', 'botania:skydirt_rod': 'block', 'botania:terraform_rod': 'use',
@@ -660,6 +708,11 @@ const USE_LOCKS = {
 }
 // Mystical Agriculture's essence bows and crossbows above Inferium, Tiers 6 to 11 (owner decision 2026-11-29; MA_LOCKED)
 TOOLS('mysticalagriculture', MA_LOCKED, MA_DRAWS).forEach(id => { USE_LOCKS[id] = 'use' })
+// Reliquary by item (owner decision 2026-12-02): the Holy Hand Grenade (Tier 6), the Serpent Staff (9) and the
+// Apothecary's potions, drunk or thrown (10). Its two snowball staffs and the Destruction Catalyst, now Tier 2 and
+// weak, left this list.
+EACH('reliquary', ['holy_hand_grenade', 'serpent_staff', 'potion', 'splash_potion', 'lingering_potion'])
+  .forEach(id => { USE_LOCKS[id] = 'use' })
 // PLACE_LOCKS: blocks that can't be placed until their tier opens, by a player, a fake player (a Deployer) or any
 // other entity.
 const PLACE_LOCKS = ['alexscaves:nuclear_bomb', 'alexscaves:tremorzilla_egg', 'extrautilitiesreborn:ender_quarry']   // Tier 11
@@ -734,7 +787,7 @@ const WIELD_LOCKS = [
   ['ars_nouveau:enchanters_sword'], EACH('twilightforest', ['giant_sword', 'giant_pickaxe']),
   // Tier 6: Ice and Fire's troll weapons (17 a hit), elemental dragonbone swords, tide trident (13), and the
   // shield-breaking and sweeping weapons; Twilight's fiery sword and pickaxe; the Terra Blade, Thundercaller and
-  // Starcaller, the Terra Shatterer and Terra Truncator; Alex's Caves' weapons; Reliquary's two swords.
+  // Starcaller, the Terra Shatterer and Terra Truncator; Alex's Caves' weapons.
   EACH('iceandfire', ['tide_trident', 'amphithere_macuahuitl', 'hippocampus_slapper', 'hippogryph_sword',
     'dragonbone_sword_fire', 'dragonbone_sword_ice', 'dragonbone_sword_lightning', 'troll_weapon_axe', 'troll_weapon_column',
     'troll_weapon_column_forest', 'troll_weapon_column_frost', 'troll_weapon_hammer', 'troll_weapon_trunk', 'troll_weapon_trunk_frost']),
@@ -742,7 +795,6 @@ const WIELD_LOCKS = [
   EACH('botania', ['terra_sword', 'thunder_sword', 'star_sword', 'terra_pick', 'terra_axe']),
   EACH('alexscaves', ['desolate_dagger', 'ortholance', 'primitive_club', 'frostmint_spear', 'limestone_spear',
     'sharpened_candy_cane', 'resistor_shield']),
-  EACH('reliquary', ['magicbane', 'mercy_cross']),
   // Tier 7: the Healing Axe; Redstone Arsenal's flux weapons, tools and shield; the power fist; the Atomic Disassembler
   // (21 a hit, mines anything).
   ['extrautilitiesreborn:healing_axe'],
@@ -756,7 +808,9 @@ const WIELD_LOCKS = [
   EACH('tinker_rapier', ['rapier_tic', 'estoc_tic']),
   EACH('create_sabers', ['copper_saber', 'brass_saber', 'zinc_saber', 'brass_saber_galaxy', 'double_copper_saber',
     'double_brass_saber', 'double_zinc_saber']),
-  ['mekanism_weaponry:gauntlet'],
+  // Reliquary's Magicbane (6 until 2026-12-02: 1 more damage for every enchantment level on it). Its Cross of Mercy,
+  // now Tier 2 and weaker than a Smite diamond sword, left this list.
+  ['mekanism_weaponry:gauntlet', 'reliquary:magicbane'],
   TOOLS('mekanismtools', ['refined_obsidian'], ['sword', 'axe', 'pickaxe', 'shovel', 'hoe', 'paxel']),
   TOOLS('mekanismtools', ['osmium', 'steel', 'bronze'], ['axe', 'paxel']),
   TOOLS('mekanismtools', ['netherite', 'diamond', 'iron', 'stone'], ['paxel']),
@@ -774,15 +828,21 @@ const WIELD_LOCKS = [
 // CARRY_LOCKS: items that work from the inventory or a Curios slot, without being worn or held: death prevention, fall
 // and fire immunity, keeping the inventory on death. Nothing stops them but taking them out, so a sealed one found on a
 // player goes into their ender chest (or is dropped at their feet if that's full), checked with the wear lock.
+// Reliquary's follow its items' tiers since 2026-12-02 (research/RELIQUARY_TIERS.md): the Kraken Shell (Tier 2, only
+// drowning) left the list, and the Infernal Chalice and Mob Charms joined it.
 const CARRY_LOCKS = [
-  'reliquary:phoenix_down', 'reliquary:angelheart_vial', 'reliquary:angelic_feather', 'reliquary:infernal_claws',
-  'reliquary:kraken_shell', 'reliquary:twilight_cloak', 'reliquary:witherless_rose',                       // Tier 6
+  'reliquary:angelic_feather', 'reliquary:infernal_claws',                                                   // Tier 4
+  'reliquary:infernal_chalice',                                                                              // Tier 5
+  'reliquary:phoenix_down', 'reliquary:angelheart_vial', 'reliquary:witherless_rose',
+  'reliquary:mob_charm', 'reliquary:mob_charm_belt',                                                         // Tier 6
   'extrautilitiesreborn:advanced_chicken_wing_ring', 'twilightforest:charm_of_keeping_3',                    // Tier 7
-  'reliquary:salamander_eye',                                                                                // Tier 9
+  'reliquary:salamander_eye', 'reliquary:twilight_cloak',                                                    // Tier 9
 ]
 // PROJECTILE_LOCKS: projectile entity -> its item. Its hit does nothing while the item is sealed (a sealed arrow fired
 // from an open bow): Ice and Fire's dragonbone arrow (30 a shot from any bow, Tier 8) and hydra arrow (15, Tier 6).
-const PROJECTILE_LOCKS = { 'iceandfire:dragon_arrow': 'iceandfire:dragonbone_arrow', 'iceandfire:hydra_arrow': 'iceandfire:hydra_arrow' }
+// Reliquary's tipped arrows carry its Apothecary potions (Tier 10, since 2026-12-02).
+const PROJECTILE_LOCKS = { 'iceandfire:dragon_arrow': 'iceandfire:dragonbone_arrow', 'iceandfire:hydra_arrow': 'iceandfire:hydra_arrow',
+  'reliquary:tipped_arrow': 'reliquary:tipped_arrow' }
 // LOCK_TIERS: items whose locks wait for a later tier than their own in TIERS. A whole mod sealed by namespace gives
 // its gear the namespace's tier, but some of that gear needs a later tier's materials: dragonsteel (Ice and Fire, 6) its
 // Tier 9 ingots, Botania's (2) terrasteel or Gaia spirits, the MekaSuit's other pieces (Mekanism, 4) polonium,

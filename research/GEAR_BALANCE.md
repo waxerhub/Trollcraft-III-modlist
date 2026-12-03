@@ -14,6 +14,10 @@ make sure abilities are locked and make sure the whole thing is balanced". This 
 - **29 November, Mystical Agriculture** (the owner: Imperium gear "is very powerful to be unlocked at tier 1"): each
   essence set placed by its numbers, Inferium 5, Prudentium 6, Tertium 7, Imperium 8, Supremium 9 and Awakened
   Supremium 11. Copies players made while it was open are held until their tier, by the 25 November rule.
+- **2 December, Reliquary by item** ("assign tiers according to power of the item and its ability", then "Yes, build
+  it"): the mod opens at Tier 2 instead of 6, and its stronger items wait for Tiers 4 to 10. The numbers, the tiers and
+  what was built are in [RELIQUARY_TIERS.md](RELIQUARY_TIERS.md). The first check had missed its potions (Resistance V),
+  the Tome of Alkahestry, Magicbane's scaling and the handgun's fire rate.
 - **30 November, Tinkers' dragonsteel stays at Tier 9:** accepted as the Tinkers top end, though a dragonsteel Tinker's
   Rapier (42.5 to 63 a hit) out-hits the Tier 10 Meka-Tool. Ice and Fire's own dragonsteel (Tier 9) was checked too and
   fits its tier.

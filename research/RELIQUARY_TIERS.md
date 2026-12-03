@@ -3,7 +3,8 @@
 The owner asked on 2 December 2026 to "look through reliquary and assign tiers according to power of the item and its
 ability". Reliquary is sealed as one mod at Tier 6 today, so its farm lily pad waits as long as its handgun.
 
-**Status: a proposal. Nothing is built, and the owner hasn't approved it.**
+**Status: built on 2 December 2026, as proposed (the owner: "Yes, build it").** It's in `blood_pool.js`, and not yet on
+the live server.
 
 ## How it was checked
 - Reliquary 2.0.65 (the pack's jar): every item's class read with `javap`, nothing run. Recipes from the jar's data.
@@ -35,8 +36,8 @@ ability". Reliquary is sealed as one mod at Tier 6 today, so its farm lily pad w
    targets the holder. In a Pedestal it covers everyone within 21 blocks. The Shrine's Inspectors are vindicators and
    pillagers, so those two charms would switch its raids off.
 
-## The proposal
-The mod's own tier moves from 6 to 2, with Botania, Ars Nouveau and EvilCraft. Anything stronger is named at its tier.
+## The tiers
+The mod's own tier moved from 6 to 2, with Botania, Ars Nouveau and EvilCraft. Anything stronger is named at its tier.
 Most of the mod needs Nether drops (molten cores, ghast tears, wither skulls), so little of it can be made before
 Tier 3 whatever its tier says.
 
@@ -50,16 +51,42 @@ Tier 3 whatever its tier says.
 | **9** (was 6) | Twilight Cloak; Ender Staff, Salamander's Eye, Pyromancer's Staff, Serpent Staff; the Tome's nether star recipe | The cloak, for the Otherside. The four staffs and the eye need an Eye of Ender, which is sealed until 9 already, so this only makes their locks agree. Nether stars with Tier 9, "Wither and Star" |
 | **10** (was 6) | Apothecary Mortar and Cauldron, potion essence, condensed potions (drunk, splash, lingering), tipped arrows | Resistance V is no damage at all. The MekaSuit, which absorbs all damage while charged, is 10 |
 
-**Locks** would follow the new tiers, for copies from loot chests (`chestLootEnabled = true`) or Part I:
-- the eight use locks, two wield locks and eight carry locks Reliquary has today move with their items;
-- new: the Infernal Chalice and Mob Charms carried, and condensed potions and the Holy Hand Grenade used.
+**Found while building:** nine Mob Charm fragments craft into that monster's spawn egg (`reliquary:uncrafting/spawn_egg`),
+and a spawn egg changes what a spawner makes. Fragments drop from monsters whatever the tier, so that recipe is sealed
+with the charms at Tier 6.
+
+**Locks** follow the new tiers, for copies from loot chests (`chestLootEnabled = true`) or Part I:
+- **Left the lists** (now Tier 2 and weak): the Glacial Staff, Ice Magus Rod and Destruction Catalyst (use), the Cross of
+  Mercy (wield) and the Kraken Shell (carry).
+- **Joined them:** the Holy Hand Grenade (6), Serpent Staff (9) and condensed potions (10), used; the Infernal Chalice
+  (5), Mob Charms and the Charm Belt (6), carried; tipped arrows (10), whose hit does nothing.
+- **Moved with their items:** the handgun and Magicbane to 8, the Ender Staff, Pyromancer's Staff and Twilight Cloak to
+  9, the Angelic Feather and Infernal Claws to 4.
+
+**Recipes of Reliquary's own types are sealed by id as well as by item,** since an output filter may not read their
+result: the Mob Charm, the spawn egg recipe, potion bullets and every magazine, tipped arrows, and the Tome's recipes
+(which make ordinary items).
 
 **On the live server (Tier 5):** nobody can craft Reliquary yet, so nothing is taken from anyone. The Tier 2, 4 and 5
-items would open at once.
+items open as soon as the script is uploaded. The Tier 4 and 5 ones need Potato rank 4 and 5 to craft, like everything
+else in those tiers.
 
-## Choices inside the proposal
-- **Potions:** Tier 10 as they are, or earlier with a cap. Setting every level in the config's `potionMap` to 0 and
-  `glowstoneLimit` to 1 caps them at level II, like vanilla brewing, and they could then open at Tier 3.
+## Checked
+- **The tests (the blood_pool suite):** each item's tier; the mod open and its later items sealed at Tier 5; the recipes
+  sealed by id; carried, used and wielded items held or left alone by tier. All 43 suites pass (3,183 checks).
+- **On the test server at Tier 5 (2 December),** asked recipe by recipe with a temporary probe:
+  - there: the lily pad, Cross of Mercy, Glacial Staff, Void Tear, Destruction Catalyst, Kraken Shell, Altar of Light,
+    a display pedestal, Angelic Feather, Infernal Claws, a working Pedestal and the Infernal Chalice;
+  - gone: all 31 asked from Tiers 6 to 10, among them the Mob Charm, the spawn egg recipe, a potion bullet, a
+    magazine, the Tome's diamond and nether star recipes and tipped arrows.
+- **`/bloodpool audit` there:** 0 recipes still making a sealed item, out of 29,519. That is 119 more recipes than on
+  29 November: Reliquary's, now open. The script loaded with 0 errors.
+- **The offline audit** (`tools/progression_audit.py`) wasn't re-run: this machine has no Python.
+
+## Left as they were (the owner can still change them)
+- **Potions:** built at Tier 10 as they are. The other way is earlier with a cap: setting every level in the config's
+  `potionMap` to 0 and `glowstoneLimit` to 1 caps them at level II, like vanilla brewing, and they could then open at
+  Tier 3.
 - **Mob Charms and the Shrine:** adding `minecraft:vindicator` and `minecraft:pillager` to the config's
   `items.mobCharm.entityBlockList` keeps charms from switching the Inspectors off, at any tier.
 - **The Twilight Cloak and the Otherside:** Tier 9 delays it. The other fix is for `otherside.js` to ignore the cloak.
@@ -73,4 +100,6 @@ items would open at once.
 - How long a combined potion lasts (the cap is 30 minutes).
 - Whether a Warden or a boss can be charmed in practice: a charm needs six fragments, and a monster without a fragment
   recipe drops one in 60 kills.
-- Anything in game: none of this was tried on a server.
+- The locks with a real player: the tests are offline, and the test server only loaded the script and answered for
+  its recipes. They use the same paths as the 25 November locks.
+- Whether a working Pedestal already placed (from loot or Part I) should be stopped: only crafting one is sealed.

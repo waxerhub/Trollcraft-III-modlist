@@ -121,7 +121,8 @@ Copy them, restart once (for the startup scripts), then `/reload` after any late
 
 - **Recipes of Reliquary's own types are sealed by id too,** since an output filter may not read their result: the Mob Charm, fragments into spawn eggs, potion bullets and every magazine, tipped arrows, and the Tome's recipes, which make ordinary items (`RELIQUARY_ALKAHESTRY`).
 - **The locks follow the new tiers.** The Glacial Staff, Ice Magus Rod, Destruction Catalyst, Cross of Mercy and Kraken Shell, now Tier 2 and weak, left the lock lists. The Holy Hand Grenade, Serpent Staff, potions, Infernal Chalice, Mob Charms and tipped arrows joined them.
-- **Not changed** (the proposal's open choices): potions aren't capped by config, charms can still be made for vindicators and pillagers (the Shrine's Inspectors), and the Rod of Lyssa still steals from players.
+- **Not changed** (the proposal's open choices): potions aren't capped by config, and the Rod of Lyssa still steals from players.
+- **Vindicator and pillager charms are blocked in the server's Reliquary config,** not by this script (owner decision, 3 December 2026). They're the Shrine's Inspectors, and a charm would make them ignore whoever carries it. It's one line under `[items.mobCharm]` in `config/reliquary-common.toml`, and it needs a restart. The line and the test are in [research/RELIQUARY_TIERS.md](../../research/RELIQUARY_TIERS.md).
 
 **Unlocking a tier:** the players break the seal by vote (owner decision, 10 November 2026).
 1. **When the Pool reaches a tier,** everyone sees "[BLOOD GOD] The Blood Pool overflows. Tier 3 (A Basin) waits for the Ministry's seal to break." (it goes to Discord too). Nothing opens yet.

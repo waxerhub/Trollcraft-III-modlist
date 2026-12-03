@@ -34,7 +34,8 @@ the live server.
    Otherside, so it would switch off the alarm's hunts there (`otherside.js`).
 6. **A Mob Charm can be made for any monster type** except the Wither and the Ender Dragon, and that type then never
    targets the holder. In a Pedestal it covers everyone within 21 blocks. The Shrine's Inspectors are vindicators and
-   pillagers, so those two charms would switch its raids off.
+   pillagers, so those two charms would switch its raids off. Since 3 December those two are blocked in the server's
+   config (below).
 
 ## The tiers
 The mod's own tier moved from 6 to 2, with Botania, Ars Nouveau and EvilCraft. Anything stronger is named at its tier.
@@ -83,12 +84,45 @@ else in those tiers.
   29 November: Reliquary's, now open. The script loaded with 0 errors.
 - **The offline audit** (`tools/progression_audit.py`) wasn't re-run: this machine has no Python.
 
+## Vindicator and pillager charms: blocked in the config (owner decision, 3 December 2026)
+Mob Charms open at Tier 6. The Shrine's Inspectors are vindicators and pillagers, so a charm for either would make
+them ignore whoever carries it (point 6 above). The owner chose to block those two charms in Reliquary's config.
+Charms for every other monster still work. The script doesn't do this; the server's config does.
+
+**The change, on the server** (the owner makes it):
+1. Stop the server.
+2. In `config/reliquary-common.toml`, under `[items.mobCharm]`:
+   `entityBlockList = ["minecraft:ender_dragon", "minecraft:wither", "minecraft:vindicator", "minecraft:pillager"]`
+   Keep any other entries already in that list. `[items.rodOfLyssa]` has a list with the same name; that isn't the one.
+3. Start the server, then open the file again: both names should still be in the list. Reliquary reads it only at
+   start-up, so `/reload` doesn't apply it.
+4. Optional, at the next modpack update: the same line in the modpack's config, so JEI stops listing the two charms.
+
+**Checked in the source** of Reliquary 2.0.65, the pack's version (`P3pp3rF1y/Reliquary`, branch `1.20.x`, commit
+`ee7c3e5`; read, not run):
+- **Which monsters it covers:** fourteen charms are built in (zombie, skeleton, wither skeleton, creeper, witch,
+  zombified piglin, cave spider, spider, enderman, ghast, slime, magma cube, blaze and guardian). Every other monster
+  gets one when the game finishes loading (`MobCharmRegistry.registerDynamicCharmDefinitions`), unless it's in this
+  list. Vindicators and pillagers aren't built in, so the list covers them.
+- **No protection:** a blocked monster has no charm, so a charm made for it protects nobody, carried or in a Pedestal.
+- **No fragments:** fragments drop only from the monsters given a charm at start-up, and only when a player kills one
+  directly, in melee (`handleAddingFragmentDrops`).
+- **Fragments players already hold** still craft into a vindicator or pillager charm (the recipe doesn't check the
+  monster), but that charm does nothing.
+- **Plain ids only:** this version's list takes no tags (`#...`).
+- **Players' JEI:** the common config isn't sent to players, so their JEI still shows the two charms until the modpack
+  has the line.
+
+**To test it** in survival, at Tier 6 (on the test server, or on the live server once Tier 6 opens). Below Tier 6 the
+carry lock moves a charm to the ender chest.
+- `/give @s reliquary:mob_charm{entity:"minecraft:vindicator"}`, then `/summon minecraft:vindicator ~ ~ ~5`: it should
+  still attack. A zombie charm should still keep zombies off.
+- Vindicators and pillagers killed in melee should drop no Mob Charm Fragments.
+
 ## Left as they were (the owner can still change them)
 - **Potions:** built at Tier 10 as they are. The other way is earlier with a cap: setting every level in the config's
   `potionMap` to 0 and `glowstoneLimit` to 1 caps them at level II, like vanilla brewing, and they could then open at
   Tier 3.
-- **Mob Charms and the Shrine:** adding `minecraft:vindicator` and `minecraft:pillager` to the config's
-  `items.mobCharm.entityBlockList` keeps charms from switching the Inspectors off, at any tier.
 - **The Twilight Cloak and the Otherside:** Tier 9 delays it. The other fix is for `otherside.js` to ignore the cloak.
 - **The Rod of Lyssa** steals from players (`stealFromPlayers = true`). That may be wanted on this server; it's a
   config switch.
@@ -103,3 +137,4 @@ else in those tiers.
 - The locks with a real player: the tests are offline, and the test server only loaded the script and answered for
   its recipes. They use the same paths as the 25 November locks.
 - Whether a working Pedestal already placed (from loot or Part I) should be stopped: only crafting one is sealed.
+- The vindicator and pillager block in game: it's read from the source, and not tried yet.

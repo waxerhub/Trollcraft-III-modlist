@@ -18,6 +18,14 @@ make sure abilities are locked and make sure the whole thing is balanced". This 
   it"): the mod opens at Tier 2 instead of 6, and its stronger items wait for Tiers 4 to 10. The numbers, the tiers and
   what was built are in [RELIQUARY_TIERS.md](RELIQUARY_TIERS.md). The first check had missed its potions (Resistance V),
   the Tome of Alkahestry, Magicbane's scaling and the handgun's fire rate.
+- **3 December, after a review of the Reliquary work:**
+  - **The Shrine's Inspectors are protected** from Reliquary's Mob Charms, Interdiction Torch, Rending Gale and Rod of
+    Lyssa, in the server's config ([RELIQUARY_TIERS.md](RELIQUARY_TIERS.md)).
+  - **Mob Charm fragments into spawn eggs wait for Tier 9** (they were 6).
+  - **The farm boosters stay as they are:** Slice and Dice's Sprinkler (no tier), Mystical Agriculture's growth
+    accelerators and watering cans (Tier 1), Reliquary's lily pad (2). The owner: "potato sergeant already takes
+    400,000 enchanted potatoes and even with layers of growth accelerators it will take a lot of time to get there."
+    A later check needn't raise them again.
 - **30 November, Tinkers' dragonsteel stays at Tier 9:** accepted as the Tinkers top end, though a dragonsteel Tinker's
   Rapier (42.5 to 63 a hit) out-hits the Tier 10 Meka-Tool. Ice and Fire's own dragonsteel (Tier 9) was checked too and
   fits its tier.

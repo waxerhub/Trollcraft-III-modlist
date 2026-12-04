@@ -150,7 +150,7 @@ The last page is the first hint of the two threads (kept: owner decision).
 - **Who they are:** the Shrine's own Inspectors.
   - The Part I patrols (`factions/portal_ambush.js`) aren't on the Part II server, so the Shrine spawns its own.
   - They're vindicators with iron axes and pillagers with crossbows, in iron armour, named **Inspector** in gold.
-  - Reliquary's Mob Charms for vindicators and pillagers are blocked in the server's config (Install, step 5). A charm would make them ignore whoever carries it.
+  - Reliquary can't switch them off or push them around: the server's config exempts vindicators and pillagers from its Mob Charms, Interdiction Torch, Rending Gale and Rod of Lyssa (Install, step 5).
   - They're tagged `shrine_inspector` and `shrine_ambush`, so the Shrine's no-monster rule lets them through.
   - They don't despawn, and they drop nothing.
 - **How many:** 2 plus 1 for each pilgrim within 32 blocks of the one targeted, at most 6. They appear on the ground in a ring 8 to 12 blocks around that pilgrim.
@@ -566,10 +566,10 @@ The Crown's page plants the final act: "They wore it" points at the Ministry rul
 2. Copy the 64 layers, `data/trollcraft/structures/shrine/l_0.nbt` … `l_63.nbt`, to `kubejs/data/trollcraft/structures/shrine/`.
 3. Copy `server_scripts/part2/blood_pool.js` from the same update: the Awakening opens the seals through its `openTo`.
 4. Run a full `/reload` (it adds the `/shrine` command). `/shrine status` should say "The rise: not started" with no warning about missing layers, and end with "The Signal: not sent" and "The Summons: not given".
-5. Once, with a restart: in the server's `config/reliquary-common.toml`, under `[items.mobCharm]`, add `"minecraft:vindicator", "minecraft:pillager"` to `entityBlockList` (owner decision, 3 December 2026).
-   - **Why:** Mob Charms open at Tier 6, and a charm for either would make the Inspectors ignore whoever carries it.
-   - **Restart:** Reliquary reads the list only at start-up, so `/reload` doesn't apply it.
-   - The full line and the test are in [research/RELIQUARY_TIERS.md](../../research/RELIQUARY_TIERS.md).
+5. Once, with a restart: copy `tools/serverconfig/reliquary-common.toml` over the server's `config/reliquary-common.toml` (owner decisions, 3 December 2026). It's the pack's own file with four lists changed to name `minecraft:vindicator` and `minecraft:pillager`.
+   - **Why:** four Tier 6 Reliquary items could switch the Inspectors off or push them around. A Mob Charm made them ignore its carrier, the Interdiction Torch and the Rending Gale pushed them away, and the Rod of Lyssa stole their weapons.
+   - **Restart:** Reliquary reads two of the lists only at start-up, so `/reload` doesn't apply them.
+   - The four lines (to change by hand instead) and the checks are in [research/RELIQUARY_TIERS.md](../../research/RELIQUARY_TIERS.md).
 
 ## How the rise works (built)
 - **The box:** 42 × 43 blocks and 64 tall, centred on the site, from the site's ground level up. `/shrine site set` says its corners.

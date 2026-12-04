@@ -49,12 +49,13 @@ Tier 3 whatever its tier says.
 | **5** (was 6) | Infernal Chalice | Lava immunity, like the netherite diving set (5), and 500 buckets of lava in a pocket |
 | **6** (stays) | Rending Gale, Phoenix Down, Angelheart Vial, Witherless Rose, Interdiction Torch, Mob Charms and the Charm Belt, Rod of Lyssa, Holy Hand Grenade | Flight with Hexerei's brooms (6). Pocket totems that work from the inventory. The torch pushes every mob 5 blocks away. The rod steals items from players |
 | **8** (was 6) | Hunter's Handgun, its parts, bullets and magazines; Magicbane; Tome of Alkahestry | 23 to 45 a second at range, where Tier 8 melee is 19 to 27. Magicbane reaches 27 a hit. The Tome's diamonds match Mystical Agriculture's diamond seeds (8) |
-| **9** (was 6) | Twilight Cloak; Ender Staff, Salamander's Eye, Pyromancer's Staff, Serpent Staff; the Tome's nether star recipe | The cloak, for the Otherside. The four staffs and the eye need an Eye of Ender, which is sealed until 9 already, so this only makes their locks agree. Nether stars with Tier 9, "Wither and Star" |
+| **9** (was 6) | Twilight Cloak; Ender Staff, Salamander's Eye, Pyromancer's Staff, Serpent Staff; the Tome's nether star recipe; Mob Charm fragments into spawn eggs (since 3 December) | The cloak, for the Otherside. The four staffs and the eye need an Eye of Ender, which is sealed until 9 already, so this only makes their locks agree. Nether stars with Tier 9, "Wither and Star". Spawn eggs with the Powered Spawner (9) |
 | **10** (was 6) | Apothecary Mortar and Cauldron, potion essence, condensed potions (drunk, splash, lingering), tipped arrows | Resistance V is no damage at all. The MekaSuit, which absorbs all damage while charged, is 10 |
 
 **Found while building:** nine Mob Charm fragments craft into that monster's spawn egg (`reliquary:uncrafting/spawn_egg`),
-and a spawn egg changes what a spawner makes. Fragments drop from monsters whatever the tier, so that recipe is sealed
-with the charms at Tier 6.
+and a spawn egg changes what a spawner makes. Fragments drop from monsters whatever the tier, so the recipe is sealed.
+It was built at Tier 6 with the charms. **Since 3 December (owner: "close the spawn egg recipe") it waits for Tier 9,**
+with the Powered Spawner: at 6 it gave a blaze or wither skeleton spawner without the Mob Spawning node (rank 5).
 
 **Locks** follow the new tiers, for copies from loot chests (`chestLootEnabled = true`) or Part I:
 - **Left the lists** (now Tier 2 and weak): the Glacial Staff, Ice Magus Rod and Destruction Catalyst (use), the Cross of
@@ -74,7 +75,7 @@ else in those tiers.
 
 ## Checked
 - **The tests (the blood_pool suite):** each item's tier; the mod open and its later items sealed at Tier 5; the recipes
-  sealed by id; carried, used and wielded items held or left alone by tier. All 43 suites pass (3,183 checks).
+  sealed by id; carried, used and wielded items held or left alone by tier. All 43 suites pass (3,185 checks since the spawn egg move).
 - **On the test server at Tier 5 (2 December),** asked recipe by recipe with a temporary probe:
   - there: the lily pad, Cross of Mercy, Glacial Staff, Void Tear, Destruction Catalyst, Kraken Shell, Altar of Light,
     a display pedestal, Angelic Feather, Infernal Claws, a working Pedestal and the Infernal Chalice;
@@ -84,19 +85,37 @@ else in those tiers.
   29 November: Reliquary's, now open. The script loaded with 0 errors.
 - **The offline audit** (`tools/progression_audit.py`) wasn't re-run: this machine has no Python.
 
-## Vindicator and pillager charms: blocked in the config (owner decision, 3 December 2026)
-Mob Charms open at Tier 6. The Shrine's Inspectors are vindicators and pillagers, so a charm for either would make
-them ignore whoever carries it (point 6 above). The owner chose to block those two charms in Reliquary's config.
-Charms for every other monster still work. The script doesn't do this; the server's config does.
+## The Shrine's Inspectors: protected in the config (owner decisions, 3 December 2026)
+The Shrine's Inspectors are vindicators and pillagers. Four Reliquary items could switch them off or push them
+around, and each has a list in Reliquary's config that exempts a monster. The owner chose to block the charms first,
+then to "absolutely protect the inspectors": all four lists now name both. Every other monster is treated as before.
+The script doesn't do this; the server's config does.
+
+| Item (tier) | What it did to an Inspector | The list, in `config/reliquary-common.toml` |
+|---|---|---|
+| Mob Charm (6) | It never targets the carrier, or anyone within 21 blocks of a Pedestal holding one | `[items.mobCharm]` `entityBlockList` |
+| Interdiction Torch (6) | Pushed 5 blocks away from the torch | `[blocks.interdictionTorch]` `pushableEntitiesBlacklist` |
+| Rending Gale (6) | Pushed or pulled within 10 blocks | `[items.rendingGale]` `pushableEntitiesBlacklist` |
+| Rod of Lyssa (6) | Its axe or crossbow stolen out of its hands | `[items.rodOfLyssa]` `entityBlockList` |
 
 **The change, on the server** (the owner makes it):
 1. Stop the server.
-2. In `config/reliquary-common.toml`, under `[items.mobCharm]`:
-   `entityBlockList = ["minecraft:ender_dragon", "minecraft:wither", "minecraft:vindicator", "minecraft:pillager"]`
-   Keep any other entries already in that list. `[items.rodOfLyssa]` has a list with the same name; that isn't the one.
-3. Start the server, then open the file again: both names should still be in the list. Reliquary reads it only at
-   start-up, so `/reload` doesn't apply it.
-4. Optional, at the next modpack update: the same line in the modpack's config, so JEI stops listing the two charms.
+2. Either copy `tools/serverconfig/reliquary-common.toml` over the server's `config/reliquary-common.toml` (it's the
+   pack's own file with only these four lines changed), or change the four lines by hand:
+   - under `[items.mobCharm]`:
+     `entityBlockList = ["minecraft:ender_dragon", "minecraft:wither", "minecraft:vindicator", "minecraft:pillager"]`
+   - under `[items.rendingGale]`: `pushableEntitiesBlacklist = ["minecraft:vindicator", "minecraft:pillager"]`
+   - under `[items.rodOfLyssa]`: `entityBlockList = ["minecraft:vindicator", "minecraft:pillager"]`
+   - under `[blocks.interdictionTorch]`: `pushableEntitiesBlacklist = ["minecraft:vindicator", "minecraft:pillager"]`
+
+   Keep any other entries already in those lists. Two sections have a list called `entityBlockList`; both change.
+3. Start the server, then open the file again: the names should still be in all four lists. The charm list and the
+   rod's list are read once, at start-up, so `/reload` doesn't apply them.
+4. Optional, at the next modpack update: the same file in the modpack's config, so JEI stops listing the two charms.
+
+**Not covered by a list:** the Twilight Cloak (Tier 9) keeps every monster from targeting its holder where the light
+is 4 or lower, Inspectors included. Its config has only the light level. Stopping that would take a change in
+`shrine.js`.
 
 **Checked in the source** of Reliquary 2.0.65, the pack's version (`P3pp3rF1y/Reliquary`, branch `1.20.x`, commit
 `ee7c3e5`; read, not run):
@@ -113,11 +132,27 @@ Charms for every other monster still work. The script doesn't do this; the serve
 - **Players' JEI:** the common config isn't sent to players, so their JEI still shows the two charms until the modpack
   has the line.
 
-**To test it** in survival, at Tier 6 (on the test server, or on the live server once Tier 6 opens). Below Tier 6 the
-carry lock moves a charm to the ender chest.
+**Checked against the pack's own jar** (`javap`, 3 December), which agrees with the source above:
+- the fourteen built-in charms, and `Reliquary.loadComplete` building the rest once at start-up;
+- fragments dropping only when the killing blow's direct entity is a player;
+- the torch and the gale comparing a mob's id with their lists, and the rod asking its own list before it steals an
+  item out of a mob's equipment slot. The rod reads its list once, then keeps it.
+
+**Tried on the test server** (3 December, with the four lists set and no player online):
+- **The config held:** all four lists were still in the file after start-up.
+- **Charms:** Reliquary had 211 charms. None for a vindicator, a pillager or the Wither; an evoker and a zombie had
+  theirs.
+- **The Interdiction Torch,** with mobs summoned 2 blocks from it:
+  - a husk and an evoker (not on the list) were pushed out to 5 blocks or more within seconds;
+  - a pillager stayed where it was for 5 seconds;
+  - a vindicator stayed for 6 seconds, then wandered past the torch within 2 blocks of it.
+- **The spawn egg recipe** was gone at Tier 5, and `/bloodpool audit` found 0 recipes still making a sealed item.
+
+**Still to test in survival, with a player,** at Tier 6 (below it the carry lock moves a charm to the ender chest):
 - `/give @s reliquary:mob_charm{entity:"minecraft:vindicator"}`, then `/summon minecraft:vindicator ~ ~ ~5`: it should
   still attack. A zombie charm should still keep zombies off.
 - Vindicators and pillagers killed in melee should drop no Mob Charm Fragments.
+- The Rending Gale in push mode shouldn't move them, and the Rod of Lyssa shouldn't take an axe or a crossbow.
 
 ## Left as they were (the owner can still change them)
 - **Potions:** built at Tier 10 as they are. The other way is earlier with a cap: setting every level in the config's
@@ -137,4 +172,5 @@ carry lock moves a charm to the ender chest.
 - The locks with a real player: the tests are offline, and the test server only loaded the script and answered for
   its recipes. They use the same paths as the 25 November locks.
 - Whether a working Pedestal already placed (from loot or Part I) should be stopped: only crafting one is sealed.
-- The vindicator and pillager block in game: it's read from the source, and not tried yet.
+- The Inspector lists with a real player: the charm list and the torch were tried on the test server without one
+  (above). A charm in a player's hands, the Rending Gale and the Rod of Lyssa were only read in the code.

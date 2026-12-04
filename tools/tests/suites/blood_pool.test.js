@@ -452,7 +452,13 @@ ok('tier 6: a split-tier compat prefix lifts only its tier-6 half',
   !remById('enderio:smelting/bigreactors/smelting/cyanite_from_dust') &&
   remById('enderio:smelting/bigreactors/smelting/blutonium_from_dust') &&
   remById('enderio:smelting/bigreactors/smelting/magentite_from_dust'))
+// Reliquary: Mob Charms open at Tier 6, but nine fragments into a spawn egg (which changes what a spawner makes) waits
+// for Tier 9, with the Powered Spawner (owner decision 2026-12-03).
+ok('tier 6: Reliquary\'s Mob Charm and its fragments open; the fragments\' spawn egg recipe stays sealed',
+  !remById('reliquary:mob_charm') && !remById('reliquary:mob_charm_fragments/zombie') && remById('reliquary:uncrafting/spawn_egg'))
 cmd('bloodpool settier 9', admin); advance(25); reload()
+ok('tier 9: the spawn egg recipe opens, with the Tome of Alkahestry\'s nether star',
+  !remById('reliquary:uncrafting/spawn_egg') && !remById('reliquary:alkahestry/crafting/nether_star'))
 ok('tier 9: tier 6-8 compat rules lift, tier 10 and 11 stay sealed',
   !remById('enderio:smelting/alexscaves/furnace/cooked_lanternfish_smelting') &&
   !remById('botania:elven_trade/elementium') &&

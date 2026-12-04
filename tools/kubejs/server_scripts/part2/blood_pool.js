@@ -360,8 +360,8 @@ const TIERS = [
         MA_ESSENCE('twilightforest', ['fiery_ingot']),
         MA_SEEDS(['certus_quartz', 'fluix', 'sky_stone', 'terrasteel', 'elementium', 'yellorium', 'cyanite', 'uranium', 'uraninite', 'fiery_ingot']),
         MA_GEAR_RECIPES('prudentium'),
-        // Reliquary's Mob Charm is its own recipe type, its fragments carry data, and nine fragments make a spawn egg
-        'reliquary:mob_charm', /^reliquary:mob_charm_fragments\//, 'reliquary:uncrafting/spawn_egg',
+        // Reliquary's Mob Charm is its own recipe type, and its fragments carry data (their spawn egg recipe: Tier 9)
+        'reliquary:mob_charm', /^reliquary:mob_charm_fragments\//,
         COMPAT(6)] } },
 
   { tier: 7, name: 'A River', drops: 700000, unlocks: {
@@ -481,6 +481,9 @@ const TIERS = [
         MA_SEEDS(['draconium', 'end_steel']),
         MA_GEAR_RECIPES('supremium'),
         'reliquary:alkahestry/crafting/nether_star',   // the Tome of Alkahestry: a nether star for 256 redstone
+        // Nine Mob Charm fragments make that monster's spawn egg, and an egg changes what a spawner makes. It waits
+        // here with the Powered Spawner, not at Tier 6 with the charms (owner decision 2026-12-03)
+        'reliquary:uncrafting/spawn_egg',
         COMPAT(9)] } },
 
   { tier: 10, name: 'A Sea', drops: 1900000, unlocks: {

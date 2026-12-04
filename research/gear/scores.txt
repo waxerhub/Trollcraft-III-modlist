@@ -227,6 +227,7 @@ tier	item	damage	speed	per_second	ability
 5	aether:zanite_sword	6	1.6	9.6	Damage rises as it wears: tooltip = 6 + max(0, round(d/25 - 2.5)), d = durability used (0-
 5	mysticalagriculture:inferium_pickaxe	6	1.2	7.2	an augment slot (tier 1)
 5	twilightforest:knightmetal_pickaxe	5	1.2	6.0	+2 damage to armoured targets (as sword)
+5	extrautilitiesreborn:destruction_pickaxe	5	1	5.0	
 6	iceandfire:dragonsteel_fire_axe	30	1	30.0	sets target alight 15 s + knockback 1; disables shields
 6	iceandfire:dragonsteel_ice_axe	30	1	30.0	freezes target 15 s + Slowness III 15 s + knockback 1; disables shields
 6	iceandfire:dragonsteel_lightning_axe	30	1	30.0	lightning bolt on target (not at <=20% swing charge) + knockback 1; disables shields
@@ -285,7 +286,6 @@ tier	item	damage	speed	per_second	ability
 6	iceandfire:hippocampus_slapper	2	1.6	3.2	Slowness III + Nausea III 5 s, knockback 3
 7	mysticalagriculture:tertium_axe	16	1	16.0	an augment slot (tier 3)
 7	mysticalagriculture:tertium_scythe	14	1.2	16.8	an augment slot (tier 3)
-7	extrautilitiesreborn:kikoku	14	3.2	44.8	14 damage at 3.2 swings/s, never wears out
 7	mysticalagriculture:tertium_sword	13	1.6	20.8	an augment slot (tier 3)
 7	deeperdarker:warden_axe	11	1	11.0	none: a plain vanilla AxeItem; fire-resistant item; enchantability 18; level 5 is not in F
 7	mysticalagriculture:tertium_pickaxe	11	1.2	13.2	an augment slot (tier 3)
@@ -293,14 +293,12 @@ tier	item	damage	speed	per_second	ability
 7	redstone_arsenal:flux_axe	10	1	10.0	
 7	redstone_arsenal:flux_hammer	9.5	0.6	5.7	area mining; empowered shockwave (FluxHammerShockwave)
 7	deeperdarker:warden_sword	9	1.6	14.4	none: a plain vanilla SwordItem; fire-resistant item; enchantability 18; level 5 is not in
-7	extrautilitiesreborn:etheric_sword	9	19	171.0	no swing cooldown (19 swings/s; i-frames still limit one target to about 2 hits/s)
 7	extrautilitiesreborn:fire_axe	9	1	9.0	fells connected wood
 7	redstone_arsenal:flux_sword	7.5	1.6	12.0	empowered: every swing launches a Flux Slash (2 + Sharpness level damage) at 2,000 RF
 7	deeperdarker:warden_pickaxe	7	1.2	8.4	none: a plain vanilla PickaxeItem; fire-resistant item; enchantability 18; level 5 is not 
 7	redstone_arsenal:flux_pickaxe	5.5	1.2	6.6	
 7	redstone_arsenal:flux_wrench	5	2	10.0	battle wrench, can be thrown (ThrownFluxWrench)
-7	extrautilitiesreborn:healing_axe	5	6	30.0	hitting changes the target's health by up to 4 (heals the living, XU2 style); heals its ho
-7	extrautilitiesreborn:destruction_pickaxe	5	1	5.0	
+7	extrautilitiesreborn:healing_axe	5	6	30.0	hitting heals the target by 4 (after the hit's own damage); carried anywhere in the invent
 7	powersuits:powerfist	2	4	8.0	tool modules (pickaxe, axe, shovel, hoe, shears, AOE, vein miner); weapon modules: plasma 
 8	mysticalagriculture:imperium_axe	20	1	20.0	an augment slot (tier 4)
 8	mysticalagriculture:imperium_scythe	18	1.2	21.6	an augment slot (tier 4)
@@ -359,10 +357,12 @@ tier	item	damage	speed	per_second	ability
 9	draconicevolution:chaotic_sword	17.5	3.2	56.0	AOE attack module (sweeps 1.5x range); modules: damage, speed, AOE, energy, fire-immune it
 9	draconicevolution:draconic_axe	15.75	1.5	23.6	AOE attack module (sweeps 1.5x range); modules: damage, speed, AOE, energy, tree harvest; 
 9	draconicevolution:draconic_staff	15.75	0.75	11.8	pickaxe+axe+shovel+hoe+sword; AOE; elemental damage modules (fire/ice/lightning)
+9	extrautilitiesreborn:kikoku	14	3.2	44.8	14 damage at 3.2 swings/s, never wears out
 9	draconicevolution:chaotic_pickaxe	12.5	2.4	30.0	modules: damage, speed, AOE, energy, fire-immune item; energy-powered (no durability)
 9	draconicevolution:draconic_sword	12.25	2.4	29.4	AOE attack module (sweeps 1.5x range); modules: damage, speed, AOE, energy, fire-immune it
 9	draconicevolution:wyvern_axe	11.25	1.25	14.1	AOE attack module (sweeps 1.5x range); modules: damage, speed, AOE, energy, tree harvest; 
 9	alexscaves:extinction_spear	9	1	9.0	thrown (velocity 3.5); summons dinosaur spirits that attack nearby enemies (damage not rea
+9	extrautilitiesreborn:etheric_sword	9	19	171.0	no swing cooldown (19 swings/s; i-frames still limit one target to about 2 hits/s)
 9	draconicevolution:wyvern_sword	8.75	2	17.5	AOE attack module (sweeps 1.5x range); modules: damage, speed, AOE, energy, fire-immune it
 9	draconicevolution:draconic_pickaxe	8.75	1.8	15.8	modules: damage, speed, AOE, energy, fire-immune item; energy-powered (no durability)
 9	botania:terra_sword	8	1.6	12.8	full-charge swing fires a beam: 8 damage (4 + tier 4) to each living entity it passes, up 

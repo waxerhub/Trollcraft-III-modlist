@@ -28,7 +28,7 @@
 		}
 		{
 			dependencies: ["507A7000000100C9"]
-			description: ["The whole server fills the Blood Pool: trolls in the Troll Log, Hush Coins (/bloodpool donate) and the Potato Tithe (/bloodpool tithe).", "", "&6Opens at 60,000 Drops&r", "- Mods: botania, ars_nouveau, evilcraft, reliquary", "- 8 items, e.g. mixing cauldron, blood bottle, wooden spikes, stone spikes, iron spikes, golden spikes", "", "&7Crafting its items at a table also needs Potato Peeler (or catch-up at Tier 4). Machines work for everyone."]
+			description: ["The whole server fills the Blood Pool: trolls in the Troll Log, Hush Coins (/bloodpool donate) and the Potato Tithe (/bloodpool tithe).", "", "&6Opens at 60,000 Drops&r", "- Mods: botania, ars_nouveau, evilcraft, reliquary, extrautilitiesreborn", "- 2 items, e.g. mixing cauldron, blood bottle", "", "&7Crafting its items at a table also needs Potato Peeler (or catch-up at Tier 4). Machines work for everyone."]
 			icon: "minecraft:redstone"
 			id: "507A7000000100CA"
 			subtitle: "60,000 Drops"
@@ -47,7 +47,7 @@
 		}
 		{
 			dependencies: ["507A7000000100CA"]
-			description: ["The whole server fills the Blood Pool: trolls in the Troll Log, Hush Coins (/bloodpool donate) and the Potato Tithe (/bloodpool tithe).", "", "&6Opens at 120,000 Drops&r", "- Mods: immersiveengineering", "- 12 items, e.g. copper casing, fluid pipe, mechanical pump, fluid tank, steam engine, electron tube", "- Tags: forge:ingots/steel", "- &cThe Nether&r", "", "&7Crafting its items at a table also needs Potato Recruit (or catch-up at Tier 5). Machines work for everyone."]
+			description: ["The whole server fills the Blood Pool: trolls in the Troll Log, Hush Coins (/bloodpool donate) and the Potato Tithe (/bloodpool tithe).", "", "&6Opens at 120,000 Drops&r", "- Mods: immersiveengineering", "- 37 items, e.g. copper casing, fluid pipe, mechanical pump, fluid tank, steam engine, electron tube", "- Tags: forge:ingots/steel", "- &cThe Nether&r", "", "&7Crafting its items at a table also needs Potato Recruit (or catch-up at Tier 5). Machines work for everyone."]
 			icon: "minecraft:netherrack"
 			id: "507A7000000100CB"
 			subtitle: "120,000 Drops"
@@ -66,7 +66,7 @@
 		}
 		{
 			dependencies: ["507A7000000100CB"]
-			description: ["The whole server fills the Blood Pool: trolls in the Troll Log, Hush Coins (/bloodpool donate) and the Potato Tithe (/bloodpool tithe).", "", "&6Opens at 200,000 Drops&r", "- Mods: mekanism, mekanismgenerators", "- 50 items, e.g. enchanted gravitite, gravitite helmet, gravitite chestplate, gravitite leggings, gravitite boots, gravitite gloves", "", "&7Potatoes may pay up to 75% of this tier's Drops; the rest must be blood.", "", "&7Crafting its items at a table also needs Potato Private (or catch-up at Tier 6). Machines work for everyone."]
+			description: ["The whole server fills the Blood Pool: trolls in the Troll Log, Hush Coins (/bloodpool donate) and the Potato Tithe (/bloodpool tithe).", "", "&6Opens at 200,000 Drops&r", "- Mods: mekanism, mekanismgenerators", "- 51 items, e.g. enchanted gravitite, gravitite helmet, gravitite chestplate, gravitite leggings, gravitite boots, gravitite gloves", "", "&7Potatoes may pay up to 75% of this tier's Drops; the rest must be blood.", "", "&7Crafting its items at a table also needs Potato Private (or catch-up at Tier 6). Machines work for everyone."]
 			icon: "minecraft:redstone"
 			id: "507A7000000100CC"
 			subtitle: "200,000 Drops"
@@ -85,7 +85,7 @@
 		}
 		{
 			dependencies: ["507A7000000100CC"]
-			description: ["The whole server fills the Blood Pool: trolls in the Troll Log, Hush Coins (/bloodpool donate) and the Potato Tithe (/bloodpool tithe).", "", "&6Opens at 320,000 Drops&r", "- Mods: thermal, enderio", "- 89 items, e.g. zanite sword, netherite gloves, cobalt ingot, raw cobalt, raw cobalt block, cobalt block", "", "&7Potatoes may pay up to 75% of this tier's Drops; the rest must be blood.", "", "&7Crafting its items at a table also needs Potato Soldier (or catch-up at Tier 7). Machines work for everyone."]
+			description: ["The whole server fills the Blood Pool: trolls in the Troll Log, Hush Coins (/bloodpool donate) and the Potato Tithe (/bloodpool tithe).", "", "&6Opens at 320,000 Drops&r", "- Mods: thermal, enderio", "- 97 items, e.g. zanite sword, netherite gloves, cobalt ingot, raw cobalt, raw cobalt block, cobalt block", "", "&7Potatoes may pay up to 75% of this tier's Drops; the rest must be blood.", "", "&7Crafting its items at a table also needs Potato Soldier (or catch-up at Tier 7). Machines work for everyone."]
 			icon: "minecraft:redstone"
 			id: "507A7000000100CD"
 			subtitle: "320,000 Drops"
@@ -123,7 +123,7 @@
 		}
 		{
 			dependencies: ["507A7000000100CE"]
-			description: ["The whole server fills the Blood Pool: trolls in the Troll Log, Hush Coins (/bloodpool donate) and the Potato Tithe (/bloodpool tithe).", "", "&6Opens at 700,000 Drops&r", "- Mods: rftoolsbase, rftoolsutility, rftoolsbuilder, powersuits, numina, redstone_arsenal, bluepower, extrautilitiesreborn", "- 90 items, e.g. warden helmet, warden chestplate, warden leggings, warden boots, warden sword, warden pickaxe", "", "&7Potatoes may pay up to 50% of this tier's Drops; the rest must be blood.", "", "&7Crafting its items at a table also needs Potato Lieutenant (or catch-up at Tier 9). Machines work for everyone."]
+			description: ["The whole server fills the Blood Pool: trolls in the Troll Log, Hush Coins (/bloodpool donate) and the Potato Tithe (/bloodpool tithe).", "", "&6Opens at 700,000 Drops&r", "- Mods: rftoolsbase, rftoolsutility, rftoolsbuilder, powersuits, numina, redstone_arsenal, bluepower", "- 93 items, e.g. warden helmet, warden chestplate, warden leggings, warden boots, warden sword, warden pickaxe", "", "&7Potatoes may pay up to 50% of this tier's Drops; the rest must be blood.", "", "&7Crafting its items at a table also needs Potato Lieutenant (or catch-up at Tier 9). Machines work for everyone."]
 			icon: "minecraft:redstone"
 			id: "507A7000000100CF"
 			subtitle: "700,000 Drops"
@@ -142,7 +142,7 @@
 		}
 		{
 			dependencies: ["507A7000000100CF"]
-			description: ["The whole server fills the Blood Pool: trolls in the Troll Log, Hush Coins (/bloodpool donate) and the Potato Tithe (/bloodpool tithe).", "", "&6Opens at 1,000,000 Drops&r", "- Mods: taiga, tcintegrations, createbigcannons, mekanismtools, mekanism_weaponry, advanced_ae, create_sabers, tinker_rapier", "- 61 items, e.g. dread knight sword, dread queen sword, ghost sword, dragonbone arrow, manyullyn ingot, manyullyn block", "", "&7Potatoes may pay up to 50% of this tier's Drops; the rest must be blood.", "", "&7Crafting its items at a table also needs Potato Captain (or catch-up at Tier 10). Machines work for everyone."]
+			description: ["The whole server fills the Blood Pool: trolls in the Troll Log, Hush Coins (/bloodpool donate) and the Potato Tithe (/bloodpool tithe).", "", "&6Opens at 1,000,000 Drops&r", "- Mods: taiga, tcintegrations, createbigcannons, mekanismtools, mekanism_weaponry, advanced_ae, create_sabers, tinker_rapier", "- 62 items, e.g. dread knight sword, dread queen sword, ghost sword, dragonbone arrow, manyullyn ingot, manyullyn block", "", "&7Potatoes may pay up to 50% of this tier's Drops; the rest must be blood.", "", "&7Crafting its items at a table also needs Potato Captain (or catch-up at Tier 10). Machines work for everyone."]
 			icon: "minecraft:redstone"
 			id: "507A7000000100D0"
 			subtitle: "1,000,000 Drops"
@@ -161,7 +161,7 @@
 		}
 		{
 			dependencies: ["507A7000000100D0"]
-			description: ["The whole server fills the Blood Pool: trolls in the Troll Log, Hush Coins (/bloodpool donate) and the Potato Tithe (/bloodpool tithe).", "", "&6Opens at 1,400,000 Drops&r", "- Mods: draconicevolution", "- 42 items, e.g. sonorous staff, kikoku, etheric sword, ender eye, gaia pylon, gaia ingot", "- &5The End&r", "", "&7Potatoes may pay up to 50% of this tier's Drops; the rest must be blood.", "", "&7Crafting its items at a table also needs Potato General (or catch-up at Tier 11). Machines work for everyone."]
+			description: ["The whole server fills the Blood Pool: trolls in the Troll Log, Hush Coins (/bloodpool donate) and the Potato Tithe (/bloodpool tithe).", "", "&6Opens at 1,400,000 Drops&r", "- Mods: draconicevolution", "- 45 items, e.g. sonorous staff, kikoku, etheric sword, ender eye, gaia pylon, gaia ingot", "- &5The End&r", "", "&7Potatoes may pay up to 50% of this tier's Drops; the rest must be blood.", "", "&7Crafting its items at a table also needs Potato General (or catch-up at Tier 11). Machines work for everyone."]
 			icon: "minecraft:ender_eye"
 			id: "507A7000000100D1"
 			subtitle: "1,400,000 Drops"

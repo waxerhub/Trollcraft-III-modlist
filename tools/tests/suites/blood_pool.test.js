@@ -893,13 +893,26 @@ delete glob.Regalia
 cmd('bloodpool settier 5', admin); advance(25); reload()
 cmd('bloodpool set ' + poolDrops0, admin)
 ok('(the test tier, votes and Drops are put back)', PDB().tier == 5 && PDB().drops == poolDrops0 && !PDB().vote)
-// Extra Utilities' spikes (and the compressed cobblestone stone spikes need) open at Tier 2, ahead of the mod (Tier 7).
-const XU_EARLY = ['wooden_spikes', 'stone_spikes', 'iron_spikes', 'golden_spikes', 'diamond_spikes', 'compressed_cobblestone'].map(i => 'extrautilitiesreborn:' + i)
-const xuFilters = rem().map(s => JSON.parse(s)).filter(f => f.output == '@extrautilitiesreborn' || f.mod == 'extrautilitiesreborn')
-ok('Tier 5: Extra Utilities is still sealed, but its spikes and compressed cobblestone keep their recipes',
-  xuFilters.length == 2 && xuFilters.every(f => f.not && XU_EARLY.every(i => f.not.output.indexOf(i) >= 0)), JSON.stringify(xuFilters))
-ok('... spikes are Tier 2; the rest of the mod stays Tier 7 (double compressed cobblestone, the angel ring)', XU_EARLY.every(i => glob.BloodPool.tierOf(i) == 2) &&
-  glob.BloodPool.tierOf('extrautilitiesreborn:double_compressed_cobblestone') == 7 && glob.BloodPool.tierOf('extrautilitiesreborn:angel_ring') == 7)
+// Extra Utilities by item (owner request 2026-12-03, research/EXTRA_UTILITIES_TIERS.md): the mod opens at Tier 2 (it was 7,
+// with only its spikes and compressed cobblestone at 2) and what it powers at Tiers 3 to 11.
+const XU = i => 'extrautilitiesreborn:' + i
+const xuTier = (names, n) => names.every(i => glob.BloodPool.tierOf(XU(i)) == n)
+ok('Extra Utilities by item (3 Dec): the mod 2; machines and generators 3; the Mechanical User 4; unstable tools and the advanced ring 5; the Healing Axe, Fire Axe and Mechanical Miner 7; the Magical Apple 8; the Netherstar Generator, Ender Core, pump, Kikoku and Etheric Sword 9; the Ender Quarry and Rainbow Generator 11',
+  xuTier(['wooden_spikes', 'diamond_spikes', 'compressed_cobblestone', 'octuple_compressed_cobblestone', 'trash_can', 'angel_block', 'bedrock_drum',
+    'golden_bag_of_holding', 'overworld_portal', 'chicken_wing_ring', 'clear_glass', 'sorting_machine', 'drop_of_evil'], 2) &&
+  xuTier(['machine_block', 'survival_generator', 'furnace_generator', 'slimey_generator', 'redstone_generator', 'halitosis_generator', 'solar_panel', 'lunar_panel',
+    'enchanter', 'resonator', 'electrical_furnace', 'wireless_fe_battery', 'speed_upgrade', 'super_speed_upgrade'], 3) &&
+  xuTier(['mechanical_user'], 4) &&
+  xuTier(['unstable_ingot', 'unstable_nugget', 'destruction_pickaxe', 'erosion_shovel', 'reversing_hoe', 'precision_shears', 'reinforced_glass_cutter', 'advanced_chicken_wing_ring'], 5) &&
+  xuTier(['healing_axe', 'fire_axe', 'mechanical_miner'], 7) && xuTier(['magical_apple'], 8) &&
+  xuTier(['netherstar_generator', 'ender_core', 'ender_thermic_pump', 'kikoku', 'etheric_sword'], 9) && xuTier(['ender_quarry', 'rainbow_generator'], 11))
+ok('... at Tier 5 the mod itself is open, its Tier 2 to 5 items keep their recipes, and its later items are sealed by item',
+  !rem().some(s => /"(mod|output)":"@?extrautilitiesreborn"/.test(s)) &&
+  !rem().some(s => /"output":"extrautilitiesreborn:(iron_spikes|trash_can|furnace_generator|enchanter|mechanical_user|unstable_ingot|destruction_pickaxe|advanced_chicken_wing_ring)"/.test(s)) &&
+  ['healing_axe', 'fire_axe', 'mechanical_miner', 'magical_apple', 'netherstar_generator', 'ender_core', 'ender_thermic_pump', 'kikoku', 'etheric_sword', 'ender_quarry', 'rainbow_generator']
+    .every(i => rem().some(s => s.indexOf('"output":"' + XU(i) + '"') >= 0)))
+ok('... and Ender IO\'s clear glass smelting is no longer held as a compat leak (the glass opens before Ender IO does)',
+  !remById('enderio:smelting/extrautilitiesreborn/clear_glass_rcp') && remById('enderio:smelting/bluepower/furnace/basalt'))
 
 // the result check with real players (Ana is a Potato Recruit, rank 3; she holds rank 4's stage for these checks)
 const frame = W.mockRecipes.find(r => r.id == 'thermal:machine_frame'), shaft = W.mockRecipes.find(r => r.id == 'mekanism:shaft_compat')
@@ -1254,6 +1267,11 @@ ok('... carried at Tier 5: the feather (4), the chalice (5) and the Kraken Shell
   bo.inventory.getItem(8).id == 'reliquary:angelic_feather' && bo.inventory.getItem(9).id == 'reliquary:infernal_chalice' &&
   bo.inventory.getItem(12).id == 'reliquary:kraken_shell' && bo.inventory.getItem(10).count <= 0 && bo.inventory.getItem(11).count <= 0 &&
   ender.some(s => s.id == 'reliquary:mob_charm') && ender.some(s => s.id == 'reliquary:twilight_cloak'))
+setReal(bo, 8, stack(XU('advanced_chicken_wing_ring'), 1)); setReal(bo, 9, stack(XU('healing_axe'), 1)); setReal(bo, 10, stack(XU('magical_apple'), 1))
+ticks(20)
+ok('Extra Utilities carried at Tier 5: the advanced ring (5, was 7) and a Magical Apple stay; the Healing Axe (7), which feeds whoever carries it, goes to the ender chest',
+  bo.inventory.getItem(8).id == XU('advanced_chicken_wing_ring') && bo.inventory.getItem(10).id == XU('magical_apple') &&
+  bo.inventory.getItem(9).count <= 0 && ender.some(s => s.id == XU('healing_axe')))
 ;[8, 9, 10, 11, 12].forEach((slot, n) => setReal(bo, slot, relSave[n]))
 setReal(bo, 7, EMPTY()); delete bo.enderChestInventory
 // Sealed arrows: the hit of a dragonbone arrow fired from any bow does nothing.
@@ -1269,6 +1287,10 @@ ok('Reliquary at Tier 5: the handgun (8), the grenade (6), the Serpent Staff (9)
 ok('... while its Tier 2 items work: the Glacial Staff, the Ice Magus Rod, the Destruction Catalyst and the Cross of Mercy',
   useItem(bo, stack('reliquary:glacial_staff', 1)) && useItem(bo, stack('reliquary:ice_magus_rod', 1)) && useItem(bo, stack('reliquary:destruction_catalyst', 1)) &&
   (setReal(bo, bo.selected, stack('reliquary:mercy_cross', 1)), hit(bo)))
+ok('Extra Utilities at Tier 5: a Magical Apple (8) can\'t be eaten and Kikoku (9) can\'t hit, while an unstable tool (5), the Fire Axe (no lock) and the Portable Globe work',
+  !useItem(bo, stack(XU('magical_apple'), 1)) && (setReal(bo, bo.selected, stack(XU('kikoku'), 1)), !hit(bo)) &&
+  (setReal(bo, bo.selected, stack(XU('reversing_hoe'), 1)), hit(bo)) && (setReal(bo, bo.selected, stack(XU('fire_axe'), 1)), hit(bo)) &&
+  useItem(bo, stack(XU('portable_globe'), 1)))
 setReal(bo, bo.selected, heldSave)
 cmd('bloodpool settier 6', admin); advance(25)
 ok('at Tier 6, dragon scale armour, the gorgon head and the terra blade open; dragonbone arrows (8), dragonsteel (9) and Kikoku (9) stay held',

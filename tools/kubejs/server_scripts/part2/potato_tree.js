@@ -120,7 +120,7 @@ const NODES = [
     use: [],
     desc: 'Place AE2 import, export and storage buses, interfaces, annihilation and formation planes, toggle buses and P2P tunnels (and Advanced AE\'s buses). Basic ME storage and terminals need no node.' },
 
-  // Tier 7: the Digital Miner needs a teleportation core (Tier 7), and the Mechanical Miner is Extra Utilities (Tier 7).
+  // Tier 7: the Digital Miner needs a teleportation core (Tier 7), and the Mechanical Miner is held at Tier 7 with this node (blood_pool.js).
   { n: 18, id: 'automated_mining', name: 'Automated Mining', chapter: 'logistics', rank: 7, tier: 7, needs: [],
     potatoes: 175000, items: [['mekanism:ingot_osmium', 32]], icon: 'mekanism:digital_miner', x: 9, y: -2,
     places: ['mekanism:digital_miner', 'extrautilitiesreborn:mechanical_miner', 'extrautilitiesreborn:ender_quarry', 'alexscaves:quarry'],

@@ -96,6 +96,19 @@ const RELIQUARY_ALKAHESTRY = new RegExp('^reliquary:alkahestry/(charging/|drain/
   'copper_ingot', 'diamond', 'dirt', 'emerald', 'end_stone', 'flint', 'gold_ingot', 'gravel', 'gunpowder', 'iron_ingot',
   'lapis_lazuli', 'netherrack', 'obsidian', 'sand', 'sandstone', 'silver_ingot', 'soul_sand', 'steel_ingot',
   'tin_ingot'].join('|') + ')$)')
+// Extra Utilities Reborn by item (owner request 2026-12-03, research/EXTRA_UTILITIES_TIERS.md). The mod opens at
+// Tier 2 (was 7): building blocks, storage, trash cans and its spikes. What makes or uses power opens at Tier 3
+// (EXU_POWER: one block makes 5 to 300 FE a tick), the netherite-class unstable tools at Tier 5 (EXU_UNSTABLE), and
+// the items with a real power are named at Tiers 5 to 11. Its Enchanter and Resonator recipes are written into the
+// machines, not recipe files, so no recipe lock reaches what they make: the Magical Apple is held by a use lock.
+const EXU_POWER = EACH('extrautilitiesreborn', ['machine_block', 'survival_generator', 'furnace_generator',
+  'culinary_generator', 'magma_generator', 'frosty_generator', 'death_generator', 'potion_generator',
+  'overclocked_generator', 'pink_generator', 'ender_generator', 'disenchantment_generator', 'tnt_generator',
+  'slimey_generator', 'redstone_generator', 'halitosis_generator', 'solar_panel', 'lunar_panel', 'resonator',
+  'electrical_furnace', 'enchanter', 'wireless_fe_battery', 'speed_upgrade', 'enchanted_speed_upgrade',
+  'super_speed_upgrade'])
+const EXU_UNSTABLE = EACH('extrautilitiesreborn', ['unstable_ingot', 'unstable_nugget', 'destruction_pickaxe',
+  'erosion_shovel', 'reversing_hoe', 'precision_shears', 'reinforced_glass_cutter'])
 // A compat recipe in one mod that makes ANOTHER mod's sealed item (Ender IO's SAG mill and alloy smelter,
 // Thermal's machines, Botania's elven trade). Their results are tags or secondary outputs, so KubeJS cannot
 // see them (kubejsSeesIt: false) and an item lock misses them. Found in game by /bloodpool audit at Tier 5.
@@ -125,7 +138,7 @@ const COMPAT_LEAKS = {
     'enderio:smelting/bluepower/furnace/basalt', 'enderio:smelting/bluepower/furnace/basalt_tile',
     'enderio:smelting/bluepower/furnace/basaltbrick_cracked', 'enderio:smelting/bluepower/furnace/marble_tile',
     'enderio:smelting/bluepower/furnace/tungsten_ingot', 'enderio:smelting/bluepower/furnace/tungsten_ingot_from_raw_tungsten',
-    'enderio:smelting/bluepower/furnace/tungsten_ingot_from_tungsten_dust', 'enderio:smelting/extrautilitiesreborn/clear_glass_rcp',
+    'enderio:smelting/bluepower/furnace/tungsten_ingot_from_tungsten_dust',
     'enderio:smelting/redstone_arsenal/smelting/flux_ingot_from_dust_smelting', 'thermal:compat/mekanism/press_mek_refined_obsidian_nugget_packing',
     'thermal:compat/mekanism/press_mek_refined_obsidian_unpacking', 'thermal:compat/redstone_arsenal/bottler_rsa_flux_gem',
     'thermal:compat/redstone_arsenal/press_rsa_flux_gem_packing', 'thermal:compat/redstone_arsenal/press_rsa_flux_gem_unpacking',
@@ -200,12 +213,11 @@ const TIERS = [
   { tier: 2, name: 'A Puddle', drops: 60000, unlocks: {
       // Reliquary (was 6): its tools and conveniences open here, and its stronger items are named at Tiers 4 to 10
       // (owner decision 2026-12-02, research/RELIQUARY_TIERS.md)
-      mods: ['botania', 'ars_nouveau', 'evilcraft', 'reliquary'],
-      items: ['hexerei:mixing_cauldron', 'hexerei:blood_bottle',
-        // Extra Utilities' spikes, ahead of the rest of the mod (Tier 7) (owner decision, 2026-11-10). Stone spikes are
-        // made with its compressed cobblestone, so that opens too.
-        'extrautilitiesreborn:wooden_spikes', 'extrautilitiesreborn:stone_spikes', 'extrautilitiesreborn:iron_spikes',
-        'extrautilitiesreborn:golden_spikes', 'extrautilitiesreborn:diamond_spikes', 'extrautilitiesreborn:compressed_cobblestone'],
+      // Extra Utilities (was 7; its spikes and compressed cobblestone were here already, owner decision 2026-11-10):
+      // its building blocks, storage and conveniences open here, and what it powers is named at Tiers 3 to 11
+      // (owner request 2026-12-03, research/EXTRA_UTILITIES_TIERS.md)
+      mods: ['botania', 'ars_nouveau', 'evilcraft', 'reliquary', 'extrautilitiesreborn'],
+      items: ['hexerei:mixing_cauldron', 'hexerei:blood_bottle'],
       tags: [],
       recipes: [
         MA_ESSENCE('botania', ['manasteel_ingot', '[a-z_]+_mystical_flower']), MA_SEEDS(['manasteel', 'mystical_flower'])] } },
@@ -216,7 +228,10 @@ const TIERS = [
         'create:copper_casing', 'create:fluid_pipe', 'create:mechanical_pump', 'create:fluid_tank',
         'create:steam_engine', 'create:electron_tube', 'create:brass_casing', 'create:brass_hand',
         'create:crushing_wheel', 'create:spout', 'create:item_drain',
-        'tconstruct:steel_ingot'],
+        'tconstruct:steel_ingot'].concat(
+        // Extra Utilities' machines, generators (5 to 300 FE a tick from one block), panels and upgrades, with
+        // Immersive Engineering's first power (2026-12-03)
+        EXU_POWER),
       tags: ['forge:ingots/steel'],
       recipes: [
         TINKERS_MATERIALS(['steel']), TINKERS_CASTING(['steel']), TINKERS_MELTING(['steel']),
@@ -243,7 +258,9 @@ const TIERS = [
         'twilightforest:steeleaf_axe', 'twilightforest:steeleaf_shovel', 'twilightforest:steeleaf_hoe',
         // Reliquary: no fall damage (like the gravitite set) and fire immunity, both paid in hunger; and the working
         // Pedestal, which hits mobs for its owner like a Deployer (owner decision 2026-12-02)
-        'reliquary:angelic_feather', 'reliquary:infernal_claws'].concat(RELIQUARY_PEDESTALS),
+        'reliquary:angelic_feather', 'reliquary:infernal_claws'].concat(RELIQUARY_PEDESTALS,
+        // Extra Utilities' Mechanical User (places blocks or drops items), with the Deployer (2026-12-03)
+        ['extrautilitiesreborn:mechanical_user']),
       tags: [],
       recipes: [
         TINKERS_MATERIALS(['osmium', 'steeleaf']), TINKERS_CASTING(['osmium', 'steeleaf']),
@@ -296,7 +313,11 @@ const TIERS = [
         MA_GEAR('inferium'),
         // Reliquary's Infernal Chalice: lava immunity, like the netherite diving set, and 500 buckets of lava carried
         // (owner decision 2026-12-02)
-        ['reliquary:infernal_chalice']),
+        ['reliquary:infernal_chalice'],
+        // Extra Utilities (2026-12-03): its unstable tools (netherite's mining level, speed 10 to netherite's 9, three
+        // times its durability, 4 to 5 damage) and the Advanced Chicken Wing Ring (no fall damage, was 7: the Angelic
+        // Feather does the same at Tier 4 for hunger, this one for a nether star)
+        EXU_UNSTABLE, ['extrautilitiesreborn:advanced_chicken_wing_ring']),
       tags: [],
       recipes: [
         // Tinkers' nahuatl (the best handle, +25%; an all-nahuatl sword equals netherite), owner decision 2026-11-26
@@ -365,8 +386,9 @@ const TIERS = [
         COMPAT(6)] } },
 
   { tier: 7, name: 'A River', drops: 700000, unlocks: {
+      // (Extra Utilities moved to Tier 2, 2026-12-03)
       mods: ['rftoolsbase', 'rftoolsutility', 'rftoolsbuilder', 'powersuits', 'numina',
-             'redstone_arsenal', 'bluepower', 'extrautilitiesreborn'],
+             'redstone_arsenal', 'bluepower'],
       items: [
         // Deeper and Darker's warden gear (24 armour, 16 toughness, a 9-damage sword), between fiery (Tier 6) and refined
         // obsidian (Tier 8); the echo shard and copying the template with it (owner decisions 2026-11-22).
@@ -389,6 +411,10 @@ const TIERS = [
         'twilightforest:carminite_builder',
         // (Twilight's arctic armour moved to Tier 5, 2026-11-26)
         'twilightforest:charm_of_keeping_3',
+        // Extra Utilities' Healing Axe (carried, it gives a point of hunger back every second; a hit heals its target
+        // by 4) stays here, with Powersuits' auto-feeder, and the Fire Axe is made from one. Its Mechanical Miner (breaks
+        // the block in front of it, about one every 5 seconds) stays with its tree node, Automated Mining (2026-12-03)
+        'extrautilitiesreborn:healing_axe', 'extrautilitiesreborn:fire_axe', 'extrautilitiesreborn:mechanical_miner',
         'twilightforest:twilight_scepter', 'twilightforest:zombie_scepter',
         'twilightforest:lifedrain_scepter', 'twilightforest:fortification_scepter'],
         // Mystical Agriculture's Tertium gear (was 1): a 13-damage sword, armour like warden's (owner decision 2026-11-29)
@@ -425,7 +451,11 @@ const TIERS = [
         // Reliquary (was 6, owner decision 2026-12-02): the Hunter's Handgun (4 shots a second, 23 to 45 damage a second
         // at range), Magicbane (5 damage plus 1 for every enchantment level, about 27 fully enchanted) and the Tome of
         // Alkahestry (a diamond for 64 redstone; Mystical Agriculture's diamond seeds are here too)
-        RELIQUARY_GUN, ['reliquary:magicbane', 'reliquary:alkahestry_tome']),
+        RELIQUARY_GUN, ['reliquary:magicbane', 'reliquary:alkahestry_tome'],
+        // Extra Utilities' Magical Apple (2026-12-03): Resistance III for 45 seconds (diamond armour then takes 9.6 of a
+        // 40 hit, to Imperium's 10.3 here), 6 more hearts for 22 seconds. Its Enchanter makes it (Tier 3) with no
+        // recipe file, so this entry only gives its use lock a tier: it can be made and crafted with, not eaten.
+        ['extrautilitiesreborn:magical_apple']),
       tags: [],
       recipes: [
         TINKERS_MATERIALS(['manyullyn', 'hepatizon', 'queens_slime', 'cinderslime', 'necronium', 'blazing_bone', 'blazewood',
@@ -449,8 +479,8 @@ const TIERS = [
         // Deeper and Darker's sonorous staff: up to 50 armour-ignoring damage after a 6-second charge, with dragonsteel
         // (owner decisions 2026-11-22).
         'deeperdarker:sonorous_staff',
-        // Extra Utilities' Kikoku (14 at 3.2 a second, unbreakable) and Etheric Sword (no swing cooldown), from the
-        // mod's Tier 7 (owner decisions 2026-11-26)
+        // Extra Utilities' Kikoku (14 at 3.2 a second, unbreakable) and Etheric Sword (no swing cooldown), held here
+        // above the mod's own tier (owner decisions 2026-11-26)
         'extrautilitiesreborn:kikoku', 'extrautilitiesreborn:etheric_sword',
         'minecraft:ender_eye',
         // (Botania's terra blade moved to Tier 6, 2026-11-26)
@@ -466,7 +496,11 @@ const TIERS = [
         MA_GEAR('supremium'),
         // Reliquary (was 6, owner decision 2026-12-02): the Twilight Cloak (no monster targets its holder in the dark,
         // which is all of the Otherside), and the four that need an Eye of Ender, sealed here already
-        EACH('reliquary', ['twilight_cloak', 'ender_staff', 'salamander_eye', 'pyromancer_staff', 'serpent_staff'])),
+        EACH('reliquary', ['twilight_cloak', 'ender_staff', 'salamander_eye', 'pyromancer_staff', 'serpent_staff']),
+        // Extra Utilities (2026-12-03): the Netherstar Generator (100,000 FE a tick, 240 million FE from one nether
+        // star; the Tome of Alkahestry's star recipe is here too), and the Ender Core and Ender Thermic Pump, which
+        // need an Eye of Ender and so were sealed here already
+        EACH('extrautilitiesreborn', ['netherstar_generator', 'ender_core', 'ender_thermic_pump'])),
       tags: [],
       recipes: [
         TINKERS_MATERIALS(['dragon_scale']),
@@ -716,6 +750,8 @@ TOOLS('mysticalagriculture', MA_LOCKED, MA_DRAWS).forEach(id => { USE_LOCKS[id] 
 // weak, left this list.
 EACH('reliquary', ['holy_hand_grenade', 'serpent_staff', 'potion', 'splash_potion', 'lingering_potion'])
   .forEach(id => { USE_LOCKS[id] = 'use' })
+// Extra Utilities' Magical Apple, eaten (Tier 8, 2026-12-03): Resistance III for 45 seconds.
+USE_LOCKS['extrautilitiesreborn:magical_apple'] = 'use'
 // PLACE_LOCKS: blocks that can't be placed until their tier opens, by a player, a fake player (a Deployer) or any
 // other entity.
 const PLACE_LOCKS = ['alexscaves:nuclear_bomb', 'alexscaves:tremorzilla_egg', 'extrautilitiesreborn:ender_quarry']   // Tier 11
@@ -798,9 +834,8 @@ const WIELD_LOCKS = [
   EACH('botania', ['terra_sword', 'thunder_sword', 'star_sword', 'terra_pick', 'terra_axe']),
   EACH('alexscaves', ['desolate_dagger', 'ortholance', 'primitive_club', 'frostmint_spear', 'limestone_spear',
     'sharpened_candy_cane', 'resistor_shield']),
-  // Tier 7: the Healing Axe; Redstone Arsenal's flux weapons, tools and shield; the power fist; the Atomic Disassembler
-  // (21 a hit, mines anything).
-  ['extrautilitiesreborn:healing_axe'],
+  // Tier 7: Redstone Arsenal's flux weapons, tools and shield; the power fist; the Atomic Disassembler (21 a hit, mines
+  // anything). (Extra Utilities' Healing Axe works from the inventory, so it moved to CARRY_LOCKS, 2026-12-03.)
   EACH('redstone_arsenal', ['flux_sword', 'flux_axe', 'flux_pickaxe', 'flux_shovel', 'flux_sickle', 'flux_hammer',
     'flux_excavator', 'flux_wrench', 'flux_shield']),
   ['powersuits:powerfist', 'mekanism:atomic_disassembler'],
@@ -832,13 +867,14 @@ const WIELD_LOCKS = [
 // and fire immunity, keeping the inventory on death. Nothing stops them but taking them out, so a sealed one found on a
 // player goes into their ender chest (or is dropped at their feet if that's full), checked with the wear lock.
 // Reliquary's follow its items' tiers since 2026-12-02 (research/RELIQUARY_TIERS.md): the Kraken Shell (Tier 2, only
-// drowning) left the list, and the Infernal Chalice and Mob Charms joined it.
+// drowning) left the list, and the Infernal Chalice and Mob Charms joined it. Extra Utilities' follow theirs since
+// 2026-12-03: the ring's fall immunity at Tier 5 (was 7), and the Healing Axe, which feeds whoever carries it.
 const CARRY_LOCKS = [
   'reliquary:angelic_feather', 'reliquary:infernal_claws',                                                   // Tier 4
-  'reliquary:infernal_chalice',                                                                              // Tier 5
+  'reliquary:infernal_chalice', 'extrautilitiesreborn:advanced_chicken_wing_ring',                           // Tier 5
   'reliquary:phoenix_down', 'reliquary:angelheart_vial', 'reliquary:witherless_rose',
   'reliquary:mob_charm', 'reliquary:mob_charm_belt',                                                         // Tier 6
-  'extrautilitiesreborn:advanced_chicken_wing_ring', 'twilightforest:charm_of_keeping_3',                    // Tier 7
+  'extrautilitiesreborn:healing_axe', 'twilightforest:charm_of_keeping_3',                                   // Tier 7
   'reliquary:salamander_eye', 'reliquary:twilight_cloak',                                                    // Tier 9
 ]
 // PROJECTILE_LOCKS: projectile entity -> its item. Its hit does nothing while the item is sealed (a sealed arrow fired

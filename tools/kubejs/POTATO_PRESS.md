@@ -17,7 +17,8 @@ The ratios are Hypixel's (owner decision, 15 November 2026):
 
 ## How it works
 - **27 slots.** The top two rows take the machine's input (only potatoes and potato crates in the Press, only Enchanted Potatoes in the Oven). The bottom row holds what it made. Input a player puts in the bottom row is pressed too.
-- **Every second,** each 160 inputs become one output, while the output row has room. If the output row is full, nothing is used up. A full input row of potatoes (1,152) makes 7 in a second; of crates, the most a second (`MAX_PER_SECOND`, 8).
+- **Every second,** each 160 inputs become one output, while the output row has room. If the output row is full of what it made, nothing is used up. A full input row of potatoes (1,152) makes 7 in a second; of crates, the most a second (`MAX_PER_SECOND`, 8).
+  - **When input fills the output row** (a contraption's harvesters fill every slot), one of those slots is pressed first, whole, so the output has somewhere to go. What's left of its worth goes toward the next one, or into the credit. Until 4 December 2026 a press whose every slot held input jammed for good.
 - **Potato crates** (owner decision 2026-11-19), so a farm that packs its potatoes needs no unpacking:
   - **Which:** Quark's and Farmer's Delight's potato crates, and Thermal's potato block, each worth 9 potatoes. Only those whose mod is installed are accepted.
   - **The order:** loose potatoes are used before crates.
@@ -28,11 +29,32 @@ The ratios are Hypixel's (owner decision, 15 November 2026):
 - **Players** open it with a right-click, like a chest.
 - **Hoppers, pipes, Create funnels and AE2** reach it from any face, and every face follows the same two rules:
   - **In:** only the machine's input, and only into the top two rows.
-  - **Out:** only what it made: Enchanted Potatoes from a Press, Enchanted Baked Potatoes from an Oven. The potatoes and crates waiting in a Press, and the Enchanted Potatoes waiting in an Oven, never come out, whichever face a hopper or pipe is on and whichever row they're in.
+  - **Out:** anything but its input. The potatoes and crates waiting in a Press, and the Enchanted Potatoes waiting in an Oven, never come out, whichever face a hopper or pipe is on and whichever row they're in. Everything else does: what it made (Enchanted Potatoes from a Press, Enchanted Baked Potatoes from an Oven), and anything a contraption left in it, such as a harvester's poisonous potatoes, so nothing clogs it.
   - **Until 25 November 2026** the bottom face gave the bottom row and the other faces the top two rows, so a pipe or funnel on a side could pull the crates back out, and a hopper below could take crates a player had put in the bottom row.
+  - **Until 4 December 2026** only what it made came out. Nothing but its input or output could get in then; a contraption can put anything in (below).
   - AE2 can autocraft through it with a processing pattern: 160 potatoes in, 1 Enchanted Potato back.
 - **Breaking one** drops it and everything in it.
 - **Looks:** the Press uses the barrel's textures, the Oven the lit smoker's. The items are the vanilla potato and baked potato, with the enchantment glow.
+
+## On a Create contraption (a harvester arm)
+Asked for on 4 December 2026: "I need the potato presses to work on a create swinging arm for auto farming. The arm can move and the inventories become one and stops and they separate and instantly compress the potatoes they farmed."
+
+- **How it goes:** put a Press on the arm with its harvesters. While the arm moves, the Press is one of the contraption's storages, and the harvesters put the potatoes they cut into it (with the contraption's other storages, if it has any). When the arm stops and sets the Press down, the Press presses everything it carried at once, up to `SET_DOWN_MOST` (576, all its output row holds), not 8 a second.
+- **Why it works:** Create 6.0.8 carries a block's items on a contraption only if it knows how. The Press has a scripted item handler, which Create's general rule refuses (it takes only a plain one), so until 4 December the Press rode along as a plain block, and the harvesters couldn't reach it. Create's own block tag `create:simple_mounted_storage` tells it to carry any block's items through its item handler. The Press is in it: `tools/kubejs/data/create/tags/blocks/simple_mounted_storage.json`, which adds to Create's list rather than replacing it. The Oven isn't in it.
+- **What Create does** (read in its code):
+  - **Picking it up:** Create copies the Press's 27 slots into the contraption, keeps the block's saved data as it was at that moment, and removes the block without dropping anything.
+  - **While moving:** the copy has no rules of its own. The harvesters fill it slot by slot, the output row included, and a player can open it (a 3-row chest window) and put anything in or take anything out.
+  - **Setting it down:** Create places the block, loads the saved data from the pick-up, then writes each of the 27 slots back from the copy, slot 0 to 26.
+- **Why every slot is written exactly:** a slot that refused what Create wrote would keep its contents from the pick-up. Potatoes harvested on the way would be lost, and Enchanted Potatoes taken out on the way would come back, a dupe. So setting a slot takes exactly what it's given, whatever it is. Hoppers and pipes still follow the In and Out rules above, since they put items in and take them out rather than set slots.
+- **Pressing at once:** when the last slot (26) is written, the Press presses everything it holds, at most `SET_DOWN_MOST` outputs.
+- **What's left in it:** potatoes short of 160, poisonous potatoes and anything a player put in on the way. Poisonous potatoes and other things can be taken out by hand, hopper or funnel; the potatoes wait for the next trip.
+- **The arm's other storages:** harvested potatoes go into whichever of the contraption's storages takes them first, so with a chest on the arm too, some may end up in the chest. A Press alone on the arm catches them all.
+- **When it's full:** the copy holds 27 stacks, 1,728 potatoes. More than that, and the harvesters drop them on the ground, as with any full contraption storage.
+- **Needs:**
+  - Create's server setting `kinetics.moveItemsToStorage` on (its default), which sends what harvesters cut to the contraption's storage;
+  - the ModernFix line below: without the item handler, Create can't carry the Press's items, and the Press rides along as a plain block again;
+  - the Press's handler is the server's, so only the server's copy of the script and the tag file matter (see Install).
+- **Don't** take the Press out of the tag while an arm carrying one is assembled: Create then skips writing its slots back, and the Press comes down as it was picked up.
 
 ## Install
 1. **Every player and the server** need `startup_scripts/potato_press.js` in `kubejs/startup_scripts/`. The items and blocks are registered at startup, and Minecraft refuses to connect a player whose game has different ones. So this needs a **modpack update** and a server restart.
@@ -47,6 +69,13 @@ The ratios are Hypixel's (owner decision, 15 November 2026):
 **Updating from the version before 25 November** (the one that refused crates): the server needs the new script and the two tag files, then a restart. The server decides what goes in, so crates work at once. Players should get the new script with the next modpack update: until then, a crate placed by hand may jump back for a moment before the server puts it in.
 
 **Updating from the first 25 November version** (the one whose side faces gave up crates): only the server's copy matters, because players' games neither attach the item handler nor run the machines. The server needs the new script and a restart; players get the same file with the next modpack update.
+
+**Updating for Create contraptions (4 December 2026):** again only the server's copy matters. The server needs:
+1. the new `potato_press.js` in `kubejs/startup_scripts/`;
+2. the tag file `tools/kubejs/data/create/tags/blocks/simple_mounted_storage.json` copied to the server's `kubejs/data/create/tags/blocks/simple_mounted_storage.json`;
+3. a restart.
+
+Players get the same script with the next modpack update; the tag file is the server's only.
 
 The recipes are in `part2/blood_pool.js` (`MACHINE_RECIPES`), sealed with the Blood Pool tiers.
 
@@ -66,20 +95,23 @@ The recipes are in `part2/blood_pool.js` (`MACHINE_RECIPES`), sealed with the Bl
 |---|---|---|
 | `RATIO` | 160 | Inputs per output, for both machines |
 | `IN_SLOTS`, `SLOTS` | 18, 27 | The rows automation may fill (the top two), and the whole box |
-| `MAX_PER_SECOND` | 8 | Outputs one block makes a second at most. A full input makes 7, so it never binds as set |
+| `MAX_PER_SECOND` | 8 | Outputs one block makes a second at most. A full input row makes 7, so by hand or by hopper it binds only on crates; a press a contraption filled (1,728 potatoes) is held to it too |
+| `SET_DOWN_MOST` | 576 | Outputs made at once when a contraption sets a press down: all the output row holds |
 | `MACHINES` | the Press and the Oven | Each one's name, the tag of what may go in (`filter`), its inputs and what each is worth (`inputs`), output and textures |
 | `CREDIT_KEY` | `credit` | Where a block keeps the worth left over from a crate, in its data |
 
 Changing the items' or blocks' ids, or adding a machine, needs the modpack updated too.
 
 ## Tests
-`tools/tests/suites/potato_press.test.js` (47 checks):
+`tools/tests/suites/potato_press.test.js` (57 checks):
 - the items and blocks it registers, with their inventory, tick and textures;
 - the filter: a tag, never a list of item ids, and each tag file listing exactly the script's inputs, mods' items optional;
 - the conversion: the leftover, the full input, spread-out stacks, a full output row (nothing used), other items left alone, the Oven not taking plain potatoes, and input left in the bottom row pressed too;
+- no jam: every slot full of potatoes, or the output row full of crates, still presses, with nothing lost;
 - the crates: worth 9, loose potatoes used first, the credit kept and used next time, and a crate whose mod isn't installed not counted;
 - errors in a tick logged, not thrown;
-- the capability: one handler over all 27 slots from every face; input in, only into the top two rows, and nothing else (dirt, an Enchanted Potato into a Press); only the output out, never input from any row (a crate in the bottom row stays); a pretend insert changes nothing; slots set by automation follow the same rules; the Oven the same with its own items; the handler dropped when the block goes; only on the two blocks;
+- the capability: one handler over all 27 slots from every face; input in, only into the top two rows, and nothing else (dirt, an Enchanted Potato into a Press); never input out from any row (a crate in the bottom row stays), but anything else out (the output, a poisonous potato); a pretend insert changes nothing; a set slot takes exactly what it's given, as a copy; the Oven the same with its own items; the handler dropped when the block goes; only on the two blocks;
+- on a contraption: Create's tag lists the Press and not the Oven; set down as Create does it (the old data loaded, then slots 0 to 26 written), nothing is pressed until slot 26, then everything at once (10 Enchanted Potatoes from 1,600, more than a second's 8); Enchanted Potatoes taken out on the way don't come back; what's left can be taken out;
 - the ModernFix guard: on, unreadable, not installed, and a player's game.
 
 `blood_pool.test.js` covers the recipes (sealed until their tier, no rank needed).
@@ -106,5 +138,12 @@ Later on 25 November 2026, after the owner asked that crates never be funnelled 
 - **The credit kept through a restart** (it's in the block's saved data).
 - **A player's view:** the blocks' and items' looks, names and glow, opening the box, and taking items out by hand.
 - **Pipes, Create funnels and AE2.** They use the same Forge capability as hoppers, so they should put input in and take only the output out from any face, but only hoppers were tried. An AE2 storage bus on a machine may list the potatoes waiting in it, though it can't take them.
-- **A Create contraption moving a press.** Its contents should travel with it, but KubeJS block entities on contraptions weren't tried.
+- **A Create contraption carrying a press** (4 December 2026: read in Create 6.0.8's code and KubeJS's block entity code, whose inventory stays the same object when the block's data is loaded, and tested with the mock; not tried in game). On the test server, after the update and a restart:
+  1. Build a harvester arm on a Mechanical Bearing over a potato field, with a Press on it, and make sure there's no other storage on the arm.
+  2. Put 10 potatoes and nothing else in the Press. Assemble the arm, let it sweep the field, and stop it so it sets the Press down.
+  3. **Expect:** the potatoes harvested land in the Press while it moves (open it on the moving arm to see), and when it's set down it holds Enchanted Potatoes at once, all its potatoes pressed but the last ones short of 160. Nothing drops on the ground when the arm assembles or stops.
+  4. On the moving arm, take an Enchanted Potato out of the Press and put a dirt block in. **Expect** the dirt there once it's set down, and the Enchanted Potato not back.
+  5. Put a hopper under where the Press stops. **Expect** it to take the Enchanted Potatoes and any poisonous potatoes, never the potatoes.
+  6. The log should show no `[PotatoPress]` warning.
+  - **If the harvesters drop the potatoes on the ground instead:** check that the tag file is in the server's `kubejs/data/create/tags/blocks/`, that the log says `Hoppers and pipes can reach the Potato Press and Oven`, and Create's `moveItemsToStorage` setting.
 - **The server-wide cost** of turning off ModernFix's faster capabilities.

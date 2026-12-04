@@ -1,7 +1,9 @@
 // startup_scripts/potato_press.js: Enchanted Potatoes, Enchanted Baked Potatoes, the Potato Press and the Potato Oven.
 // Checks what it registers, that 160 inputs make one output (and nothing else), and the hopper/pipe capability: every
-// face puts only the input in and lets only the output out; it's attached only on a server where ModernFix's
-// faster capabilities is off (it crashed the test server otherwise), never on a player's game.
+// face puts only the input in and never lets the input out; it's attached only on a server where ModernFix's
+// faster capabilities is off (it crashed the test server otherwise), never on a player's game. Also the Press on a
+// Create contraption (a harvester arm): carried as storage by Create's tag, written back exactly when it's set down,
+// and pressed at once.
 // Run with: node tools/tests/run_all.js press   (or node tools/tests/suites/potato_press.test.js)
 const fs = require('fs')
 const path = require('path')
@@ -10,7 +12,7 @@ const src = fs.readFileSync(paths.kubejs('startup_scripts/potato_press.js'), 'ut
 let fails = 0
 const ok = (l, c, e) => { console.log((c ? 'ok   ' : 'FAIL ') + l + (!c && e !== undefined ? '  ' + e : '')); if (!c) fails++ }
 
-const stack = (id, count) => ({ id: id || 'minecraft:air', count: id ? count : 0, isEmpty() { return !id || this.count <= 0 } })
+const stack = (id, count) => ({ id: id || 'minecraft:air', count: id ? count : 0, isEmpty() { return !id || this.count <= 0 }, copy() { return stack(id, this.count) } })
 const EMPTY = () => stack(null, 0)
 // A block's 27-slot inventory, as KubeJS's InventoryKJS (the methods the script uses). `allowed` is the box's own
 // filter (the machine's tag), which KubeJS applies to every slot alike.
@@ -151,6 +153,16 @@ inv = inventory()
 inv.slots[0] = stack('minecraft:potato', 64); inv.slots[5] = stack('minecraft:dirt', 64); inv.slots[9] = stack('minecraft:potato', 64); inv.slots[17] = stack('minecraft:potato', 40)
 tick(press, inv)
 ok('potatoes spread over the input slots count together (other things are left alone)', total(inv, 'kubejs:enchanted_potato') == 1 && total(inv, 'minecraft:potato') == 8 && inv.slots[5].count == 64)
+// A contraption's harvesters fill every slot, the output row too. Until 2026-12-04 that left no slot for an output,
+// and the press jammed for good.
+inv = inventory()
+for (let i = 0; i < 27; i++) inv.slots[i] = stack('minecraft:potato', 64)
+tick(press, inv)
+ok('every slot full of potatoes, the bottom row too (a harvester arm fills them all): no jam, 8 made in the first second',
+  total(inv, 'kubejs:enchanted_potato') == 8 && total(inv, 'kubejs:enchanted_potato', 18) == 8 && total(inv, 'minecraft:potato') == 1728 - 8 * 160,
+  total(inv, 'kubejs:enchanted_potato') + ' ' + total(inv, 'minecraft:potato'))
+tick(press, inv)
+ok('... and the last 2 the next, 128 potatoes left', total(inv, 'kubejs:enchanted_potato') == 10 && total(inv, 'minecraft:potato') == 128)
 // potato crates (9 each): what's left of a crate is kept in the block's data as credit, used first next time
 const data = () => ({ m: {}, getInt(k) { return this.m[k] || 0 }, putInt(k, v) { this.m[k] = v } })
 const crateTick = (inv, d) => press.info.tick.cb({ inventory: inv, data: d })
@@ -223,8 +235,17 @@ let got = H.extractItem(18, 3, false)
 ok('Enchanted Potatoes come out of the bottom row', got.id == 'kubejs:enchanted_potato' && got.count == 3 && theInv.slots[18].count == 2)
 theInv.slots[19] = stack('quark:potato_crate', 7)
 ok('a crate left in the bottom row (a shift-click can spill one there) doesn\'t come out either', H.extractItem(19, 7, false).isEmpty() && theInv.slots[19].count == 7)
-H.setStackInSlot(21, stack('quark:potato_crate', 9)); H.setStackInSlot(5, stack('minecraft:dirt', 9)); H.setStackInSlot(6, stack('minecraft:potato', 9))
-ok('setting a slot follows the same rules', theInv.slots[21].isEmpty() && theInv.slots[5].isEmpty() && theInv.slots[6].id == 'minecraft:potato')
+theInv.slots[7] = stack('minecraft:poisonous_potato', 2)
+got = H.extractItem(7, 2, false)
+ok('anything else comes out, from any row, so nothing clogs it: a poisonous potato a harvester arm left in the top rows',
+  got.id == 'minecraft:poisonous_potato' && got.count == 2 && theInv.slots[7].isEmpty())
+// Create writes a carried press's slots back with setStackInSlot when it sets the press down (SimpleMountedStorage),
+// after loading the block's data from the moment it was picked up. A slot that refused would keep that old content.
+const given = stack('minecraft:dirt', 9)
+H.setStackInSlot(21, stack('quark:potato_crate', 9)); H.setStackInSlot(5, given); H.setStackInSlot(6, stack('minecraft:potato', 9))
+ok('setting a slot writes exactly what it\'s given, in any row (a copy, not the caller\'s own stack)', theInv.slots[21].id == 'quark:potato_crate' && theInv.slots[21].count == 9 &&
+  theInv.slots[5].id == 'minecraft:dirt' && theInv.slots[5] !== given && theInv.slots[6].id == 'minecraft:potato')
+ok('... and an empty stack empties the slot', (H.setStackInSlot(5, EMPTY()), theInv.slots[5].isEmpty()))
 ok('the handler is let go of when the block is removed', (att.listeners || []).length == 1 && (att.listeners[0](), down.invalid === true))
 // the Oven: Enchanted Potatoes are its input, so they go in and never come out
 const ovenInv = inventory(s => s.id == 'kubejs:enchanted_potato')
@@ -240,6 +261,37 @@ spill.slots[26] = EMPTY()
 press.info.tick.cb({ inventory: spill, data: data() })
 ok('crates sitting in the bottom row are pressed too, so none wait there to be pulled out', total(spill, 'kubejs:enchanted_potato') >= 1 && total(spill, 'quark:potato_crate') < 8 * 64,
   total(spill, 'kubejs:enchanted_potato') + ' ' + total(spill, 'quark:potato_crate'))
+const jam = inventory(), jamData = data()
+for (let i = 18; i < 27; i++) jam.slots[i] = stack('quark:potato_crate', 64)
+press.info.tick.cb({ inventory: jam, data: jamData })
+ok('... even with no empty slot left in that row: a slot of crates is pressed whole, the rest of its worth kept as credit, nothing lost',
+  total(jam, 'kubejs:enchanted_potato') == 8 && total(jam, 'quark:potato_crate') * 9 + jamData.getInt('credit') + 8 * 160 == 9 * 64 * 9,
+  total(jam, 'kubejs:enchanted_potato') + ' ' + total(jam, 'quark:potato_crate') + ' ' + JSON.stringify(jamData.m))
+
+// ---------- on a Create contraption (a harvester arm) ----------
+// Create 6.0.8: a block in the tag create:simple_mounted_storage is carried as storage. Assembling copies its 27 slots
+// into the contraption (its harvesters fill the copy); setting it down loads the block's data from when it was picked
+// up, then writes every slot back in order, 0 to 26, with setStackInSlot.
+const mountTag = (() => { try { return JSON.parse(fs.readFileSync(path.join(paths.kubejs('data'), 'create', 'tags', 'blocks', 'simple_mounted_storage.json'), 'utf8')) } catch (e) { return null } })()
+ok('Create\'s tag create:simple_mounted_storage (tools/kubejs/data/create/tags/blocks/) lists the Press, adding to Create\'s own list, not the Oven',
+  !!mountTag && mountTag.replace === false && tagIds(mountTag).indexOf('kubejs:potato_press') >= 0 && tagIds(mountTag).indexOf('kubejs:potato_oven') < 0, JSON.stringify(mountTag))
+const landed = inventory(s => PRESS_IN.indexOf(s.id) >= 0), landedData = data()
+landed.slots[0] = stack('minecraft:potato', 10); landed.slots[18] = stack('kubejs:enchanted_potato', 5)   // the data from when it was picked up
+const LH = attach('kubejs:potato_press', { inventory: landed, data: landedData })[0].p(S.ITEM_HANDLER, null).get().inner
+const carried = []
+for (let i = 0; i < 27; i++) carried.push(stack('minecraft:potato', 64))
+carried[18] = stack('minecraft:dirt', 1)                    // the 5 Enchanted Potatoes taken out on the way, dirt put in
+carried[26] = stack('minecraft:poisonous_potato', 3)        // a harvester's poisonous potatoes
+for (let i = 0; i < 26; i++) LH.setStackInSlot(i, carried[i])
+ok('setting a press down: nothing is pressed until the last slot is written', total(landed, 'kubejs:enchanted_potato') == 0 && total(landed, 'minecraft:potato') == 25 * 64)
+LH.setStackInSlot(26, carried[26])
+ok('... then everything it carried is pressed at once, more than a second\'s 8: 1,600 potatoes make 10 Enchanted Potatoes',
+  total(landed, 'kubejs:enchanted_potato') == 10 && total(landed, 'minecraft:potato') == 0 && landedData.getInt('credit') == 0,
+  total(landed, 'kubejs:enchanted_potato') + ' ' + total(landed, 'minecraft:potato') + ' ' + JSON.stringify(landedData.m))
+ok('... the 5 Enchanted Potatoes taken out on the way don\'t come back from the old data: their slot holds the dirt put there',
+  landed.slots[18].id == 'minecraft:dirt' && landed.slots[18].count == 1)
+ok('... and the poisonous potatoes and the dirt can be pulled out; the Enchanted Potatoes too',
+  LH.extractItem(26, 3, false).count == 3 && LH.extractItem(18, 1, false).id == 'minecraft:dirt' && LH.extractItem(19, 10, false).count == 10 && total(landed, 'kubejs:enchanted_potato') == 0)
 
 const on = load({ modernfix: true })
 ok('faster capabilities on: nothing attached (it would crash the server), and a warning says what to change', on.generic.length == 0 &&

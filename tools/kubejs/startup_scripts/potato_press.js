@@ -6,7 +6,11 @@
 //   Potato Oven:  160 Enchanted Potatoes -> 1 Enchanted Baked Potato (craftable from Tier 8)
 // Each is a 27-slot block: the top two rows take its input, the bottom row holds what it made. Every second, each
 // 160 inputs become one output. Hoppers, pipes, Create funnels and AE2 can reach it from any face: only its input goes
-// in, and only what it made comes out. Players open it with a right-click. Breaking one drops everything in it.
+// in, and anything but its input comes out (what it made, or a poisonous potato a contraption left in it). Players
+// open it with a right-click. Breaking one drops everything in it.
+// On a Create contraption (a harvester arm), the Press is carried as storage: Create's tag create:simple_mounted_storage
+// lists it (tools/kubejs/data/create/tags/blocks/), so the harvesters fill it while it moves. When the contraption
+// stops and sets it down, it presses everything it carried at once.
 //
 // Goes in the MODPACK (every player's kubejs/startup_scripts/) AND on the server (kubejs/startup_scripts/): both sides
 // must have the same items and blocks, or players can't join. A restart is needed after adding or changing it.
@@ -25,6 +29,7 @@ const RATIO = 160               // input worth per output (Hypixel's 160 potatoe
 const IN_SLOTS = 18             // slots 0-17 take input; 18-26 hold output
 const SLOTS = 27
 const MAX_PER_SECOND = 8        // outputs one block makes per second at most
+const SET_DOWN_MOST = 576       // outputs made at once when a contraption sets a press down: all the output row holds
 // inputs: what each machine takes, and its worth. The Press takes potato crates at 9 (owner decision, 2026-11-19), so
 // a farm that packs its potatoes needs no unpacking; what's left of a crate after a 160 is kept in the block as credit.
 // filter: the item tag that says what may go in, by hand or by hopper (tools/kubejs/data/kubejs/tags/items/). It has
@@ -62,13 +67,24 @@ StartupEvents.registry('item', event => {
 
 function creditOf(be) { try { return Number(be.data.getInt(CREDIT_KEY)) || 0 } catch (e) { return 0 } }
 function setCredit(be, n) { try { be.data.putInt(CREDIT_KEY, n) } catch (e) { } }
-// Turns each RATIO of input worth into one output, up to MAX_PER_SECOND, while the output slots have room. The
-// block's credit is used first, then the smallest inputs; what's left of the last one taken becomes the credit.
-// Input found in the output row (a stack shift-clicked in can spill there) is pressed too, so none sits there to be
-// pulled out by a hopper.
-function work(be, M) {
+// The output row's slot for the next output: an empty one, or one holding the output with room. -1 if none.
+function outputSlot(inv, M) {
+  for (let j = IN_SLOTS; j < SLOTS; j++) {
+    let o = inv.getStackInSlot(j)
+    if (o.isEmpty() || (String(o.id) == M.output && o.count < 64)) return j
+  }
+  return -1
+}
+// Turns each RATIO of input worth into one output, up to `most` (MAX_PER_SECOND each second), while the output row has
+// room. The block's credit is used first, then the smallest inputs; what's left of the last one taken becomes the
+// credit. Input found in the output row is pressed too, so none sits there to be pulled out by a hopper: a stack
+// shift-clicked in can spill there, and a contraption's harvesters fill every slot. When that leaves the output row no
+// room, an output-row slot of input is pressed first, whole (the rest of its worth kept as credit), so the output has
+// somewhere to go and a full press never jams.
+function work(be, M, most) {
   const inv = be.inventory
   if (!inv) return 0
+  const limit = most || MAX_PER_SECOND
   const credit0 = creditOf(be)
   let have = credit0, bank = credit0
   for (let i = 0; i < SLOTS; i++) {
@@ -76,17 +92,24 @@ function work(be, M) {
     if (w) have += w * s.count
   }
   let made = 0
-  while (have >= RATIO && made < MAX_PER_SECOND) {
-    let slot = -1
-    for (let j = IN_SLOTS; j < SLOTS; j++) {
-      let o = inv.getStackInSlot(j)
-      if (o.isEmpty() || (String(o.id) == M.output && o.count < 64)) { slot = j; break }
+  while (have >= RATIO && made < limit) {
+    let slot = outputSlot(inv, M), clear = -1
+    if (slot < 0) {
+      for (let j = IN_SLOTS; j < SLOTS && clear < 0; j++) {
+        if (M.inputs[String(inv.getStackInSlot(j).id)]) clear = j
+      }
+      if (clear < 0) break
     }
-    if (slot < 0) break
     let need = RATIO
     let fromBank = Math.min(bank, need)
     bank -= fromBank
     need -= fromBank
+    if (clear >= 0) {
+      let s = inv.getStackInSlot(clear)
+      need -= M.inputs[String(s.id)] * s.count
+      inv.extractItem(clear, s.count, false)
+      slot = clear
+    }
     for (let k = 0; k < M.worths.length && need > 0; k++) {
       let w = M.worths[k]
       for (let i = 0; i < SLOTS && need > 0; i++) {
@@ -125,10 +148,14 @@ StartupEvents.registry('block', event => {
 
 // Hoppers, pipes, Create funnels and AE2 see a block's items through Forge's item capability, which KubeJS's block
 // entity doesn't offer, so it's attached here. Every face follows the same rules (machineHandler): only the machine's
-// input goes in, into the top two rows, and only what it made comes out. Until 2026-11-25 each face showed one part of
+// input goes in, into the top two rows, and its input never comes out. Until 2026-11-25 each face showed one part of
 // the box (the bottom the output row, the others the input rows), so a funnel or pipe on a side could pull the crates
 // back out (owner: "only enchanted potatoes should be able to be funneled out"). Server only: players' games don't
 // need it.
+// Create's contraptions use it too (2026-12-04, for a harvester arm): assembling copies the 27 slots into the
+// contraption's storage, and setting the press down loads the block's data from the moment it was picked up, then
+// writes each slot back with setStackInSlot. So a written slot takes exactly what it's given: a slot that refused
+// would keep its old contents (harvested potatoes lost, or Enchanted Potatoes taken out on the way given back).
 // true = ModernFix's faster capabilities is on (attaching would crash the server), false = off, null = can't tell.
 function fasterCapsOn() {
   if (!Platform.isLoaded('modernfix')) return false
@@ -142,21 +169,28 @@ function fasterCapsOn() {
   }
 }
 
-// What automation sees: all 27 slots, but it may put only the machine's input into the top two rows, and take out only
-// the machine's output, wherever it sits. A crate left in the output row can't be pulled out (the next tick presses
-// it). The rules are a script object; Rhino makes it a Java item handler when it's passed to RangedWrapper.
-function machineHandler(inv, M, J) {
+// What automation sees: all 27 slots, but it may put only the machine's input into the top two rows, and never take
+// the machine's input out, from any row: a crate left in the output row stays (the next tick presses it). Everything
+// else comes out: what it made, and anything a contraption left in it (a harvester's poisonous potato), so nothing
+// clogs it. A written slot (setStackInSlot) takes exactly what it's given; when the last slot is written, as Create
+// does when it sets a press down, the press presses everything at once. The rules are a script object; Rhino makes it
+// a Java item handler when it's passed to RangedWrapper.
+function machineHandler(be, inv, M, J) {
   const whole = new J.InvWrapper(inv)
   const isInput = st => !st.isEmpty() && !!M.inputs[String(st.id)]
-  const isOutput = st => !st.isEmpty() && String(st.id) == M.output
   const rules = {
     getSlots: () => SLOTS,
     getStackInSlot: slot => whole.getStackInSlot(slot),
     getSlotLimit: slot => whole.getSlotLimit(slot),
     isItemValid: (slot, st) => slot < IN_SLOTS && isInput(st),
     insertItem: (slot, st, simulate) => (slot < IN_SLOTS && isInput(st) ? whole.insertItem(slot, st, simulate) : st),
-    extractItem: (slot, amount, simulate) => (isOutput(whole.getStackInSlot(slot)) ? whole.extractItem(slot, amount, simulate) : J.EMPTY),
-    setStackInSlot: (slot, st) => { if (st.isEmpty() || (slot < IN_SLOTS ? isInput(st) : isOutput(st))) whole.setStackInSlot(slot, st) },
+    extractItem: (slot, amount, simulate) => (isInput(whole.getStackInSlot(slot)) ? J.EMPTY : whole.extractItem(slot, amount, simulate)),
+    setStackInSlot: (slot, st) => {
+      whole.setStackInSlot(slot, st.isEmpty() ? st : st.copy())
+      if (slot == SLOTS - 1) {
+        try { work(be, M, SET_DOWN_MOST) } catch (e) { console.warn('[PotatoPress] pressing on set-down: ' + e) }
+      }
+    },
   }
   return new J.RangedWrapper(rules, 0, SLOTS)
 }
@@ -200,7 +234,7 @@ function attachCapabilities() {
       if (!lazy) {
         let inv = be.inventory
         if (!inv) return LazyOptional.empty()
-        let handler = machineHandler(inv, M, J)
+        let handler = machineHandler(be, inv, M, J)
         lazy = LazyOptional.of(() => handler)
       }
       return lazy

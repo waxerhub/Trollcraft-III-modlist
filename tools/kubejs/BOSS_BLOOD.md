@@ -56,6 +56,12 @@ top of the Pool's main sources. Its chest also holds potato crates, which can be
 - **`/kill` and the void.**
 - **A boss with no survival player nearby.**
 - **Minions:** they have their own entity ids.
+- **A boss from a spawn egg or `/summon`** (owner decision, 3 December 2026). Only one its lair made pays. Twilight
+  Forest's boss spawner gives each boss it makes a home (its restriction point, saved as `HomePos`), and an egg or
+  `/summon` gives none (read in TF 4.3's `BossSpawnerBlockEntity.initializeCreature`). The fighters see "No Drops: the
+  Naga came from a spawn egg, not from its lair." The reason: EvilCraft's Spirit Reanimator turned a caught boss spirit
+  into a boss egg, so a boss could be killed again and again (`SPIRIT_BAN.md`). If a boss's home can't be read at all (a
+  Twilight Forest update), every kill pays and the log warns once.
 
 ## Commands
 
@@ -72,13 +78,22 @@ top of the Pool's main sources. Its chest also holds potato crates, which can be
 ## Test plan (an op and a player)
 
 1. `/bossblood`: eight rows, I. Naga 200 to VIII. Snow Queen 1,000.
-2. As the player, in survival, stand near `/summon twilightforest:naga ~ ~ ~5` and kill it. The Pool rises by 200,
-   and everyone online sees the Blood God's line.
-3. Kill one with `/kill @e[type=twilightforest:naga]`: nothing is paid.
-4. `/bossblood log` shows the first kill.
+2. As the player, in survival, stand near a Naga with a home and kill it: one from its courtyard, or
+   `/summon twilightforest:naga ~ ~ ~5 {HomePos:{dimension:"minecraft:overworld",pos:[I;0,64,0]}}`. The Pool rises by
+   200, and everyone online sees the Blood God's line.
+3. Kill one from a spawn egg, or summoned without `HomePos`: nothing is paid, and the player sees "No Drops: the Naga
+   came from a spawn egg, not from its lair."
+4. Kill one with `/kill @e[type=twilightforest:naga]`: nothing is paid.
+5. `/bossblood log` shows the first kill.
 
 ## What couldn't be verified
 
 - **In game with a player:** the rebalance wasn't run in game with a player, because the test server had no player
   online. The tests cover the payments, the split, Lich clones, the Knight Phantom group, `/kill` and the listing.
+- **Bosses from eggs** (3 December 2026). Checked on the test server by console: a Naga from a spawn egg (used by a
+  Forge stand-in player) and one from `/summon` have no home (`getRestrictionPoint()` is null, no `HomePos`). Given a
+  home the way the boss spawner gives one, it reads back and is saved as `HomePos:{dimension:"minecraft:overworld",
+  pos:[I;6000,101,6000]}`, and a Naga summoned with that `HomePos` has a home. Not run: a kill with a player in the
+  fight (stand-ins aren't in the server's player list), and a boss made by its lair's spawner, which needs a real player
+  nearby. The tests cover the payment both ways.
 - **Balance:** whether the amounts feel right on the live server. Adjust `drops` in `BOSSES`.

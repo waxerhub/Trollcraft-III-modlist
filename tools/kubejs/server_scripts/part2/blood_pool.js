@@ -503,7 +503,11 @@ const TIERS = [
         // Extra Utilities (2026-12-03): the Netherstar Generator (100,000 FE a tick, 240 million FE from one nether
         // star; the Tome of Alkahestry's star recipe is here too), and the Ender Core and Ender Thermic Pump, which
         // need an Eye of Ender and so were sealed here already
-        EACH('extrautilitiesreborn', ['netherstar_generator', 'ender_core', 'ender_thermic_pump'])),
+        EACH('extrautilitiesreborn', ['netherstar_generator', 'ender_core', 'ender_thermic_pump']),
+        // EvilCraft's Spirit Reanimator (was 2, owner decision 2026-12-03): it turns a spirit caught in a Box of Eternal
+        // Closure into its mob's spawn egg, so it waits here with Reliquary's eggs and the Powered Spawner. Placing and
+        // opening one wait too (PLACE_LOCKS, OPEN_LOCKS). spirit_ban.js keeps bosses, the Wither and evokers out of boxes.
+        ['evilcraft:spirit_reanimator']),
       tags: [],
       recipes: [
         TINKERS_MATERIALS(['dragon_scale']),
@@ -757,7 +761,11 @@ EACH('reliquary', ['holy_hand_grenade', 'serpent_staff', 'potion', 'splash_potio
 USE_LOCKS['extrautilitiesreborn:magical_apple'] = 'use'
 // PLACE_LOCKS: blocks that can't be placed until their tier opens, by a player, a fake player (a Deployer) or any
 // other entity.
-const PLACE_LOCKS = ['alexscaves:nuclear_bomb', 'alexscaves:tremorzilla_egg', 'extrautilitiesreborn:ender_quarry']   // Tier 11
+const PLACE_LOCKS = ['evilcraft:spirit_reanimator',                                                  // Tier 9
+  'alexscaves:nuclear_bomb', 'alexscaves:tremorzilla_egg', 'extrautilitiesreborn:ender_quarry']        // Tier 11
+// OPEN_LOCKS: blocks that can't be opened (right-clicked) until their tier opens, for one placed before it was sealed.
+// Hoppers and pipes still reach it. The Spirit Reanimator (Tier 9) was open from Tier 2 until 2026-12-03.
+const OPEN_LOCKS = ['evilcraft:spirit_reanimator']
 // SPAWN_LOCKS: entity type -> the item whose tier decides. The entity is stopped from coming into the world while
 // that item is sealed. A dispenser fires a Nuclear Bomb as a primed bomb (Alex's Caves' own dispenser behaviour),
 // with no block placed, so the placement lock alone can't stop it. The dispenser still uses up the bomb.
@@ -1955,8 +1963,9 @@ BlockEvents.placed(event => {
 // it starts, so nothing happens on the server. The client has already started it on its own screen (and may have
 // spent ammo there: the raygun reloads with a Uranium Rod), so the inventory is sent again.
 const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k)
-const PLACE_LOCKED = {}
+const PLACE_LOCKED = {}, OPEN_LOCKED = {}
 PLACE_LOCKS.forEach(id => { PLACE_LOCKED[String(id)] = true })
+OPEN_LOCKS.forEach(id => { OPEN_LOCKED[String(id)] = true })
 // The tier a use, wear, wield, carry or projectile lock waits for: the item's own (tierOf), or a later one in
 // LOCK_TIERS.
 function lockTierOf(id, s) {
@@ -1978,6 +1987,7 @@ Object.keys(USE_LOCKS).forEach(id => {
   if (!lockTierOf(id, null)) console.warn('[BloodPool] USE_LOCKS: ' + id + ' is in no tier, so it is never locked')
 })
 PLACE_LOCKS.forEach(id => { if (!tierOf(id, null)) console.warn('[BloodPool] PLACE_LOCKS: ' + id + ' is in no tier, so it is never locked') })
+OPEN_LOCKS.forEach(id => { if (!tierOf(id, null)) console.warn('[BloodPool] OPEN_LOCKS: ' + id + ' is in no tier, so it is never locked') })
 Object.keys(SPAWN_LOCKS).forEach(t => { if (!tierOf(SPAWN_LOCKS[t], null)) console.warn('[BloodPool] SPAWN_LOCKS: ' + SPAWN_LOCKS[t] + ' is in no tier, so ' + t + ' is never stopped') })
 Object.keys(PROJECTILE_LOCKS).forEach(t => { if (!lockTierOf(PROJECTILE_LOCKS[t], null)) console.warn('[BloodPool] PROJECTILE_LOCKS: ' + PROJECTILE_LOCKS[t] + ' is in no tier, so ' + t + ' is never stopped') })
 const WEAR_LOCKED = {}, WIELD_LOCKED = {}, CARRY_LOCKED = {}
@@ -2046,6 +2056,15 @@ BlockEvents.placed(event => {
   const p = event.player
   if (p && exemptFromSeals(p)) return
   if (p) tellSealed(p, 'block.' + id.replace(':', '.'), tierOf(id, null))
+  event.cancel()
+})
+// A sealed machine placed before its seal (OPEN_LOCKS) can't be opened, by a player or a Deployer.
+BlockEvents.rightClicked(event => {
+  const id = String(event.block.id)
+  if (!own(OPEN_LOCKED, id) || !isLocked(id, null)) return
+  const p = event.player
+  if (!p || exemptFromSeals(p)) return
+  tellSealed(p, 'block.' + id.replace(':', '.'), tierOf(id, null))
   event.cancel()
 })
 function entityType(e) {
@@ -2442,7 +2461,8 @@ ServerEvents.commandRegistry(event => {
       }
       const id = String(s.id)
       const how = own(USE_LOCKS, id) || own(WIELD_LOCKED, id) ? 'using' : own(WEAR_LOCKED, id) ? 'wearing' :
-        own(CARRY_LOCKED, id) ? 'carrying' : own(PLACE_LOCKED, id) ? 'placing' : ''
+        own(CARRY_LOCKED, id) ? 'carrying' : own(PLACE_LOCKED, id) ? (own(OPEN_LOCKED, id) ? 'placing or opening' : 'placing') :
+        own(OPEN_LOCKED, id) ? 'opening' : ''
       // A lock that waits for a later tier than the recipe (LOCK_TIERS) says so.
       const lt = how && how != 'placing' ? lockTierOf(id, s) : n
       const LT = tierDef(lt)

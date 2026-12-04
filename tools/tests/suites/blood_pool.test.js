@@ -1032,7 +1032,7 @@ const watchBar = p => { p.status = []; p.setStatusMessage = c => p.status.push(f
 const useItem = (p, s, hand) => { const ev = { player: p, hand: hand || 'MAIN_HAND', item: s, cancel() { throw new Exit() } }; fire('itemRightClicked', ev); return !ev.cancelled }
 const gun = () => stack('alexscaves:raygun', 1)
 watchBar(bo)
-ok('every use, place and spawn lock is in a tier, with a valid mode (nothing logged at load)', !W.logs.some(l => /(USE|PLACE|SPAWN)_LOCKS/.test(l)), W.logs.filter(l => /(USE|PLACE|SPAWN)_LOCKS/.test(l)).join(' | '))
+ok('every use, place, open and spawn lock is in a tier, with a valid mode (nothing logged at load)', !W.logs.some(l => /(USE|PLACE|OPEN|SPAWN)_LOCKS/.test(l)), W.logs.filter(l => /(USE|PLACE|OPEN|SPAWN)_LOCKS/.test(l)).join(' | '))
 ok('Tier 5: a raygun can\'t be used, in either hand', !useItem(bo, gun()) && !useItem(bo, gun(), 'OFF_HAND'))
 ok('... and the action bar says until when, with the item\'s own (translated) name', bo.status.length == 2 &&
   bo.status[0] == 'The <item.alexscaves.raygun> is sealed until the Blood Pool opens Tier 6 (A Stream).', bo.status.join(' | '))
@@ -1331,6 +1331,26 @@ cmd('bloodpool check', bo)
 ok('/bloodpool check says placing one is sealed too', /sealed for now, and so is placing one/.test(flat(lastReply())), flat(lastReply()))
 cmd('bloodpool settier 11', admin); advance(25)
 ok('Tier 11 open: the bomb can be placed and fired, and the Mace of Destruction used', place(bo, 'alexscaves:nuclear_bomb') && fireSpawn(nuke()) && canUse('evilcraft:mace_of_destruction'))
+cmd('bloodpool settier 5', admin); advance(25); reload()
+// EvilCraft's Spirit Reanimator (owner decision 2026-12-03): it turns a caught spirit into its mob's spawn egg, so it
+// waits for Tier 9 with Reliquary's eggs. Crafting, placing and opening one are all sealed until then.
+ok('the Spirit Reanimator is Tier 9; the Spirit Furnace and the Box of Eternal Closure stay with EvilCraft at 2',
+  glob.BloodPool.tierOf('evilcraft:spirit_reanimator') == 9 && glob.BloodPool.tierOf('evilcraft:spirit_furnace') == 2 &&
+  glob.BloodPool.tierOf('evilcraft:box_of_eternal_closure') == 2)
+ok('... at Tier 5 its recipe is removed', rem().some(s => /"output":"evilcraft:spirit_reanimator"/.test(s)), rem().filter(s => /evilcraft/.test(s)).join(' | '))
+bo.status.length = 0
+ok('... one can\'t be placed, nor opened if it was placed before the seal; the Spirit Furnace opens',
+  !place(bo, 'evilcraft:spirit_reanimator') && !useOn(bo, 'evilcraft:spirit_reanimator') && useOn(bo, 'evilcraft:spirit_furnace'))
+ok('... the player is told why', bo.status[bo.status.length - 1] == 'The <block.evilcraft.spirit_reanimator> is sealed until the Blood Pool opens Tier 9 (A Tide).', bo.status.join(' | '))
+ok('... an op in survival is refused too; a creative player can open one',
+  !useOn(admin, 'evilcraft:spirit_reanimator') && useOn(cy, 'evilcraft:spirit_reanimator'))
+setReal(bo, bo.selected, stack('evilcraft:spirit_reanimator', 1))
+cmd('bloodpool check', bo)
+ok('/bloodpool check says placing or opening one is sealed too', /sealed for now, and so is placing or opening one/.test(flat(lastReply())), flat(lastReply()))
+setReal(bo, bo.selected, heldSave)
+cmd('bloodpool settier 9', admin); advance(25); reload()
+ok('Tier 9 open: it can be placed and opened, and its recipe is back', place(bo, 'evilcraft:spirit_reanimator') && useOn(bo, 'evilcraft:spirit_reanimator') &&
+  !rem().some(s => /"output":"evilcraft:spirit_reanimator"/.test(s)), [place(bo, 'evilcraft:spirit_reanimator'), useOn(bo, 'evilcraft:spirit_reanimator'), rem().filter(s => /spirit_reanimator/.test(s)).join(',')].join(' / '))
 cmd('bloodpool settier 5', admin); advance(25); reload()
 // ----- /potatowar next (without the tree) -----
 replies.length = 0; cmd('potatowar next', ana)

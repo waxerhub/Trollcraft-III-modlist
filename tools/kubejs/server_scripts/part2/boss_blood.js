@@ -1,10 +1,11 @@
 // Part II: Twilight Forest boss kills fill the Blood Pool. Each boss pays Drops of Blood by how hard it is: the same
 // ranking, easiest first, as the boss chests in part2/twilight_bosses.js. The Pool gets the full amount; the credit
 // (/bloodpool top) is split equally among the fighters, the survival players within FIGHTER_RADIUS blocks when the
-// boss dies. Every kill pays.
+// boss dies. Every kill of a boss from its lair pays.
 //   - The Lich's shadow clones are also "twilightforest:lich": only the real Lich pays.
 //   - Knight Phantoms come six to a group: the group pays once, when the last one dies.
 //   - /kill and the void pay nothing, and nor does a boss with no player nearby.
+//   - Nor does a boss from a spawn egg or /summon: only one its lair made (it has a home there) pays.
 // Needs part2/blood_pool.js (global.BloodPool). Copy to <server>/kubejs/server_scripts/part2/ and run /reload.
 // See tools/kubejs/BOSS_BLOOD.md.
 // KubeJS 6 (Rhino): no template strings; `let` inside nested blocks.
@@ -110,6 +111,19 @@ function isShadowClone(e) {
   try { return !!e.nbt.getBoolean('ShadowClone') } catch (err) { }
   return false
 }
+// A boss its lair's spawner made has a home: Twilight Forest gives it one (its restriction point, saved as HomePos)
+// as it spawns it. One hatched from a spawn egg or summoned has none, and pays nothing (owner decision 2026-12-03:
+// EvilCraft's Spirit Reanimator turned caught boss spirits into boss eggs). If neither can be read, it pays.
+let warnedNoHome = false
+function hasHome(e) {
+  try { if (typeof e.getRestrictionPoint == 'function') return e.getRestrictionPoint() != null } catch (err) { }
+  let nbt = null
+  try { nbt = e.getNbt() } catch (err) { try { nbt = e.nbt } catch (err2) { } }
+  if (nbt != null) { try { return !!nbt.contains('HomePos') } catch (err) { } }
+  if (!warnedNoHome) console.warn('[BossBlood] Can\'t read a Twilight boss\'s home: every kill pays, spawn eggs too')
+  warnedNoHome = true
+  return true
+}
 // Another living Knight Phantom of the same group (Twilight Forest uses 64 blocks too).
 function otherKnightsAlive(server, e) {
   const d = dimOf(e), here = pos(e)
@@ -171,6 +185,13 @@ EntityEvents.death(event => {
   if (id == KNIGHT_ID && otherKnightsAlive(server, e)) return
   const fighters = fightersNear(server, e)
   if (!fighters.length) return
+  if (!hasHome(e)) {
+    console.info('[BossBlood] ' + B.name + ' had no lair (a spawn egg, or summoned): no Drops')
+    let c = comp([{ text: '[Boss Blood] ', color: 'dark_red' }, { text: 'No Drops: ' + B.name + ' came from a spawn egg, not from ' +
+      (B.name == 'the Knight Phantoms' ? 'their' : 'its') + ' lair.', color: 'gray' }])
+    fighters.forEach(p => { try { p.tell(c) } catch (err) { } })
+    return
+  }
   pay(server, B, id, fighters, killerOf(event.source))
 })
 

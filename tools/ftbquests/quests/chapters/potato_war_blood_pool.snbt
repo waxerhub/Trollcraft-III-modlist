@@ -161,7 +161,7 @@
 		}
 		{
 			dependencies: ["507A7000000100D0"]
-			description: ["The whole server fills the Blood Pool: trolls in the Troll Log, Hush Coins (/bloodpool donate) and the Potato Tithe (/bloodpool tithe).", "", "&6Opens at 1,400,000 Drops&r", "- Mods: draconicevolution", "- 45 items, e.g. sonorous staff, kikoku, etheric sword, ender eye, gaia pylon, gaia ingot", "- &5The End&r", "", "&7Potatoes may pay up to 50% of this tier's Drops; the rest must be blood.", "", "&7Crafting its items at a table also needs Potato General (or catch-up at Tier 11). Machines work for everyone."]
+			description: ["The whole server fills the Blood Pool: trolls in the Troll Log, Hush Coins (/bloodpool donate) and the Potato Tithe (/bloodpool tithe).", "", "&6Opens at 1,400,000 Drops&r", "- Mods: draconicevolution", "- 46 items, e.g. sonorous staff, kikoku, etheric sword, ender eye, gaia pylon, gaia ingot", "- &5The End&r", "", "&7Potatoes may pay up to 50% of this tier's Drops; the rest must be blood.", "", "&7Crafting its items at a table also needs Potato General (or catch-up at Tier 11). Machines work for everyone."]
 			icon: "minecraft:ender_eye"
 			id: "507A7000000100D1"
 			subtitle: "1,400,000 Drops"

@@ -60,14 +60,14 @@ Copy them, restart once (for the startup scripts), then `/reload` after any late
 |---|---|---|---|---|
 | 0 | (start) | | | Vanilla, Twilight Forest, the Aether and Deeper and Darker's Otherside (each minus its later gear), Tinkers up to the smeltery, and every mod not listed |
 | 1 | A Trickle | 20,000 | First Sparks | Create, Mystical Agriculture (its essence gear comes later, Tiers 5 to 11: below) |
-| 2 | A Puddle | 60,000 | The Green Art | Botania, Ars Nouveau, EvilCraft, Hexerei's cauldron; Reliquary's tools and conveniences (its stronger items come later, Tiers 4 to 10: below); Extra Utilities' building blocks, storage, trash cans and spikes (what it powers comes later, Tiers 3 to 11: below) |
+| 2 | A Puddle | 60,000 | The Green Art | Botania, Ars Nouveau, EvilCraft (its Spirit Reanimator waits for Tier 9: below), Hexerei's cauldron; Reliquary's tools and conveniences (its stronger items come later, Tiers 4 to 10: below); Extra Utilities' building blocks, storage, trash cans and spikes (what it powers comes later, Tiers 3 to 11: below) |
 | 3 | A Basin | 120,000 | Iron and Oil | Immersive Engineering, steel, Create brass; Extra Utilities' machines and small generators; **the Nether** |
 | 4 | A Font | 200,000 | The First Circuit | Mekanism (2×), Create mechanical crafting, TF steeleaf, the Aether's gravitite, resonarium tools; Reliquary's Angelic Feather, Infernal Claws and Pedestal; Extra Utilities' Mechanical User |
 | 5 | A Spring | 320,000 | The Nether Forge | Thermal, Ender IO, the Tinkers foundry and cobalt, netherite, Mekanism 3×, the Infusion Altar, TF knightmetal, the zanite sword; Tinkers' nahuatl, TF's giant sword and pickaxe and arctic armour, Ars Nouveau's enchanter's sword (gear check, 26 November 2026); Mystical Agriculture's Inferium gear (29 November); Reliquary's Infernal Chalice (2 December); Extra Utilities' unstable tools and Advanced Chicken Wing Ring (3 December); **the price revealed**, and the Potato Press |
 | 6 | A Stream | 480,000 | Terrasteel and Storage | AE2 and addons, Extreme Reactors, Alex's Caves, Ice and Fire, Terrasteel and the terra blade, Mekanism 4×, TF fiery and yeti, Supremium ingots, Mystical Agriculture's Prudentium gear; Reliquary's Rending Gale, Phoenix Down, Mob Charms, Interdiction Torch and grenade; Extra Utilities' Golden Bag of Holding |
 | 7 | A River | 700,000 | Power and Rails | RFTools, Modular Powersuits, Redstone Arsenal, Blue Power, Extra Utilities' Healing Axe, Fire Axe and Mechanical Miner, Create trains, Mekanism 5×, TF carminite, Deeper and Darker's warden gear and resonarium armour, Ice and Fire's sea serpent armour, Mystical Agriculture's Tertium gear |
 | 8 | A Flood | 1,000,000 | The Deep Forge | TAIGA, TC Integrations, Create Big Cannons, Mekanism Tools and Weaponry, Advanced AE, the Tinkers end-game alloys, Tinker's Rapier, Ice and Fire's dread knight and ghost swords and dragonbone arrows, Mystical Agriculture's Imperium gear, Reliquary's handgun, Magicbane and Tome of Alkahestry, Extra Utilities' Magical Apple (to eat), the Potato Oven |
-| 9 | A Tide | 1,400,000 | Wither and Star | Draconic Evolution, Gaia, the End tier of Ender IO, dragonsteel, the sonorous staff, Kikoku and the Etheric Sword, TAIGA's alloys that need End ores, Mystical Agriculture's Supremium gear, Reliquary's Twilight Cloak and Eye of Ender staffs, Extra Utilities' Netherstar Generator, Ender Core and Ender Thermic Pump; **the End** |
+| 9 | A Tide | 1,400,000 | Wither and Star | Draconic Evolution, Gaia, the End tier of Ender IO, dragonsteel, the sonorous staff, Kikoku and the Etheric Sword, TAIGA's alloys that need End ores, Mystical Agriculture's Supremium gear, Reliquary's Twilight Cloak and Eye of Ender staffs, Extra Utilities' Netherstar Generator, Ender Core and Ender Thermic Pump, EvilCraft's Spirit Reanimator; **the End** |
 | 10 | A Sea | 1,900,000 | Fission and Wyvern | RFTools Dimensions, fission, the MekaSuit, Draconic Wyvern, AE2 quantum and spatial, Reliquary's Apothecary potions |
 | 11 | An Ocean | 2,400,000 | Awakened | Mekanism SPS and antimatter, Draconic Awakened and Chaotic, Advanced AE quantum, Awakened Supremium and its gear, the Ender Quarry, the Rainbow Generator, the nuke |
 | 12 | Full Measure | 4,400,000 | | No recipes of its own: the last seal, which begins the final act (STORY.md, Act V). Renamed from "The Siege" and raised from 3,000,000 (owner decisions, 13 November 2026). The Blood God's power is full: every tier's crafting and every upgrade-tree node open for everyone (`OPEN_ALL_TIER`, owner decision, 15 November 2026) |
@@ -144,6 +144,16 @@ Copy them, restart once (for the startup scripts), then `/reload` after any late
 - **Ender IO's clear glass smelting left `COMPAT_LEAKS`:** the glass now opens before Ender IO does.
 - **The Division Sigil's loophole is closed by its own script** (owner decision, 3 December 2026): the mod drops one for anything *named* "Wither", so a name-tagged chicken gave one. `division_sigil.js` takes it away unless a real Wither died (`DIVISION_SIGIL.md`).
 - **Not changed:** Cursed Earth has no lock.
+
+**EvilCraft's spirits** (owner decision, 3 December 2026). A Box of Eternal Closure catches the Vengeance Spirit a dead mob leaves behind. Two EvilCraft machines, both open from Tier 2, then made that spirit pay again and again:
+- **The Spirit Furnace** cooks it into its mob's drops, for blood. An evoker's gives a Totem of Undying every 12 seconds for 6 buckets, so the Totem Hoard's 64 totems took 13 minutes.
+- **The Spirit Reanimator** turns it and an egg into that mob's spawn egg. A Twilight boss's egg is a boss whose kill pays Drops (and leaves another spirit), and a Wither's egg is a nether star without wither skeleton skulls.
+
+What closes it:
+- **The Spirit Reanimator moved from Tier 2 to Tier 9,** with Reliquary's eggs and the Powered Spawner. Crafting, placing and opening one are all sealed (`PLACE_LOCKS`, `OPEN_LOCKS`), so one placed before can't be used by hand either.
+- **No spirit of a boss, the Wither or an evoker can appear or stay in a box:** EvilCraft's own blacklist in its config (`tools/serverconfig/evilcraft-common.toml`, a restart), and `spirit_ban.js` for spirits that appear anyway and boxes that already hold one ([SPIRIT_BAN.md](SPIRIT_BAN.md)).
+- **A Twilight boss from a spawn egg or `/summon` pays no Drops** (`boss_blood.js`, [BOSS_BLOOD.md](BOSS_BLOOD.md)).
+- **The Spirit Furnace and the box stay at Tier 2:** an ordinary mob's drops for blood are what any mob farm makes.
 
 **Unlocking a tier:** the players break the seal by vote (owner decision, 10 November 2026).
 1. **When the Pool reaches a tier,** everyone sees "[BLOOD GOD] The Blood Pool overflows. Tier 3 (A Basin) waits for the Ministry's seal to break." (it goes to Discord too). Nothing opens yet.
@@ -245,14 +255,15 @@ A sealed mod, item, tag or recipe **can't be crafted** until its tier opens. Its
   | Staffs, maces, grenades | EvilCraft Necromancer Staff, Mace of Distortion, Lightning Grenade (2); Galena Gauntlet, Reliquary's Holy Hand Grenade (6); Reliquary's Pyromancer Staff and Serpent Staff (9); Extra Utilities' Magical Apple, eaten (8); Reliquary's potions, drunk or thrown (10); Mace of Destruction (11) |
   | Travel and flight | EvilCraft broom, Rod of the Skies (2); Portable Teleporter (4); Staff of Travelling (5); Rending Gale (6); Dislocator, Ender Staff (9); Dimensional Carver (11) |
   | Used on blocks or mobs | Rods of the Lands, the Highlands and the Shifting Crust (`block`), Rod of Terra Firma (2); Entropy Manipulator (`block`), Totem of Possession (`mob`) (6) |
-- **Place locks (`PLACE_LOCKS`):** the **Nuclear Bomb**, the **Tremorzilla Egg** and the **Ender Quarry** (all Tier 11) can't be placed by a player, a fake player (a Deployer) or anything else.
+- **Place locks (`PLACE_LOCKS`):** the **Spirit Reanimator** (Tier 9), and the **Nuclear Bomb**, the **Tremorzilla Egg** and the **Ender Quarry** (all Tier 11) can't be placed by a player, a fake player (a Deployer) or anything else.
+- **Open locks (`OPEN_LOCKS`):** a sealed machine placed before its seal can't be opened (right-clicked) by a player or a Deployer: the **Spirit Reanimator** (Tier 9), which was open from Tier 2 until 3 December 2026. Hoppers and pipes still reach it.
 - **Spawn locks (`SPAWN_LOCKS`):** a dispenser fires a Nuclear Bomb as a primed bomb, with no block placed. That's Alex's Caves' own dispenser behaviour (`ACItemRegistry$7`, read with `javap`), so the place lock can't catch it. So a `alexscaves:nuclear_bomb` entity is stopped from spawning until Tier 11, and the log says so. The dispenser still uses up the bomb. It also stops `/summon` of a primed bomb.
 - **How a refused use stops an item:** the click is refused before the item's own use starts, so nothing happens on the server. The raygun only fires while it's being used, and its damage is dealt only on the server (`RaygunItem.onUseTick` in Alex's Caves 2.0.2, read with `javap`). The other items weren't read one by one; see "What couldn't be verified".
 - **Who:** ops in survival are refused too, so an op can test it. Creative players are exempt.
 - **Covered since 25 November 2026:** Part I's weapons that hit, tools that mine (the Draconic staffs, the Meka-Tool, the Atomic Disassembler), armour and Curios (the Flight Tiara, Draconic chestpieces). The owner decided to lock all sealed gear with a real power, which the wear, wield and carry locks below now do. `LOCK_TIERS` closes the two gaps in `TIERS`:
   - the MekaSuit helmet, pants and boots (Mekanism's Tier 4) are held until Tier 10, with the body armour;
   - Draconic's wyvern gear is held until 10 and its draconic and chaotic gear until 11, though the mod is Tier 9.
-- **Adding an item:** put its id in `USE_LOCKS` with its mode, a block in `PLACE_LOCKS`, or gear in `WEAR_LOCKS` or `WIELD_LOCKS`. The script warns at load if an id is in no tier (it would never be locked) or a mode is misspelt.
+- **Adding an item:** put its id in `USE_LOCKS` with its mode, a block in `PLACE_LOCKS` (or `OPEN_LOCKS` for one already placed), or gear in `WEAR_LOCKS` or `WIELD_LOCKS`. The script warns at load if an id is in no tier (it would never be locked) or a mode is misspelt.
 
 **Wear, wield and carry locks (`WEAR_LOCKS`, `WIELD_LOCKS`, `CARRY_LOCKS`, `PROJECTILE_LOCKS`):**
 - **History:**
@@ -330,6 +341,7 @@ A sealed mod, item, tag or recipe **can't be crafted** until its tier opens. Its
     - **What it still gives:** junk into raw iron, copper and gold, coal, flint, redstone, lapis, amethyst and prismarine. Emeralds are the most valuable thing left.
   - **The code:** read in `TileEntityTransmutationTable`, `TransmutationData` and `MenuTransmutationTable` (Alex's Mobs 1.22.9) with `javap`. The table reads its lists by name from the server's loot data, so the `kubejs/data` files replace them. Not tried in game.
   - **Tables already built:** each one saves the three choices it's showing, so one already offering a learned item, a diamond or a Nether item keeps that offer until its next transmutation.
+- **EvilCraft's spirits** of bosses, the Wither and evokers can't appear (owner decision, 3 December 2026): `entityBlacklist` in `evilcraft-common.toml` names them, as `spirit_ban.js` does (see "EvilCraft's spirits" above, and [SPIRIT_BAN.md](SPIRIT_BAN.md)). **Restart** after changing it.
 
 **Things the research flagged and left open on purpose:**
 - **Cobalt in the Overworld** (found 2026-11-20): Tinkers' own cobalt is Nether-only, but ADLODS (Large Ore Deposits, `config/adlods/Deposits/cobalt.cfg`, its default) places cobalt deposits in the Overworld: 700–1,400 ore each, about one every 3,094 chunks, between heights 16 and 64. The ore can be mined early, but every way of working it is sealed until Tier 5. The owner keeps them as the supply for the Axe of Peace (1,000 blocks of cobalt, about four veins; STORY.md #37). ADLODS' ancient debris deposits stay in the Nether.
@@ -526,7 +538,7 @@ floor        5x5 chiseled nether bricks
 | `/bloodpool tithe [n]` | players | The Potato Tithe: everything you carry, or that many of the tithe's unit (potatoes, or after the reveal Enchanted / Enchanted Baked Potatoes) |
 | `/bloodpool top` | anyone | The 10 biggest contributors |
 | `/bloodpool tiers` | anyone | Every tier: threshold, what it opens (mods, item count, recipe rules, dimension), OPEN / READY / sealed, and the rank its crafting needs |
-| `/bloodpool check` | anyone | Which tier lets the item in your hand be crafted, and the rank (with yours). For an item in `USE_LOCKS`, `PLACE_LOCKS`, `WEAR_LOCKS` or `WIELD_LOCKS`, it also says that using, placing or wearing one is sealed |
+| `/bloodpool check` | anyone | Which tier lets the item in your hand be crafted, and the rank (with yours). For an item in `USE_LOCKS`, `PLACE_LOCKS`, `OPEN_LOCKS`, `WEAR_LOCKS` or `WIELD_LOCKS`, it also says that using, placing, opening or wearing one is sealed |
 | `/potatowar` | players | Your potatoes offered, your rank and the next one (and your catch-up crafting access, if higher) |
 | `/potatowar tree` | players | Opens the upgrade tree (FTB Quests; see [POTATO_TREE.md](POTATO_TREE.md)) |
 | `/potatowar next` | players | Your rank, your crafting access, what the full open tier needs, and the tree nodes you can buy now or nearly |
@@ -577,7 +589,8 @@ floor        5x5 chiseled nether bricks
 | `AUTOCRAFTERS` | 11 blocks (see "Autocrafters only make") | Autocrafters that need their tier's rank to place. `{ name }`, or `{ name, rank }` for a fixed rank |
 | `BANNED_CRAFTERS` | Fancy Crafters, Wixie Cauldron, Wixie Charm | Autocrafters no check can reach: recipes removed, placing and using refused. Take an id out to allow it again, which breaks the autocrafter rule for that block |
 | `USE_LOCKS` | 76 items, each `use`, `block` or `mob` | Items that can't be used until their tier opens, however they were got (see "The exception: what Part I players brought"). Creative players are exempt; ops in survival aren't |
-| `PLACE_LOCKS` | Nuclear Bomb, Tremorzilla Egg, Ender Quarry | Blocks that can't be placed until their tier opens, by anyone but a creative player |
+| `PLACE_LOCKS` | Spirit Reanimator (9); Nuclear Bomb, Tremorzilla Egg, Ender Quarry (11) | Blocks that can't be placed until their tier opens, by anyone but a creative player |
+| `OPEN_LOCKS` | Spirit Reanimator | Placed blocks that can't be opened (right-clicked) until their tier opens, by anyone but a creative player |
 | `SPAWN_LOCKS` | `alexscaves:nuclear_bomb` (the primed bomb) | Entities stopped from spawning while the item named for them is sealed |
 | `WEAR_LOCKS` | 179 armour pieces and worn accessories (built from family lists: `SETS`, `EACH`) | Gear that's taken off (armour and Curios slots) while sealed, however it was got, and can't be put on with a right-click. Creative players are exempt |
 | `SLOT_3_LOCKS` | the four warden armour pieces | Worn pieces that also work from main inventory slot 3: moved out of it while sealed |
@@ -691,9 +704,16 @@ floor        5x5 chiseled nether bricks
     - `/give` yourself a Healing Axe: it goes to your ender chest within a second. An Advanced Chicken Wing Ring stays, and a long fall does no damage.
     - `/bloodpool settier 8`: the apple can be eaten (Resistance III shows). Put the tier back.
 
+12. **EvilCraft's Spirit Reanimator** (3 December 2026; a player in survival at Tier 5):
+    - It has no recipe in JEI. Holding one, `/bloodpool check` says crafting it waits for Tier 9, and so does placing or opening one.
+    - Placing one is refused. Set one with `/setblock` and right-click it: it doesn't open, and the action bar says it's sealed until Tier 9 (A Tide). In creative it opens.
+    - `/bloodpool settier 9`: it crafts, places and opens. Put the tier back.
+
 **Testing Tinkers after lowering the tier:** restart the server first, or break and replace the smeltery or foundry controller and the casting tables. Tinkers remembers the last recipe each slot used and keeps reusing it while the same item sits there, even after `/reload` has removed it. So a smeltery that melted raw cobalt at Tier 12 keeps melting it after `settier 0`. This only happens when going **down** (testing). In play the tier only rises, and a locked recipe can't be remembered before it exists.
 
 ## What couldn't be verified for KubeJS 6 on 1.20.1
+**EvilCraft's Spirit Reanimator** (3 December 2026). On the test server at Tier 5, by console with a Forge stand-in player: its tier is 9 (the Spirit Furnace's 2), its recipe isn't loaded, placing one is refused (the block stays air), and right-clicking one set with `/setblock` is refused: no screen opens. In creative the same click opens it, so the lock is what refuses it. Still to confirm with a player: the action bar line and `/bloodpool check`. The mock tests cover both. The spirits themselves are in [SPIRIT_BAN.md](SPIRIT_BAN.md).
+
 **Extra Utilities by item** (3 December 2026). On the test server at Tier 5, by console: the 11 items held for Tiers 6 to 11 have no loaded recipe and the mod's other 117 craftable items keep theirs, and `/bloodpool audit` found 0 recipes still making a sealed item out of 29,653. Still to confirm with a player: the Magical Apple can't be eaten before Tier 8, and a carried Healing Axe goes to the ender chest. The mock tests cover both.
 
 **The potato share and the price revealed** (15 November 2026). On the test server, by console:

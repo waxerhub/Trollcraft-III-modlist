@@ -22,9 +22,12 @@ function setup(opts) {
       getX() { return this.x }, getY() { return this.y }, getZ() { return this.z }, tell(c) { this.inbox.push(c.json || String(c)) } }, more || {})
     W.players.push(p); return p
   }
+  // A boss its lair's spawner made: Twilight Forest gives it a home (its restriction point). { home: null } is one from
+  // a spawn egg or /summon.
   W.boss = (id, x, z, more) => {
-    const e = Object.assign({ id, x, y: 64, z, alive: true, level: level(), getEncodeId: () => id, isPlayer: () => false,
-      getX() { return this.x }, getY() { return this.y }, getZ() { return this.z }, isAlive() { return this.alive } }, more || {})
+    const e = Object.assign({ id, x, y: 64, z, alive: true, home: {}, level: level(), getEncodeId: () => id, isPlayer: () => false,
+      getX() { return this.x }, getY() { return this.y }, getZ() { return this.z }, isAlive() { return this.alive },
+      getRestrictionPoint() { return this.home } }, more || {})
     W.entities.push(e); return e
   }
   // Kill: health 0 first (TF's die() runs then), like the real death event.
@@ -117,6 +120,29 @@ ok('a boss\'s minions pay nothing', W.paid.length == 0)
 W = setup({ noPool: true }); p = W.player('Ann', 5, 0)
 W.kill(W.boss('twilightforest:naga', 0, 0), p)
 ok('without blood_pool.js: nothing paid, a warning logged', /not installed/.test(W.warned || ''))
+
+// Only a boss its lair made pays (owner decision 2026-12-03: EvilCraft's Spirit Reanimator made boss eggs from caught
+// spirits). Twilight Forest gives a boss a home as its spawner makes it; one from a spawn egg or /summon has none.
+W = setup(); p = W.player('Ann', 5, 0)
+W.kill(W.boss('twilightforest:snow_queen', 0, 0, { home: null }), p)
+ok('a Snow Queen from a spawn egg (no home) pays nothing', W.paid.length == 0)
+ok('... and the fighters are told why', /No Drops: the Snow Queen came from a spawn egg, not from its lair\./.test(p.inbox.join()), p.inbox.join())
+ok('... and nothing is recorded for her', !W.saved.boss_blood || !JSON.parse(W.saved.boss_blood).kills['twilightforest:snow_queen'])
+W.kill(W.boss('twilightforest:snow_queen', 0, 0), p)
+ok('... one from her lair pays 1,000', paidTotal(W) == 1000)
+W = setup(); p = W.player('Ann', 5, 0)
+W.kill(W.boss('twilightforest:knight_phantom', 0, 0, { home: null }), p)
+ok('a lone Knight Phantom from an egg pays nothing (and the message says "their lair")', W.paid.length == 0 && /not from their lair/.test(p.inbox.join()), p.inbox.join())
+// Its saved home (HomePos), when the method can't be called.
+W = setup(); p = W.player('Ann', 5, 0)
+const nbtBoss = has => W.boss('twilightforest:naga', 0, 0, { getRestrictionPoint: undefined, getNbt: () => ({ contains: k => has && k == 'HomePos' }) })
+W.kill(nbtBoss(false), p)
+ok('read from its saved data: no HomePos, no Drops', W.paid.length == 0)
+W.kill(nbtBoss(true), p)
+ok('... with HomePos, it pays', paidTotal(W) == 200)
+W = setup(); p = W.player('Ann', 5, 0)
+W.kill(W.boss('twilightforest:naga', 0, 0, { getRestrictionPoint: undefined }), p)
+ok('neither readable: it pays, with one warning', paidTotal(W) == 200 && /Can't read a Twilight boss's home/.test(W.warned || ''), W.warned)
 
 // /bossblood lists them in rank order; the log and stats are kept.
 W = setup(); p = W.player('Ann', 5, 0)

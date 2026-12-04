@@ -64,7 +64,7 @@ Copy them, restart once (for the startup scripts), then `/reload` after any late
 | 3 | A Basin | 120,000 | Iron and Oil | Immersive Engineering, steel, Create brass; Extra Utilities' machines and small generators; **the Nether** |
 | 4 | A Font | 200,000 | The First Circuit | Mekanism (2×), Create mechanical crafting, TF steeleaf, the Aether's gravitite, resonarium tools; Reliquary's Angelic Feather, Infernal Claws and Pedestal; Extra Utilities' Mechanical User |
 | 5 | A Spring | 320,000 | The Nether Forge | Thermal, Ender IO, the Tinkers foundry and cobalt, netherite, Mekanism 3×, the Infusion Altar, TF knightmetal, the zanite sword; Tinkers' nahuatl, TF's giant sword and pickaxe and arctic armour, Ars Nouveau's enchanter's sword (gear check, 26 November 2026); Mystical Agriculture's Inferium gear (29 November); Reliquary's Infernal Chalice (2 December); Extra Utilities' unstable tools and Advanced Chicken Wing Ring (3 December); **the price revealed**, and the Potato Press |
-| 6 | A Stream | 480,000 | Terrasteel and Storage | AE2 and addons, Extreme Reactors, Alex's Caves, Ice and Fire, Terrasteel and the terra blade, Mekanism 4×, TF fiery and yeti, Supremium ingots, Mystical Agriculture's Prudentium gear; Reliquary's Rending Gale, Phoenix Down, Mob Charms, Interdiction Torch and grenade |
+| 6 | A Stream | 480,000 | Terrasteel and Storage | AE2 and addons, Extreme Reactors, Alex's Caves, Ice and Fire, Terrasteel and the terra blade, Mekanism 4×, TF fiery and yeti, Supremium ingots, Mystical Agriculture's Prudentium gear; Reliquary's Rending Gale, Phoenix Down, Mob Charms, Interdiction Torch and grenade; Extra Utilities' Golden Bag of Holding |
 | 7 | A River | 700,000 | Power and Rails | RFTools, Modular Powersuits, Redstone Arsenal, Blue Power, Extra Utilities' Healing Axe, Fire Axe and Mechanical Miner, Create trains, Mekanism 5×, TF carminite, Deeper and Darker's warden gear and resonarium armour, Ice and Fire's sea serpent armour, Mystical Agriculture's Tertium gear |
 | 8 | A Flood | 1,000,000 | The Deep Forge | TAIGA, TC Integrations, Create Big Cannons, Mekanism Tools and Weaponry, Advanced AE, the Tinkers end-game alloys, Tinker's Rapier, Ice and Fire's dread knight and ghost swords and dragonbone arrows, Mystical Agriculture's Imperium gear, Reliquary's handgun, Magicbane and Tome of Alkahestry, Extra Utilities' Magical Apple (to eat), the Potato Oven |
 | 9 | A Tide | 1,400,000 | Wither and Star | Draconic Evolution, Gaia, the End tier of Ender IO, dragonsteel, the sonorous staff, Kikoku and the Etheric Sword, TAIGA's alloys that need End ores, Mystical Agriculture's Supremium gear, Reliquary's Twilight Cloak and Eye of Ender staffs, Extra Utilities' Netherstar Generator, Ender Core and Ender Thermic Pump; **the End** |
@@ -129,10 +129,11 @@ Copy them, restart once (for the startup scripts), then `/reload` after any late
 
 | Tier | Items | Why |
 |---|---|---|
-| 2 | The mod itself: glass and stone blocks, compressed blocks, Bedrockium, drums, the Gold Chest and Golden Bag, trash cans, the Angel Block, the Sorting Machine, the Overworld Portal and Portable Globe, the spikes and the rest | Building, storage and conveniences |
+| 2 | The mod itself: glass and stone blocks, compressed blocks, Bedrockium, drums, the Gold Chest, trash cans, the Angel Block, the Sorting Machine, the Overworld Portal and Portable Globe, the spikes and the rest | Building, storage and conveniences |
 | 3 | Machine Block, the 15 small generators, Solar and Lunar Panels, Resonator, Electrical Furnace, Enchanter, Wireless FE Battery, speed upgrades (`EXU_POWER`) | One block makes 5 to 300 FE a tick; Immersive Engineering's diesel generator, the same tier, makes 4,096 |
 | 4 | Mechanical User | Places blocks or drops items, less than a Deployer |
 | 5 | Unstable Ingot and Nugget, Destruction Pickaxe, Erosion Shovel, Reversing Hoe, Precision Shears, Reinforced Glass Cutter (`EXU_UNSTABLE`); Advanced Chicken Wing Ring (was 7) | Netherite-class tools; no fall damage for a nether star |
+| 6 | Golden Bag of Holding | Owner decision, 3 December 2026: 54 stacks carried. Its recipe only: a bag someone already has still opens |
 | 7 | Healing Axe, Fire Axe, Mechanical Miner | Carried, the Healing Axe gives a point of hunger back every second; the Fire Axe is made from one; the Miner stays with its tree node, Automated Mining |
 | 8 | Magical Apple, to eat | Resistance III for 45 seconds: diamond armour then takes what this tier's armour takes |
 | 9 | Netherstar Generator, Ender Core, Ender Thermic Pump; Kikoku and the Etheric Sword (since 26 November) | 100,000 FE a tick and 240 million FE a nether star; the Core and the Pump need an Eye of Ender |
@@ -141,7 +142,8 @@ Copy them, restart once (for the startup scripts), then `/reload` after any late
 - **The Enchanter's and the Resonator's recipes are inside the machines,** not in recipe files, so a recipe lock can't reach what they make. The Magical Apple is held by a use lock instead: it can be made from Tier 3 and crafted with (the Enchanted Speed Upgrade needs 4), but not eaten until Tier 8.
 - **The locks follow the tiers.** The Healing Axe moved from the wield locks to the carry locks, since it feeds its holder from the inventory. The Advanced Chicken Wing Ring's carry lock opens at Tier 5 (was 7).
 - **Ender IO's clear glass smelting left `COMPAT_LEAKS`:** the glass now opens before Ender IO does.
-- **Not changed** (for the owner to decide): the Division Sigil drops from anything *named* "Wither", so a name-tagged chicken gives one; and Cursed Earth has no lock.
+- **The Division Sigil's loophole is closed by its own script** (owner decision, 3 December 2026): the mod drops one for anything *named* "Wither", so a name-tagged chicken gave one. `division_sigil.js` takes it away unless a real Wither died (`DIVISION_SIGIL.md`).
+- **Not changed:** Cursed Earth has no lock.
 
 **Unlocking a tier:** the players break the seal by vote (owner decision, 10 November 2026).
 1. **When the Pool reaches a tier,** everyone sees "[BLOOD GOD] The Blood Pool overflows. Tier 3 (A Basin) waits for the Ministry's seal to break." (it goes to Discord too). Nothing opens yet.
@@ -684,7 +686,7 @@ floor        5x5 chiseled nether bricks
     - `/bloodpool settier 12`: an unranked player can craft a Tier 11 item at a table, and `/potatotree check <player>` lists every node.
 
 11. **Extra Utilities by item** (3 December 2026; a player at Tier 5):
-    - A Furnace Generator, an Enchanter and a Destruction Pickaxe craft. A Healing Axe, a Netherstar Generator and an Ender Quarry have no recipe in JEI.
+    - A Furnace Generator, an Enchanter and a Destruction Pickaxe craft. A Golden Bag of Holding, a Healing Axe, a Netherstar Generator and an Ender Quarry have no recipe in JEI.
     - Make a Magical Apple in the Enchanter (16 apples, 4 lapis) and try to eat it: refused, "sealed until the Blood Pool opens Tier 8". An Enchanted Speed Upgrade still crafts with four of them.
     - `/give` yourself a Healing Axe: it goes to your ender chest within a second. An Advanced Chicken Wing Ring stays, and a long fall does no damage.
     - `/bloodpool settier 8`: the apple can be eaten (Resistance III shows). Put the tier back.
@@ -692,7 +694,7 @@ floor        5x5 chiseled nether bricks
 **Testing Tinkers after lowering the tier:** restart the server first, or break and replace the smeltery or foundry controller and the casting tables. Tinkers remembers the last recipe each slot used and keeps reusing it while the same item sits there, even after `/reload` has removed it. So a smeltery that melted raw cobalt at Tier 12 keeps melting it after `settier 0`. This only happens when going **down** (testing). In play the tier only rises, and a locked recipe can't be remembered before it exists.
 
 ## What couldn't be verified for KubeJS 6 on 1.20.1
-**Extra Utilities by item** (3 December 2026). On the test server at Tier 5, by console: the 10 items held for Tiers 7 to 11 have no loaded recipe and the mod's other 118 craftable items keep theirs, and `/bloodpool audit` found 0 recipes still making a sealed item out of 29,654. Still to confirm with a player: the Magical Apple can't be eaten before Tier 8, and a carried Healing Axe goes to the ender chest. The mock tests cover both.
+**Extra Utilities by item** (3 December 2026). On the test server at Tier 5, by console: the 11 items held for Tiers 6 to 11 have no loaded recipe and the mod's other 117 craftable items keep theirs, and `/bloodpool audit` found 0 recipes still making a sealed item out of 29,653. Still to confirm with a player: the Magical Apple can't be eaten before Tier 8, and a carried Healing Axe goes to the ender chest. The mock tests cover both.
 
 **The potato share and the price revealed** (15 November 2026). On the test server, by console:
 - the machine recipes are absent at Tier 2 and the Potato Press's is present at Tier 5 (the Oven's still absent). The first version added them and relied on the seal's removal, which doesn't reach them: both crafted at Tier 2. Fixed;

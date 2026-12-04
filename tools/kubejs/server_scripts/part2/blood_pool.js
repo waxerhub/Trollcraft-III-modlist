@@ -369,7 +369,10 @@ const TIERS = [
         // pocket totems (Phoenix Down, Angelheart Vial), the Witherless Rose, the mob-repelling Interdiction Torch, Mob
         // Charms (a monster type never targets the holder), the Rod of Lyssa (steals from players) and the grenade
         EACH('reliquary', ['rending_gale', 'phoenix_down', 'angelheart_vial', 'witherless_rose', 'interdiction_torch',
-          'mob_charm', 'mob_charm_belt', 'mob_charm_fragment', 'rod_of_lyssa', 'holy_hand_grenade'])),
+          'mob_charm', 'mob_charm_belt', 'mob_charm_fragment', 'rod_of_lyssa', 'holy_hand_grenade']),
+        // Extra Utilities' Golden Bag of Holding (54 stacks carried), held here above the mod's Tier 2 (owner decision
+        // 2026-12-03). Its recipe only: a bag someone already has still opens.
+        ['extrautilitiesreborn:golden_bag_of_holding']),
       tags: [],
       recipes: [
         TINKERS_MATERIALS(['electrum', 'invar', 'constantan', 'silver', 'lead', 'pewter', 'aluminum', 'fiery']),

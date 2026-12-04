@@ -104,7 +104,7 @@
 		}
 		{
 			dependencies: ["507A7000000100CD"]
-			description: ["The whole server fills the Blood Pool: trolls in the Troll Log, Hush Coins (/bloodpool donate) and the Potato Tithe (/bloodpool tithe).", "", "&6Opens at 480,000 Drops&r", "- Mods: ae2, ae2additions, ae2wtlib, ae2insertexportcard, appliedcooking, appbot, appmek, createappliedkinetics, bigreactors, alexscaves, iceandfire", "- 57 items, e.g. terra sword, terra plate, terrasteel ingot, alfheim portal, natura pylon, mana pylon", "", "&7Potatoes may pay up to 75% of this tier's Drops; the rest must be blood.", "", "&7Crafting its items at a table also needs Potato Sergeant (or catch-up at Tier 8). Machines work for everyone."]
+			description: ["The whole server fills the Blood Pool: trolls in the Troll Log, Hush Coins (/bloodpool donate) and the Potato Tithe (/bloodpool tithe).", "", "&6Opens at 480,000 Drops&r", "- Mods: ae2, ae2additions, ae2wtlib, ae2insertexportcard, appliedcooking, appbot, appmek, createappliedkinetics, bigreactors, alexscaves, iceandfire", "- 58 items, e.g. terra sword, terra plate, terrasteel ingot, alfheim portal, natura pylon, mana pylon", "", "&7Potatoes may pay up to 75% of this tier's Drops; the rest must be blood.", "", "&7Crafting its items at a table also needs Potato Sergeant (or catch-up at Tier 8). Machines work for everyone."]
 			icon: "minecraft:redstone"
 			id: "507A7000000100CE"
 			subtitle: "480,000 Drops"

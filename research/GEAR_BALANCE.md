@@ -29,7 +29,7 @@ make sure abilities are locked and make sure the whole thing is balanced". This 
 - **3 December, Extra Utilities by item** ("overhaul Extra Utilities 2, sorting all items into tiers balanced to their
   powers and abilities"): the mod opens at Tier 2 instead of 7. Its machines and small generators wait for Tier 3,
   the Mechanical User 4, the unstable tools and the Advanced Chicken Wing Ring 5 (the ring was 7), the Magical Apple 8
-  (to eat) and the Netherstar Generator 9. The Healing Axe, Kikoku, the Etheric Sword, the Ender Quarry and the
+  (to eat) and the Netherstar Generator 9. The Golden Bag of Holding waits for Tier 6 (the owner, the same day). The Healing Axe, Kikoku, the Etheric Sword, the Ender Quarry and the
   Rainbow Generator stay where they were. The numbers are in [EXTRA_UTILITIES_TIERS.md](EXTRA_UTILITIES_TIERS.md).
   The first check had missed the Magical Apple (Resistance III for 45 seconds) and the two big generators, and had
   the Healing Axe wrong: carried, it gives hunger back every second, so it's a carry lock now, not a wield lock.

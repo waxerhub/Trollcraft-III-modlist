@@ -5,8 +5,9 @@ powers and abilities". The pack's mod is **Extra Utilities Reborn 1.0.1** (`extr
 now the whole mod was sealed at Tier 7, with its spikes and compressed cobblestone at Tier 2, Kikoku and the Etheric
 Sword at 9, and the Ender Quarry and Rainbow Generator at 11.
 
-**Status: built on 3 December 2026.** It's in `blood_pool.js`, and not yet on the live server. Three things are left
-for the owner to decide: [below](#for-the-owner-to-decide).
+**Status: built on 3 December 2026.** It's in `blood_pool.js`, and not yet on the live server. The owner then made two
+calls the same day, both built: the Division Sigil's loophole is closed, and the Golden Bag of Holding waits for
+Tier 6. Two things are still open: [below](#for-the-owner-to-decide).
 
 ## How it was checked
 - The pack's jar: every item's, block's and procedure's class read with `javap`, nothing run. Recipes from the jar's
@@ -82,10 +83,11 @@ stronger at its own tier.
 
 | Tier | Items | Why |
 |---|---|---|
-| **2** (was 7) | **Building:** the 17 glasses, Polished Stone, Border Stone, the stone bricks, Stoneburnt, Quartzburnt, Rainbow Stone, Magical Wood and Planks, the Chandelier, Bedrockium and its blocks, compressed cobblestone (8 levels), dirt, gravel and sand. **Storage:** the four drums, Gold Chest, Golden Bag of Holding. **Conveniences:** the three trash cans, Angel Block, Golden Feather, Redstone Clock, Wrench, Glass Cutter, Sorting Machine, Ender Shard, Redstone Crystal, Eye of Redstone, Moon Stone, Red Coal, Overworld Portal, Portable Globe, Chicken Wing Ring (jumps a tenth further). **Left where they were:** the five spikes. **No recipe to seal:** Drop of Evil and Cursed Earth, the Ender Lily (it grows in the End), Enchanted Ingots, Evil Infused Iron, the Ender Quarry's markers and upgrades | Nothing here makes or uses power, or does more than vanilla and Tier 0 to 2 mods already do. The spikes and compressed cobblestone were Tier 2 already (owner decision, 10 November) |
+| **2** (was 7) | **Building:** the 17 glasses, Polished Stone, Border Stone, the stone bricks, Stoneburnt, Quartzburnt, Rainbow Stone, Magical Wood and Planks, the Chandelier, Bedrockium and its blocks, compressed cobblestone (8 levels), dirt, gravel and sand. **Storage:** the four drums, Gold Chest. **Conveniences:** the three trash cans, Angel Block, Golden Feather, Redstone Clock, Wrench, Glass Cutter, Sorting Machine, Ender Shard, Redstone Crystal, Eye of Redstone, Moon Stone, Red Coal, Overworld Portal, Portable Globe, Chicken Wing Ring (jumps a tenth further). **Left where they were:** the five spikes. **No recipe to seal:** Drop of Evil and Cursed Earth, the Ender Lily (it grows in the End), Enchanted Ingots, Evil Infused Iron, the Ender Quarry's markers and upgrades | Nothing here makes or uses power, or does more than vanilla and Tier 0 to 2 mods already do. The spikes and compressed cobblestone were Tier 2 already (owner decision, 10 November) |
 | **3** (was 7) | Machine Block; the Survival, Furnace, Culinary, Magma, Frosty, Death, Potion, Overclocked, Pink, Ender, Disenchantment, TNT, Slimey, Redstone and Halitosis Generators; Solar and Lunar Panels; Resonator; Electrical Furnace; Enchanter; Wireless FE Battery; the three speed upgrades | The first FE power, with Immersive Engineering. One block makes 5 to 300 FE a tick, far below a diesel generator. Several fuels are Nether drops, and the Nether opens here. The Halitosis Generator needs purpur and an End Rod, so it waits for the End whatever its tier |
 | **4** (was 7) | Mechanical User | It places blocks or drops items, less than a Deployer, which is Tier 4 |
 | **5** (was 7) | Unstable Ingot and Nugget, Destruction Pickaxe, Erosion Shovel, Reversing Hoe, Precision Shears, Reinforced Glass Cutter; Advanced Chicken Wing Ring | Netherite-class tools, with netherite (Tier 5). The ring gives what the Angelic Feather (Tier 4) gives for hunger, free once made, for a nether star |
+| **6** (was 7) | Golden Bag of Holding | Owner decision, 3 December: "golden bags of holding should stay locked until tier 6". 54 stacks carried, a double chest in one slot. Its recipe only: a bag someone already has still opens |
 | **7** (stays) | Healing Axe, Fire Axe, Mechanical Miner | Never eating again, beside Powersuits' auto-feeder (Tier 7). The Fire Axe (9 damage, fells trees) is made from a Healing Axe and two nether stars. The Mechanical Miner stays with its upgrade-tree node, Automated Mining (Tier 7, an owner decision) |
 | **8** (was 7) | Magical Apple, to eat | Resistance III puts diamond armour level with this tier's armour. Its Enchanter can't be stopped making it, so it can be made and crafted with from Tier 3 (the Enchanted Speed Upgrade needs 4) but not eaten |
 | **9** | Netherstar Generator (was 7), Ender Core and Ender Thermic Pump (were 7), Kikoku and the Etheric Sword (stay) | "Wither and Star". 100,000 FE a tick is more than any single block before the reactors, and a star is 240 million FE; the Tome of Alkahestry's nether star recipe is here too. The Core and the Pump need an Eye of Ender (Tier 9), so they were sealed until here already. The two swords were placed by the gear check (26 November) |
@@ -104,23 +106,26 @@ The unstable tools and the Fire Axe have no lock: none hits harder than a diamon
 
 ## Checked
 On the test server at Tier 5, 3 December 2026:
-- **Recipes:** of the mod's 157 items, 118 have a loaded recipe. The 10 held for later tiers have none: Healing Axe,
-  Fire Axe, Mechanical Miner, Netherstar Generator, Ender Core, Ender Thermic Pump, Kikoku, Etheric Sword, Ender Quarry
-  and Rainbow Generator. The other 29 never had a recipe file (machine products, drops, the Ender Lily, creative
-  items).
-- **`/bloodpool audit`:** 0 recipes still make a sealed item, out of 29,654. None of the mod's crafting recipes is
+- **Recipes:** of the mod's 157 items, 117 have a loaded recipe. The 11 held for later tiers have none: Golden Bag of
+  Holding, Healing Axe, Fire Axe, Mechanical Miner, Netherstar Generator, Ender Core, Ender Thermic Pump, Kikoku,
+  Etheric Sword, Ender Quarry and Rainbow Generator. The other 29 never had a recipe file (machine products, drops,
+  the Ender Lily, creative items).
+- **`/bloodpool audit`:** 0 recipes still make a sealed item, out of 29,653. None of the mod's crafting recipes is
   without its rank check.
 - **Other mods' recipes:** one makes an Extra Utilities item, Create's saw cutting Magical Wood into planks. Ender
   IO's clear glass smelting was held as a cross-mod leak while the glass was Tier 7. The glass now opens before Ender
   IO does, so it left that list (133 ids now).
-- **The Division Sigil:** a chicken named "Wither" dropped one when killed. A chicken named "Ender Dragon" didn't.
-- **The script tests:** 3,188 checks pass, 5 of them new for this.
+- **The Division Sigil, before the fix:** a chicken named "Wither" dropped one when killed. A chicken named "Ender
+  Dragon" didn't.
+- **With `division_sigil.js`:** a chicken named "Wither" and a zombie named "Enderdragon" dropped none, and a real
+  Wither still dropped one.
+- **The script tests:** 3,214 checks pass: 5 new ones for the tiers and a suite of 26 for the sigil.
 
 ## For the owner to decide
-1. **The Division Sigil's name-tag loophole.** A name tag, an iron ingot and a diamond are an Unstable Ingot, with no
-   Wither fought. The tiers still hold (the tools open at 5, the Healing Axe at 7, the Etheric Sword at 9), but the
-   price doesn't. A short script could take the sigil away unless a real Wither died, and give one for a real Ender
-   Dragon, as the tooltip promises. Not built.
+1. **The Division Sigil's name-tag loophole: closed** (the owner, 3 December: "Yes, close it").
+   `server_scripts/division_sigil.js` takes the sigil away unless a real Wither died
+   ([DIVISION_SIGIL.md](../tools/kubejs/DIVISION_SIGIL.md)). It doesn't add the Ender Dragon's sigil the tooltip
+   promises: the mod looks for the name "Enderdragon", so a real one still drops none.
 2. **The Mechanical Miner.** By its power it would fit Tier 3 or 4: it breaks one block every 5 seconds, like a
    Create drill. It stays at Tier 7 because its place on the Automated Mining node was an owner decision.
 3. **Cursed Earth has no lock.** A Drop of Evil turns any grass into it, including someone else's lawn. That is a

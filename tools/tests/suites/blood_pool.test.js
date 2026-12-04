@@ -897,19 +897,19 @@ ok('(the test tier, votes and Drops are put back)', PDB().tier == 5 && PDB().dro
 // with only its spikes and compressed cobblestone at 2) and what it powers at Tiers 3 to 11.
 const XU = i => 'extrautilitiesreborn:' + i
 const xuTier = (names, n) => names.every(i => glob.BloodPool.tierOf(XU(i)) == n)
-ok('Extra Utilities by item (3 Dec): the mod 2; machines and generators 3; the Mechanical User 4; unstable tools and the advanced ring 5; the Healing Axe, Fire Axe and Mechanical Miner 7; the Magical Apple 8; the Netherstar Generator, Ender Core, pump, Kikoku and Etheric Sword 9; the Ender Quarry and Rainbow Generator 11',
+ok('Extra Utilities by item (3 Dec): the mod 2; machines and generators 3; the Mechanical User 4; unstable tools and the advanced ring 5; the Golden Bag of Holding 6; the Healing Axe, Fire Axe and Mechanical Miner 7; the Magical Apple 8; the Netherstar Generator, Ender Core, pump, Kikoku and Etheric Sword 9; the Ender Quarry and Rainbow Generator 11',
   xuTier(['wooden_spikes', 'diamond_spikes', 'compressed_cobblestone', 'octuple_compressed_cobblestone', 'trash_can', 'angel_block', 'bedrock_drum',
-    'golden_bag_of_holding', 'overworld_portal', 'chicken_wing_ring', 'clear_glass', 'sorting_machine', 'drop_of_evil'], 2) &&
+    'gold_chest', 'overworld_portal', 'chicken_wing_ring', 'clear_glass', 'sorting_machine', 'drop_of_evil'], 2) &&
   xuTier(['machine_block', 'survival_generator', 'furnace_generator', 'slimey_generator', 'redstone_generator', 'halitosis_generator', 'solar_panel', 'lunar_panel',
     'enchanter', 'resonator', 'electrical_furnace', 'wireless_fe_battery', 'speed_upgrade', 'super_speed_upgrade'], 3) &&
   xuTier(['mechanical_user'], 4) &&
   xuTier(['unstable_ingot', 'unstable_nugget', 'destruction_pickaxe', 'erosion_shovel', 'reversing_hoe', 'precision_shears', 'reinforced_glass_cutter', 'advanced_chicken_wing_ring'], 5) &&
-  xuTier(['healing_axe', 'fire_axe', 'mechanical_miner'], 7) && xuTier(['magical_apple'], 8) &&
+  xuTier(['golden_bag_of_holding'], 6) && xuTier(['healing_axe', 'fire_axe', 'mechanical_miner'], 7) && xuTier(['magical_apple'], 8) &&
   xuTier(['netherstar_generator', 'ender_core', 'ender_thermic_pump', 'kikoku', 'etheric_sword'], 9) && xuTier(['ender_quarry', 'rainbow_generator'], 11))
 ok('... at Tier 5 the mod itself is open, its Tier 2 to 5 items keep their recipes, and its later items are sealed by item',
   !rem().some(s => /"(mod|output)":"@?extrautilitiesreborn"/.test(s)) &&
   !rem().some(s => /"output":"extrautilitiesreborn:(iron_spikes|trash_can|furnace_generator|enchanter|mechanical_user|unstable_ingot|destruction_pickaxe|advanced_chicken_wing_ring)"/.test(s)) &&
-  ['healing_axe', 'fire_axe', 'mechanical_miner', 'magical_apple', 'netherstar_generator', 'ender_core', 'ender_thermic_pump', 'kikoku', 'etheric_sword', 'ender_quarry', 'rainbow_generator']
+  ['golden_bag_of_holding', 'healing_axe', 'fire_axe', 'mechanical_miner', 'magical_apple', 'netherstar_generator', 'ender_core', 'ender_thermic_pump', 'kikoku', 'etheric_sword', 'ender_quarry', 'rainbow_generator']
     .every(i => rem().some(s => s.indexOf('"output":"' + XU(i) + '"') >= 0)))
 ok('... and Ender IO\'s clear glass smelting is no longer held as a compat leak (the glass opens before Ender IO does)',
   !remById('enderio:smelting/extrautilitiesreborn/clear_glass_rcp') && remById('enderio:smelting/bluepower/furnace/basalt'))
@@ -1287,10 +1287,10 @@ ok('Reliquary at Tier 5: the handgun (8), the grenade (6), the Serpent Staff (9)
 ok('... while its Tier 2 items work: the Glacial Staff, the Ice Magus Rod, the Destruction Catalyst and the Cross of Mercy',
   useItem(bo, stack('reliquary:glacial_staff', 1)) && useItem(bo, stack('reliquary:ice_magus_rod', 1)) && useItem(bo, stack('reliquary:destruction_catalyst', 1)) &&
   (setReal(bo, bo.selected, stack('reliquary:mercy_cross', 1)), hit(bo)))
-ok('Extra Utilities at Tier 5: a Magical Apple (8) can\'t be eaten and Kikoku (9) can\'t hit, while an unstable tool (5), the Fire Axe (no lock) and the Portable Globe work',
+ok('Extra Utilities at Tier 5: a Magical Apple (8) can\'t be eaten and Kikoku (9) can\'t hit, while an unstable tool (5), the Fire Axe (no lock), the Portable Globe and a Golden Bag someone already has (6, its recipe only) work',
   !useItem(bo, stack(XU('magical_apple'), 1)) && (setReal(bo, bo.selected, stack(XU('kikoku'), 1)), !hit(bo)) &&
   (setReal(bo, bo.selected, stack(XU('reversing_hoe'), 1)), hit(bo)) && (setReal(bo, bo.selected, stack(XU('fire_axe'), 1)), hit(bo)) &&
-  useItem(bo, stack(XU('portable_globe'), 1)))
+  useItem(bo, stack(XU('portable_globe'), 1)) && useItem(bo, stack(XU('golden_bag_of_holding'), 1)))
 setReal(bo, bo.selected, heldSave)
 cmd('bloodpool settier 6', admin); advance(25)
 ok('at Tier 6, dragon scale armour, the gorgon head and the terra blade open; dragonbone arrows (8), dragonsteel (9) and Kikoku (9) stay held',

@@ -149,16 +149,18 @@ Later on 25 November 2026, after the owner asked that crates never be funnelled 
 - **Chutes and funnels** (never tried before), each with a chest of 192 potatoes and 5 crates:
   - a Chute, and a Smart Chute, from a chest above put everything into the Press; one below took the Enchanted Potato into a chest and left the potatoes and crates;
   - an Andesite Funnel on top took thrown potatoes and crates in; one on the side, set to take out, took the Enchanted Potato and nothing else.
+- **Two Presses and a clutch:** an arm with two Presses, stopped and started by a lever on a Clutch between the motor and the bearing. Both were carried as storage, the first filling before the second. Stopping it by the clutch set both down.
+- **The owner, in game** (leelinda, on that arm): ran and stopped it and reported "It works". When they finished, the arm was carrying 6 Enchanted Potatoes in one Press and 10 in the other, pressed while it was set down, with both Presses nearly full of potatoes again, and nothing lay on the ground. The log had no `[PotatoPress]` warning.
 
 ## What couldn't be verified
 - **The credit kept through a restart** (it's in the block's saved data).
 - **A player's view:** the blocks' and items' looks, names and glow, opening the box, and taking items out by hand.
 - **Pipes, belts, Mechanical Arms and AE2.** They use the same Forge capability as hoppers, chutes and funnels, so they should put input in and take only the output out from any face, but they weren't tried. An AE2 storage bus on a machine may list the potatoes waiting in it, though it can't take them.
-- **A Create contraption carrying a press, with a player** (the arm itself was run by console on 4 December 2026, above). Still to see on the real server:
+- **A Create contraption carrying a press: the details.** The arm was run by console and then by the owner on the test server on 4 December 2026 (above), but the owner's report was "It works", with no word on these. Still to see:
   1. Open the Press on the moving arm: it should show the potatoes harvested so far.
   2. On the moving arm, take an Enchanted Potato out of the Press and put a dirt block in. **Expect** the dirt there once it's set down, and the Enchanted Potato not back.
-  3. An arm held together with Super Glue (the test used slime blocks), more than one Press on it, and an arm stopped by a Sequenced Gearshift or a clutch (the test took the motor away).
-  4. The log should show no `[PotatoPress]` warning.
+  3. An arm held together with Super Glue (the test used slime blocks), and one stopped by a Sequenced Gearshift (the tests took the motor away or used a clutch).
+  4. The live server after the update: the log should show no `[PotatoPress]` warning.
   - **If the harvesters drop the potatoes on the ground instead:** the server isn't running this version of `potato_press.js` (see "To check it's live" under Install), or the log lacks `Hoppers and pipes can reach the Potato Press and Oven` (the ModernFix line), or Create's `moveItemsToStorage` setting is off.
   - **The arm has to stop and be set down:** a Press is pressed when Create puts it back as a block, not while it rides. An arm that turns for ever fills its Presses (1,728 potatoes each) and then drops the rest. The bearing's movement mode must be "Always Place when Stopped" (the default; read in Create's code): on "Only Place near Initial Angle" the arm is set down only if it stops where it started, and on "Only Place when Anchor Destroyed" never.
 - **The server-wide cost** of turning off ModernFix's faster capabilities.

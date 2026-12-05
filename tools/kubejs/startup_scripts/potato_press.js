@@ -8,8 +8,8 @@
 // 160 inputs become one output. Hoppers, pipes, Create funnels and AE2 can reach it from any face: only its input goes
 // in, and anything but its input comes out (what it made, or a poisonous potato a contraption left in it). Players
 // open it with a right-click. Breaking one drops everything in it.
-// On a Create contraption (a harvester arm), the Press is carried as storage: Create's tag create:simple_mounted_storage
-// lists it (tools/kubejs/data/create/tags/blocks/), so the harvesters fill it while it moves. When the contraption
+// On a Create contraption (a harvester arm), the Press is carried as storage: this script puts it in Create's block
+// tag create:simple_mounted_storage (`blockTags`), so the harvesters fill it while it moves. When the contraption
 // stops and sets it down, it presses everything it carried at once.
 //
 // Goes in the MODPACK (every player's kubejs/startup_scripts/) AND on the server (kubejs/startup_scripts/): both sides
@@ -36,9 +36,14 @@ const SET_DOWN_MOST = 576       // outputs made at once when a contraption sets 
 // to be a tag: the filter is made while blocks are registered, before any mod's items exist, so a list of item ids
 // kept only the vanilla potato (until 2026-11-25 the Press refused every crate and the Oven its Enchanted Potatoes).
 // A tag is read when an item is offered. Keep each tag file the same as `inputs`.
+// blockTags: other mods' block tags the machine is put in. create:simple_mounted_storage tells Create to carry the
+// Press's items on a contraption. It is set here, not in a data file, so the script alone is enough: without the tag
+// the Press rides as a plain block and the harvesters drop their potatoes on the ground (seen on the test server,
+// 2026-12-04).
 const MACHINES = {
   potato_press: { name: 'Potato Press', output: 'kubejs:enchanted_potato', filter: '#kubejs:potato_press_input',
     inputs: { 'minecraft:potato': 1, 'quark:potato_crate': 9, 'farmersdelight:potato_crate': 9, 'thermal:potato_block': 9 },
+    blockTags: ['create:simple_mounted_storage'],
     textures: { all: 'minecraft:block/barrel_side', up: 'minecraft:block/barrel_top', down: 'minecraft:block/barrel_bottom' } },
   potato_oven: { name: 'Potato Oven', output: 'kubejs:enchanted_baked_potato', filter: '#kubejs:potato_oven_input',
     inputs: { 'kubejs:enchanted_potato': 1 },
@@ -134,13 +139,14 @@ function work(be, M, most) {
 StartupEvents.registry('block', event => {
   Object.keys(MACHINES).forEach(id => {
     const M = MACHINES[id]
-    event.create(id).displayName(M.name).woodSoundType().hardness(2.5).tagBlock('minecraft:mineable/axe')
+    const b = event.create(id).displayName(M.name).woodSoundType().hardness(2.5).tagBlock('minecraft:mineable/axe')
       .textureAll(M.textures.all).texture('up', M.textures.up).texture('down', M.textures.down)
       .blockEntity(info => {
         info.inventory(9, 3, M.filter)
         info.rightClickOpensInventory()
         info.serverTick(20, 0, be => { try { work(be, M) } catch (e) { console.error('[PotatoPress] ' + id + ': ' + e) } })
       })
+    ;(M.blockTags || []).forEach(t => b.tagBlock(t))
   })
 })
 

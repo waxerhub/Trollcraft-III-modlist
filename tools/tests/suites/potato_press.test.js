@@ -35,8 +35,9 @@ function load(opts) {
   const items = {}, blocks = {}, generic = [], logs = []
   const itemBuilder = id => { const b = { id, set: {} }; ['displayName', 'texture', 'glow', 'tooltip'].forEach(k => { b[k] = v => { b.set[k] = v; return b } }); items[id] = b; return b }
   const blockBuilder = id => {
-    const b = { id, set: {}, textures: {}, info: null }
-    ;['displayName', 'hardness', 'tagBlock', 'textureAll'].forEach(k => { b[k] = v => { b.set[k] = v; return b } })
+    const b = { id, set: {}, textures: {}, info: null, tags: [] }
+    ;['displayName', 'hardness', 'textureAll'].forEach(k => { b[k] = v => { b.set[k] = v; return b } })
+    b.tagBlock = v => { b.tags.push(v); return b }
     b.woodSoundType = () => { b.set.sound = 'wood'; return b }
     b.texture = (k, v) => { b.textures[k] = v; return b }
     b.blockEntity = fn => {
@@ -122,7 +123,8 @@ ok('... each tag file (tools/kubejs/data/kubejs/tags/items/) lists exactly the s
 ok('... a crate from a mod that isn\'t installed is skipped, not an error (each mod\'s entry is "required": false); the tags add to others, never replace',
   !!pressTag && pressTag.replace === false && ovenTag.replace === false &&
   pressTag.values.every(v => typeof v == 'string' ? /^(minecraft|kubejs):/.test(v) : v.required === false))
-ok('... mined with an axe, with barrel and smoker textures', press.set.tagBlock == 'minecraft:mineable/axe' && press.set.textureAll == 'minecraft:block/barrel_side' &&
+ok('... mined with an axe, with barrel and smoker textures', press.tags.indexOf('minecraft:mineable/axe') >= 0 && oven.tags.indexOf('minecraft:mineable/axe') >= 0 &&
+  press.set.textureAll == 'minecraft:block/barrel_side' &&
   press.textures.up == 'minecraft:block/barrel_top' && oven.textures.up == 'minecraft:block/smoker_top')
 
 // ---------- the work ----------
@@ -269,12 +271,14 @@ ok('... even with no empty slot left in that row: a slot of crates is pressed wh
   total(jam, 'kubejs:enchanted_potato') + ' ' + total(jam, 'quark:potato_crate') + ' ' + JSON.stringify(jamData.m))
 
 // ---------- on a Create contraption (a harvester arm) ----------
-// Create 6.0.8: a block in the tag create:simple_mounted_storage is carried as storage. Assembling copies its 27 slots
+// Create 6.0.8: a block in the tag create:simple_mounted_storage is carried as storage. The script puts the Press in
+// it itself (until 2026-12-04 a data file did, which a server could be missing). Assembling copies its 27 slots
 // into the contraption (its harvesters fill the copy); setting it down loads the block's data from when it was picked
 // up, then writes every slot back in order, 0 to 26, with setStackInSlot.
-const mountTag = (() => { try { return JSON.parse(fs.readFileSync(path.join(paths.kubejs('data'), 'create', 'tags', 'blocks', 'simple_mounted_storage.json'), 'utf8')) } catch (e) { return null } })()
-ok('Create\'s tag create:simple_mounted_storage (tools/kubejs/data/create/tags/blocks/) lists the Press, adding to Create\'s own list, not the Oven',
-  !!mountTag && mountTag.replace === false && tagIds(mountTag).indexOf('kubejs:potato_press') >= 0 && tagIds(mountTag).indexOf('kubejs:potato_oven') < 0, JSON.stringify(mountTag))
+ok('the script puts the Press in Create\'s tag create:simple_mounted_storage itself, not the Oven',
+  press.tags.indexOf('create:simple_mounted_storage') >= 0 && oven.tags.indexOf('create:simple_mounted_storage') < 0, JSON.stringify([press.tags, oven.tags]))
+ok('... and no data file for that tag is left to forget (the script alone is enough)',
+  !fs.existsSync(path.join(paths.kubejs('data'), 'create', 'tags', 'blocks', 'simple_mounted_storage.json')))
 const landed = inventory(s => PRESS_IN.indexOf(s.id) >= 0), landedData = data()
 landed.slots[0] = stack('minecraft:potato', 10); landed.slots[18] = stack('kubejs:enchanted_potato', 5)   // the data from when it was picked up
 const LH = attach('kubejs:potato_press', { inventory: landed, data: landedData })[0].p(S.ITEM_HANDLER, null).get().inner

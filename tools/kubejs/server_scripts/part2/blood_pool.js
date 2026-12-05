@@ -545,7 +545,11 @@ const TIERS = [
         // Reliquary's Apothecary potions (was 6, owner decision 2026-12-02): Resistance V, no damage at all, sits with
         // the MekaSuit
         RELIQUARY_POTIONS),
-      tags: [], recipes: ['reliquary:tipped_arrow', COMPAT(10)] } },
+      // Extreme Reactors' Reprocessor recipes for the four ingots above: the output filter can't read that machine's
+      // results, so they stayed once the mod opened at Tier 6 (found by /bloodpool audit at Tier 6, 2026-12-04). The
+      // Reprocessor's casing is sealed here too, so only one kept from Part I could have run them.
+      tags: [], recipes: ['reliquary:tipped_arrow', COMPAT(10),
+        /^bigreactors:reprocessor\/(cyanite_to_blutonium|blutonium_to_ludicrite|ludicrite_to_ridiculite|ridiculite_to_inanite)$/] } },
 
   { tier: 11, name: 'An Ocean', drops: 2400000, unlocks: {
       mods: [],
@@ -663,7 +667,13 @@ const STAGE_PREFIX = 'potato_standing_'  // the KubeJS stage for rank n is potat
 // it needs or makes changes. Mekanism tier upgrades (an input already carries data: a lower tier of the same item,
 // a factory, or anything another mek_data recipe makes) are left as they are, so upgrading keeps contents and
 // installed upgrades. Owner decision. [] = convert nothing.
-const CONVERT_RECIPE_TYPES = ['cucumber:shaped_no_mirror', 'cucumber:shaped_tag', 'mekanism:mek_data']
+// Cucumber's gear-upgrade format (TRANSFER_TYPE: Mystical Agriculture's essence gear, each piece made from the one
+// below it) joined the list on 2026-12-04: it had no rank check, so anyone could craft Prudentium gear once Tier 6
+// opened. Its result takes over the first damageable item in the grid: with "transfer_nbt" the whole of its data
+// (enchantments, augments, damage, name), else only its damage. A rebuilt recipe would lose that, so its result check
+// does the same after the rank check (transferGate). It keeps mirroring, and is only rebuilt while it needs a rank.
+const CONVERT_RECIPE_TYPES = ['cucumber:shaped_no_mirror', 'cucumber:shaped_tag', 'cucumber:shaped_transfer_damage', 'mekanism:mek_data']
+const TRANSFER_TYPE = 'cucumber:shaped_transfer_damage'
 // Byproducts Tinkers' ore melting may not give, at any tier (a regex on the byproduct's fluid or tag). The Foundry also
 // makes molten debris when it melts diamond ore, and debris casts into netherite scrap: netherite from diamonds, with
 // no Nether trip. Owner decision. The ore still melts into molten diamond. null = leave every byproduct on.
@@ -1138,6 +1148,43 @@ function rankGate(n) {
 }
 const RANK_GATES = {}
 STANDING.forEach((need, i) => { RANK_GATES[i + 1] = rankGate(i + 1) })
+// What Cucumber's gear-upgrade recipe does to its result (TRANSFER_TYPE): the first damageable item in the grid gives
+// the result its whole data, or only its damage.
+function carryOver(grid, result, wholeData) {
+  let slots = 9
+  try { slots = grid.getWidth() * grid.getHeight() } catch (e) { }
+  for (let i = 0; i < slots; i++) {
+    let s = grid.get(i)
+    if (!s || s.isEmpty() || !s.isDamageableItem()) continue
+    if (wholeData) {
+      let tag = s.nbt
+      if (tag != null) result.setNbt(tag.copy())
+    } else result.setDamageValue(s.getDamageValue())
+    break
+  }
+  return result
+}
+// The rank check, then the carry-over. An error in either gives the result (never eat a craft).
+function transferGate(n, wholeData) {
+  return (grid, result) => {
+    try {
+      let p = crafterOf(grid)
+      if (!(p && hasRank(p, n))) return Item.empty
+    } catch (e) {
+      if (gateErrors++ < 3) console.error('[BloodPool] Potato War crafting check (the craft was allowed): ' + e)
+    }
+    try { return carryOver(grid, result, wholeData) } catch (e) {
+      if (gateErrors++ < 3) console.error('[BloodPool] Gear upgrade: the data of the old piece was not carried over: ' + e)
+      return result
+    }
+  }
+}
+const TRANSFER_GATES = {}                       // one check per rank and kind, shared by its recipes
+function transferGateFor(n, wholeData) {
+  const k = n + (wholeData ? ':data' : ':damage')
+  if (!TRANSFER_GATES[k]) TRANSFER_GATES[k] = transferGate(n, wholeData)
+  return TRANSFER_GATES[k]
+}
 function ruleMatches(rule, id) { return typeof rule == 'string' ? rule == id : rule.test(id) }
 function recipeTier(r, open) {
   let out = null
@@ -1255,6 +1302,9 @@ function convertRecipes(event, open) {
       if (t > open) { event.remove({ id: f.id }); CONVERTED.sealed++; return }   // missed by the removal (a tag result): seal it now
       if (t <= openToAllTier(open)) return                                       // open to everyone: left as it is
       if (f.type == 'mekanism:mek_data' && isMekUpgrade(f.j, outId, dataItems)) { CONVERTED.upgrades++; return }
+      let gated = STANDING_CRAFTING && t >= 1 && t <= open && t <= STANDING.length
+      let transfer = f.type == TRANSFER_TYPE
+      if (transfer && !gated) return             // no rank to check: Cucumber's own recipe stays, and carries the data itself
       let key = {}, ok = true
       Object.keys(f.j.key).forEach(k => { let v = keyIngredient(f.j.key[k]); if (v == null) ok = false; else key[k] = v })
       if (!ok) { CONVERTED.skipped++; return }
@@ -1266,10 +1316,16 @@ function convertRecipes(event, open) {
       // types, so chisel:marble/raw and friends do not exist. Handing event.shaped an empty result logged
       // "ItemStack 'result' can't be empty!" on every reload and left the server on "KubeJS errors found [3]".
       if (result.isEmpty()) { CONVERTED.skipped++; return }
-      let nr = event.shaped(result, f.j.pattern, key).noMirror().id(f.id)
+      let nr = event.shaped(result, f.j.pattern, key)
+      if (!transfer) nr.noMirror()               // Cucumber's transfer recipe is an ordinary shaped one, so it mirrors
+      nr.id(f.id)
       event.remove({ id: f.id })
       CONVERTED.done++
-      if (STANDING_CRAFTING && t >= 1 && t <= open && t <= STANDING.length) gate(nr, f.id, t)
+      if (transfer) {
+        nr.modifyResult(transferGateFor(t, f.j.transfer_nbt === true))
+        GATED[f.id] = t
+        GATED_BY_TIER[t] = (GATED_BY_TIER[t] || 0) + 1
+      } else if (gated) gate(nr, f.id, t)
     } catch (e) { CONVERTED.failed++ }
   })
   console.info('[BloodPool] Mod crafting recipes: ' + CONVERTED.done + ' rebuilt with the rank check; ' + CONVERTED.upgrades +

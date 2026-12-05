@@ -258,7 +258,9 @@ Supremium's at 6 with its ingots. The owner flagged Imperium.
   shovel, hoe, sickle, scythe, bow, crossbow, shears and fishing rod.
 - **Its upgrade recipes are sealed by id too (`MA_GEAR_RECIPES`).** They're Cucumber's own type
   (`cucumber:shaped_transfer_damage`, which keeps the lower piece's enchantments and augments), and an output filter
-  may not see their result. They still have no rank check.
+  may not see their result. They had no rank check until 4 December 2026, when the owner found Prudentium armour could
+  be crafted at Tier 6 without the rank. They are now rebuilt with it, and still carry the old piece's enchantments
+  and augments over (`BLOOD_POOL.md`).
 - **65 more locks, Prudentium and up (`MA_LOCKED`):**
   - 20 armour pieces can't be worn;
   - 35 weapons and tools can't be wielded;

@@ -104,7 +104,7 @@ Copy them, restart once (for the startup scripts), then `/reload` after any late
 
 - **What moves:** each set's armour, sword, axe, pickaxe, shovel, hoe, sickle, scythe, bow, crossbow, shears and fishing rod (`MA_GEAR`). Every digging tool, sickle and scythe carries the same damage bonus as its sword: an Imperium pickaxe hits for 15, its scythe for 18.
 - **What stays:** the watering cans, essences, ingots, seeds, furnaces and the rest of the mod.
-- **The upgrade recipes** (each set is made from the one below it) are Cucumber's own type, `cucumber:shaped_transfer_damage`, which keeps the lower piece's enchantments and augments. They're sealed by id as well as by item (`MA_GEAR_RECIPES`), in case the output filter can't read their result. They still have no rank check (PROGRESSION_AUDIT.md, section 2).
+- **The upgrade recipes** (each set is made from the one below it) are Cucumber's own type, `cucumber:shaped_transfer_damage`, which keeps the lower piece's enchantments and augments. They're sealed by id as well as by item (`MA_GEAR_RECIPES`), in case the output filter can't read their result. **Since 4 December 2026 they carry the rank check too.** The owner found Prudentium armour could be crafted at Tier 6 without the rank: the format wasn't one the recipe step rebuilt, because a rebuilt recipe would have lost the old piece's data. Now it is rebuilt while its tier needs a rank, and its result check copies the old piece's data onto the new one, as Cucumber's recipe does (`TRANSFER_TYPE`).
 - **Copies made while they were open are locked** until their tier: Prudentium and up can't be worn, hit, mine or be drawn (`MA_LOCKED`). Inferium has netherite's numbers and is left alone.
 
 **Reliquary by item** (owner decision, 2 December 2026). The whole mod was sealed at Tier 6, so its farm lily pad waited as long as its handgun. Now the mod opens at Tier 2 and each stronger item waits for the tier its power fits. Every item's numbers and the reasons are in [research/RELIQUARY_TIERS.md](../../research/RELIQUARY_TIERS.md):
@@ -320,6 +320,7 @@ A sealed mod, item, tag or recipe **can't be crafted** until its tier opens. Its
 - **Tier 6:** fiery ingots and blocks cast in the smeltery.
 - **Tier 7:** refined obsidian alloyed and cast in the smeltery.
 - **Tier 8:** IE's arc furnace and alloy kiln making manyullyn, hepatizon and queen's slime.
+- **Tier 10:** Extreme Reactors' Reprocessor recipes for blutonium, ludicrite, ridiculite and inanite (4 December 2026). The output filter can't read that machine's results, so they stayed once the mod opened at Tier 6 (`/bloodpool audit` at Tier 6 found them). The Reprocessor's casing is Tier 10 as well, so only one kept from Part I could have run them.
 - **Tiers 6–11, `COMPAT(n)`:** 133 **cross-mod compat recipes** (134 until 3 December 2026, when Extra Utilities' clear glass opened ahead of Ender IO) — one mod's machine making another mod's sealed item. Ender IO's SAG mill and alloy smelter ship smelting recipes for TAIGA, Alex's Caves, AE2, Ice and Fire, Blue Power, Extra Utilities, Extreme Reactors, Create Big Cannons and Draconic; Thermal's machines do the same for TConstruct, Redstone Arsenal and Mekanism; Botania's elven trade makes Elementium, Pixie Dust, Dragonstone and Dreamwood. All 134 report `kubejsSeesIt: false`.
 
   These only appear once their **host** mod opens — at Tier 0 the `enderio` and `thermal` namespace locks hide them, so the Tier 0 audit saw none and the Tier 5 audit saw all 134. The worst was TAIGA: its ores are worldgen, so an Ender IO alloy smelter at Tier 5 gave Tier 8 ingots, three tiers early.
@@ -439,16 +440,19 @@ Owner decisions, 15 November 2026. A big potato farm (tens of thousands an hour)
   - **A recipe's tier** is the highest lock that applies to it, by the same rules as the removal: its result (by item, then tag, then the result's mod), the recipe's own mod (unless its result is listed by id), and the recipe-id rules. So Mekanism's crafting recipe for a Create part needs rank 4.
   - **Without the rank,** the crafting grid shows no result. That covers the crafting table, the inventory grid, and a mod's crafting grid the player has open (AE2's crafting terminal, for one), found through the player's open window. The Tinkers Crafting Station and Create's Blueprint name the player to Forge instead. At the Station the slot can still show the result, because the client works it out alone, but it can't be taken (seen in game).
   - **Untouched:** machines, furnaces, the smeltery, Create's mechanical crafting and every other recipe type work for everyone. So do sealed tiers: their recipes are still removed for everybody.
-  - **Mods' own crafting-table formats** (owner decision): about 620 Mystical Agriculture recipes (`cucumber:shaped_no_mirror`, `cucumber:shaped_tag`) and Mekanism's machine recipes (`mekanism:mek_data`) use formats the check can't see. The recipe step rebuilds those above catch-up as KubeJS shaped recipes:
+  - **Mods' own crafting-table formats** (owner decision): about 620 Mystical Agriculture recipes (`cucumber:shaped_no_mirror`, `cucumber:shaped_tag`), its essence gear upgrades (`cucumber:shaped_transfer_damage`, since 4 December 2026) and Mekanism's machine recipes (`mekanism:mek_data`) use formats the check can't see. The recipe step rebuilds those above catch-up as KubeJS shaped recipes:
     - same id, pattern, ingredients and result, with no mirroring;
     - they get the rank check;
     - nothing about what they need or make changes (`CONVERT_RECIPE_TYPES`).
     - **Left as they are:**
       - Mekanism's tier upgrades: an input that is a lower tier of the same item, a factory, or anything another `mek_data` recipe makes (jetpacks, drives, machines), so upgrading keeps contents and installed upgrades;
-      - Mystical Agriculture's durability-keeping tool upgrades;
+      - (Mystical Agriculture's essence gear upgrades were on this list until 4 December 2026. See below.)
       - recipes with an ingredient only the mod understands;
       - recipes whose **result item is not registered**: Mystical Agriculture ships three essence recipes for Chisel marble, basalt and limestone behind a `forge:mod_loaded` check for `chisel`, which passes, but Chisel 2.0.0 for 1.20.1 no longer has those stone types, so `chisel:marble/raw` and friends do not exist. They can make nothing, so they are skipped. (Before this was handled, handing `event.shaped` an empty result logged three KubeJS errors on every reload and left the console permanently reporting "KubeJS errors found [3]", which would have hidden any real error. Found in game at Tier 1.)
       - They all need an item that's already rank-locked, or can make nothing at all.
+    - **Essence gear upgrades** (`cucumber:shaped_transfer_damage`: each piece made from the one below it) are rebuilt with two differences from the rest:
+      - the result check first asks for the rank, then gives the new piece the data of the first damageable item in the grid: all of it when the recipe says `transfer_nbt` (enchantments, augments, damage, name), else only its damage. That is what Cucumber's own recipe does;
+      - they keep mirroring, and a recipe that needs no rank (caught up, or `STANDING_CRAFTING` off) is left as Cucumber wrote it.
     - **Tag results** (`shaped_tag`, e.g. titanium ingots) give the tag's first item.
     - A Mekanism base machine made from an energy tablet or tank starts empty instead of keeping that item's charge.
     - The log says how many were rebuilt ("Mod crafting recipes: N rebuilt with the rank check").
@@ -603,7 +607,8 @@ floor        5x5 chiseled nether bricks
 | `STAGE_PREFIX` | `potato_standing_` | The KubeJS stage name for rank n |
 | `RANKUP_PUBLIC` | true | Announce rank-ups to everyone |
 | `CATCH_UP_GAP` | 2 | Catch-up: at Pool Tier T, everyone can craft Tiers 1..T−2 (and gets the tree's nodes up to there), and machines can make those tiers' recipes; 0 = off |
-| `CONVERT_RECIPE_TYPES` | `cucumber:shaped_no_mirror`, `cucumber:shaped_tag`, `mekanism:mek_data` | Mods' crafting formats rebuilt with the rank check when above catch-up; `[]` = none |
+| `CONVERT_RECIPE_TYPES` | `cucumber:shaped_no_mirror`, `cucumber:shaped_tag`, `cucumber:shaped_transfer_damage`, `mekanism:mek_data` | Mods' crafting formats rebuilt with the rank check when above catch-up; `[]` = none |
+| `TRANSFER_TYPE` | `cucumber:shaped_transfer_damage` | The format whose rebuilt recipes also carry the old piece's data over to the new one |
 | `STRIP_BYPRODUCTS` | `/molten_debris$/` | Byproducts Tinkers' ore melting may not give, at any tier. `null` turns the Foundry's diamond-to-debris route back on |
 | `AUDIT_FILE`, `AUDIT_FLAG_FILE` | `kubejs/progression_audit.json`, `kubejs/progression_audit_request.json` | `/bloodpool audit`'s report, and its request (cleared after the run) |
 | `black_market.js`: `STANDING_LOCKS` | see "The Potato War" | The rank each black market item needs |
@@ -712,6 +717,13 @@ floor        5x5 chiseled nether bricks
 **Testing Tinkers after lowering the tier:** restart the server first, or break and replace the smeltery or foundry controller and the casting tables. Tinkers remembers the last recipe each slot used and keeps reusing it while the same item sits there, even after `/reload` has removed it. So a smeltery that melted raw cobalt at Tier 12 keeps melting it after `settier 0`. This only happens when going **down** (testing). In play the tier only rises, and a locked recipe can't be remembered before it exists.
 
 ## What couldn't be verified for KubeJS 6 on 1.20.1
+**The essence gear's rank check** (4 December 2026). On the test server at Tier 6, a stand-in player filled a real crafting table window:
+- with the old script, a player with no rank got a Prudentium helmet and axe (the hole);
+- with the fix, no rank and rank 5 got nothing, and rank 6 got the helmet with the old piece's damage, enchantments and name, identical to what the old recipe gave. A wrong shape gave nothing, and an ordinary craft still worked;
+- the recipe step rebuilt 80 mod-format recipes (49 before), `/bloodpool audit` listed 3 crafting recipes without a check (34 before) and 0 recipes still making a sealed item (4 before: the Reprocessor's), and `/bloodpool gatecheck` said "2675 of 2675 rank checks are live".
+
+Still to confirm with a real player: the result slot staying empty on their screen, and an augment surviving an upgrade (the stand-in's piece had enchantments, damage and a name, not an augment; all three are the same data).
+
 **EvilCraft's Spirit Reanimator** (3 December 2026). On the test server at Tier 5, by console with a Forge stand-in player: its tier is 9 (the Spirit Furnace's 2), its recipe isn't loaded, placing one is refused (the block stays air), and right-clicking one set with `/setblock` is refused: no screen opens. In creative the same click opens it, so the lock is what refuses it. Still to confirm with a player: the action bar line and `/bloodpool check`. The mock tests cover both. The spirits themselves are in [SPIRIT_BAN.md](SPIRIT_BAN.md).
 
 **Extra Utilities by item** (3 December 2026). On the test server at Tier 5, by console: the 11 items held for Tiers 6 to 11 have no loaded recipe and the mod's other 117 craftable items keep theirs, and `/bloodpool audit` found 0 recipes still making a sealed item out of 29,653. Still to confirm with a player: the Magical Apple can't be eaten before Tier 8, and a carried Healing Axe goes to the ender chest. The mock tests cover both.
@@ -831,6 +843,7 @@ These depend on the real game:
 - **The Potato War's crafting gate** (seen in game at Tiers 1 and 3 only: shaped and shapeless recipes, both mirrorings, a crystal that survives crafting, the Quark Crafter and the Mixer):
   - "Potato War: N crafting recipes need a rank" in the server log counts attempts, not working checks. `/bloodpool gatecheck` is the real count. (`modifyResult` alone once did nothing on these recipes while this line reported success; see TEST_REPORT.md.)
   - **Mods' own crafting-table formats that aren't rebuilt** stay craftable by any rank once their tier opens: IE's `shaped_fluid` and `turn_and_copy`, Reliquary's alkahestry, RFTools' shape-card copies, Botania, EvilCraft and Numina specials, and the upgrades left as they are. Each needs an item that's already rank-locked, or is cosmetic (PROGRESSION_AUDIT.md section 2).
+    - **A scan of every crafting-table recipe at Tier 6** (4 December 2026, 16,935 recipes) found these with a Tier 5 or 6 result and no check: Reliquary's Mob Charm (its fragments also drop from mobs, so this one needs no rank-locked part), AE2's wireless terminal combining and upgrading (6 recipes), Mekanism's Chemical Injection Chamber upgrade, Alex's Caves' cave map, Mystical Agriculture's soul jar emptying, and IE's hammer crushing into another mod's ore dust (16 recipes). The Potato Press has none on purpose.
   - **Mods' crafting grids:** the Tinkers Crafting Station and Create's Blueprint refuse an unranked player (seen in game). AE2's crafting terminal hasn't been tried: the script finds its player through the open window. A grid that shows neither its window nor its player counts as an autocrafter and gives every result. Mekanism's QIO dashboard looks like one, read from its jar and not tried in game: it works out the result with no player attached. It's a Tier 10 item, so the risk is small.
   - **Machines not tried in game:** the Crafty Crate, Mechanical Crafter, Formulaic Assemblicator, Ender IO Crafter, Thermal's Sequential Fabricator, RFTools Crafters, AE2's assemblers, IE's Assembler and the Auto Project Table. Their jars show they use the recipe's check, but a machine could still lose ingredients when it gets an empty result. Try each with a recipe above catch-up and watch its ingredients. The Quark Crafter kept its ingredients.
   - **The Mechanical Press and Mechanical Crafter** use the same skip list as the Mixer, which was seen in game. They weren't tried themselves.

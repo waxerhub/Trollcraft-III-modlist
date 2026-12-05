@@ -585,6 +585,10 @@ const recipe = (id, type, out, json) => ({ id, type, baseType: type, out: out ? 
   getOriginalRecipeResult() { return this.out || EMPTY() }, json: JSON.stringify(json || {}),
   stage(s) { this.staged = s; return this }, modifyResult(cb) { this.gate = cb; return this } })
 const shapedJson = (result, key) => ({ pattern: ['EEE', 'E E', 'EEE'], key: key || { E: { item: 'mysticalagriculture:steeleaf_essence' } }, result })
+// Cucumber's gear-upgrade format, as Mystical Agriculture writes it: the piece below in the middle. wholeData is its
+// "transfer_nbt" (the old piece's whole data goes to the new one; without it, only its damage).
+const gearJson = (out, from, wholeData) => ({ type: 'cucumber:shaped_transfer_damage', transfer_nbt: wholeData ? true : undefined, pattern: [' G ', 'ISI', ' G '],
+  key: { G: { item: 'mysticalagriculture:prudentium_gemstone' }, I: { item: 'mysticalagriculture:prudentium_ingot' }, S: { item: from } }, result: { item: out } })
 // The rank a recipe's result check asks for: the lowest rank whose player gets the result.
 const probe = n => { const s = new Set(); for (let i = 1; i <= n; i++) s.add('potato_standing_' + i); return { stages: { has: x => s.has(x) } } }
 const gateTier = r => {
@@ -592,7 +596,7 @@ const gateTier = r => {
   // In the game a vanilla-format recipe ignores the check (seen on the test server, TEST_REPORT.md).
   if (!/^kubejs:/.test(typeof r.getType == 'function' ? r.getType() : r.type)) return null
   const res = stack('x:result', 1)
-  for (let n = 0; n <= 11; n++) { const pl = probe(n); if (r.gate({ getPlayer: () => pl, getMenu: () => null }, res) === res) return 'potato_standing_' + n }
+  for (let n = 0; n <= 11; n++) { const pl = probe(n); if (r.gate({ getPlayer: () => pl, getMenu: () => null, getWidth: () => 3, getHeight: () => 3, get: () => EMPTY() }, res) === res) return 'potato_standing_' + n }
   return 'never'
 }
 W.mockRecipes = [
@@ -624,6 +628,10 @@ W.mockRecipes = [
   recipe('mekanism:jetpack', 'mekanism:mek_data', null, shapedJson({ item: 'mekanism:jetpack' }, { E: { item: 'mekanism:ingot_steel' } })),
   recipe('mekanism:odd', 'mekanism:mek_data', null, shapedJson({ item: 'mekanism:odd_thing' }, { E: { type: 'forge:nbt', item: 'mekanism:x', nbt: '{a:1}' } })),
   recipe('mekanism:qio_drive_array', 'mekanism:mek_data', null, shapedJson({ item: 'mekanism:qio_drive_array' }, { E: { item: 'mekanism:ingot_steel' } })),
+  // Mystical Agriculture's essence gear, in Cucumber's gear-upgrade format: Inferium is Tier 5, Prudentium Tier 6
+  recipe('mysticalagriculture:gear/inferium_helmet', 'cucumber:shaped_transfer_damage', null, gearJson('mysticalagriculture:inferium_helmet', 'minecraft:iron_helmet', true)),
+  recipe('mysticalagriculture:gear/inferium_shears', 'cucumber:shaped_transfer_damage', null, gearJson('mysticalagriculture:inferium_shears', 'minecraft:shears', false)),
+  recipe('mysticalagriculture:gear/prudentium_helmet', 'cucumber:shaped_transfer_damage', null, gearJson('mysticalagriculture:prudentium_helmet', 'mysticalagriculture:inferium_helmet', true)),
   // for the in-game audit: a crafting-type recipe the rank check doesn't cover, and a machine that makes a sealed item
   recipe('thermal:crafting/fluid_thing', 'immersiveengineering:shaped_fluid', 'thermal:redstone_servo'),
   recipe('immersiveengineering:crafting/treated_wood_horizontal', 'immersiveengineering:shaped_fluid', 'immersiveengineering:treated_wood_horizontal', {}),
@@ -671,7 +679,40 @@ ok('Mekanism upgrades are left as they are: tier upgrades, factories, and anythi
 ok('... while the plain jetpack (from components) is rebuilt (Mekanism, rank 4)', !!added('mekanism:jetpack') && gateTier(added('mekanism:jetpack')) == 'potato_standing_4')
 ok('an ingredient only the mod understands: left as it is', !added('mekanism:odd') && removedIds().indexOf('mekanism:odd') < 0)
 ok('a recipe whose tier is still sealed is removed, not rebuilt (QIO drive array, Tier 10)', !added('mekanism:qio_drive_array') && removedIds().indexOf('mekanism:qio_drive_array') >= 0)
-ok('the log says what was rebuilt', W.logs.some(l => /Mod crafting recipes: 4 rebuilt with the rank check; 3 Mekanism upgrades left as they are; 2 skipped .*; 1 sealed/.test(l)), W.logs.filter(l => /Mod crafting/.test(l)).join(' | '))
+ok('the log says what was rebuilt', W.logs.some(l => /Mod crafting recipes: 6 rebuilt with the rank check; 3 Mekanism upgrades left as they are; 2 skipped .*; 1 sealed/.test(l)), W.logs.filter(l => /Mod crafting/.test(l)).join(' | '))
+// ----- Cucumber's gear-upgrade format: Mystical Agriculture's essence gear (no rank check until 2026-12-04) -----
+// The owner could craft Prudentium armour at Tier 6 without the rank. The rebuilt recipe checks the rank, then does
+// what Cucumber's does: the first damageable item in the grid gives the new piece its data.
+const infHelm = added('mysticalagriculture:gear/inferium_helmet'), infShears = added('mysticalagriculture:gear/inferium_shears')
+ok('an essence gear recipe is rebuilt with the same id, pattern, parts and result, and still mirrors (Inferium helmet)', !!infHelm && infHelm.mirror &&
+  infHelm.result.id == 'mysticalagriculture:inferium_helmet' && infHelm.pattern.join('|') == ' G |ISI| G ' && infHelm.key.S == 'minecraft:iron_helmet' &&
+  removedIds().indexOf('mysticalagriculture:gear/inferium_helmet') >= 0)
+ok('... and asks for its tier\'s rank (Inferium: Tier 5)', gateTier(infHelm) == 'potato_standing_5' && gateTier(infShears) == 'potato_standing_5', gateTier(infHelm) + ' ' + gateTier(infShears))
+ok('a tier still sealed is not rebuilt (Prudentium at Tier 5)', !added('mysticalagriculture:gear/prudentium_helmet'))
+// A grid slot as a script sees it: data is .nbt, never getTag() (CLAUDE.md).
+const oldPiece = (damageable, data, damage) => ({ id: 'x:old', count: 1, isEmpty: () => false, isDamageableItem: () => damageable,
+  nbt: data ? { copy: () => 'copy of ' + data } : null, getDamageValue: () => damage || 0 })
+const gridWith = (pl, items) => ({ getPlayer: () => pl, getMenu: () => null, getWidth: () => 3, getHeight: () => 3, get: i => items[i] || EMPTY() })
+const newPiece = () => { const o = { id: 'x:new', count: 1, isEmpty: () => false, data: null, damage: 0, setNbt(t) { o.data = t }, setDamageValue(d) { o.damage = d } }; return o }
+const gemSlot = oldPiece(false, 'gem data', 0), wornHelm = oldPiece(true, 'helmet data', 37), secondHelm = oldPiece(true, 'second data', 5)
+let made = newPiece()
+ok('with the rank, the new piece takes the old piece\'s whole data (enchantments, augments, damage)',
+  infHelm.gate(gridWith(probe(5), [null, gemSlot, null, null, wornHelm]), made) === made && made.data == 'copy of helmet data' && made.damage == 0, JSON.stringify(made))
+made = newPiece()
+ok('... from the first damageable item in the grid, as Cucumber picks it', infHelm.gate(gridWith(probe(5), [gemSlot, wornHelm, secondHelm]), made) === made && made.data == 'copy of helmet data')
+made = newPiece()
+ok('... and nothing is carried over when no part is damageable (Inferium from plain parts)', infHelm.gate(gridWith(probe(5), [gemSlot, gemSlot]), made) === made && made.data == null && made.damage == 0)
+made = newPiece()
+ok('without the rank there is no result, and the old piece is left alone', infHelm.gate(gridWith(probe(4), [null, gemSlot, null, null, wornHelm]), made).isEmpty() && made.data == null)
+made = newPiece()
+ok('no player (an autocrafter): no result', infHelm.gate(gridWith(null, [wornHelm]), made).isEmpty())
+made = newPiece()
+ok('a recipe without "transfer_nbt" carries only the damage over', infShears.gate(gridWith(probe(5), [wornHelm]), made) === made && made.damage == 37 && made.data == null, JSON.stringify(made))
+const nErr = errors().length
+made = newPiece()
+ok('an error while carrying the data over still gives the result, and is logged',
+  infHelm.gate(gridWith(probe(5), [{ id: 'x:odd', isEmpty: () => false, isDamageableItem: () => { throw new Error('boom') } }]), made) === made && errors().length == nErr + 1)
+W.logs = W.logs.filter(l => !/data of the old piece/.test(l))
 ok('no recipe is staged (stages would block autocrafters)', W.mockRecipes.every(r => !r.staged))
 // ----- vanilla-format recipes: the type switch -----
 const mockOf = id => W.mockRecipes.find(r => r.id == id)
@@ -711,6 +752,18 @@ ok('a result item that is not registered: left as it is, and no empty-result rec
 atTier(3)
 ok('Tier 3: Tier 1 is caught up (no check), Tiers 2 and 3 keep theirs', noCheckVanilla('create:crafting/kinetics/cogwheel') &&
   stagedOf('hexerei:mixing_cauldron') == 'potato_standing_2' && stagedOf('create:crafting/materials/brass_casing') == 'potato_standing_3')
+atTier(6)
+ok('Tier 6: Prudentium gear is rebuilt and asks for rank 6 (the hole the owner found), and Inferium still asks for rank 5',
+  gateTier(added('mysticalagriculture:gear/prudentium_helmet')) == 'potato_standing_6' && added('mysticalagriculture:gear/prudentium_helmet').key.S == 'mysticalagriculture:inferium_helmet' &&
+  gateTier(added('mysticalagriculture:gear/inferium_helmet')) == 'potato_standing_5', gateTier(added('mysticalagriculture:gear/prudentium_helmet')))
+ok('... and the Reprocessor\'s recipes for the four Tier 10 ingots are sealed by id; its other recipes are not',
+  ['cyanite_to_blutonium', 'blutonium_to_ludicrite', 'ludicrite_to_ridiculite', 'ridiculite_to_inanite'].every(n => remById('bigreactors:reprocessor/' + n)) &&
+  !remById('bigreactors:reprocessor/rossinite_to_insanite') && !remById('bigreactors:reprocessor/casing'))
+atTier(7)
+ok('Tier 7: Inferium gear is caught up, so Cucumber\'s own recipe stays (it carries the data over itself); Prudentium keeps its check',
+  !added('mysticalagriculture:gear/inferium_helmet') && removedIds().indexOf('mysticalagriculture:gear/inferium_helmet') < 0 &&
+  mockOf('mysticalagriculture:gear/inferium_helmet').getType() == 'cucumber:shaped_transfer_damage' &&
+  gateTier(added('mysticalagriculture:gear/prudentium_helmet')) == 'potato_standing_6')
 atTier(5)
 ok('Tier 5 again: the wrappers are fresh, so caught-up recipes are vanilla once more', noCheckVanilla('create:crafting/materials/brass_casing'))
 
@@ -1364,7 +1417,8 @@ const rep = W.files['kubejs/progression_audit.json']
 ok('the report is written, and the request cleared', !!rep && W.files['kubejs/progression_audit_request.json'].requested == 'false')
 ok('... it lists a crafting-type recipe above catch-up without the rank check, and not one below (IE treated wood, Tier 3)', rep && rep.ungatedCraftingRecipes.some(x => x.id == 'thermal:crafting/fluid_thing' && x.tier == 5) && !rep.ungatedCraftingRecipes.some(x => x.id == 'immersiveengineering:crafting/treated_wood_horizontal'), JSON.stringify(rep && rep.ungatedCraftingRecipes))
 ok('... and a recipe that still makes a sealed item, unseen by KubeJS', rep && rep.sealedItemsStillMade.some(x => x.id == 'somemod:machine/manyullyn_maker' && x.tier == 8 && x.kubejsSeesIt === false))
-ok('... and the counts (rank-checked recipes per tier, conversions)', rep && rep.gatedByTier[5] >= 1 && rep.converted.done == 4)
+ok('... and the counts (rank-checked recipes per tier, conversions)', rep && rep.gatedByTier[5] >= 1 && rep.converted.done == 6)
+ok('... the essence gear recipes are no longer on the list of crafting recipes without a rank check', rep && !rep.ungatedCraftingRecipes.some(x => /^mysticalagriculture:gear\//.test(x.id)), JSON.stringify(rep && rep.ungatedCraftingRecipes))
 ok('the log has the audit summary', W.logs.some(l => /Audit \(tier 5, \d+ recipes\)/.test(l)))
 // ----- /bloodpool gatecheck: what the game holds, not what the script tried -----
 cmd('bloodpool gatecheck', bo); ok('/bloodpool gatecheck is op-only', lastReply() == 'DENIED')

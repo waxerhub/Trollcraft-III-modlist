@@ -2,6 +2,8 @@
 
 > **Note (pack change):** ProjectE has since been removed from the pack, together with AppliedE and Tinkers' EMC, which needed it. Mentions of them below describe the old pack.
 
+> **Note (5 December 2026):** Mystical Agriculture's crops now grow only as AgriCraft plants, and Thermal's Phytogenic Insolator recipes for its seeds are removed (`tools/kubejs/AGRICRAFT_ONLY.md`). Where a Mystical Agriculture seed or essence below is "also made by Thermal", that route is closed.
+
 Which items to disable or change to make progression harder. Read from the recipes in the pack's 38 progression-mod jars (default recipes).
 The searchable version of this list is published as a page; this file has the same data.
 

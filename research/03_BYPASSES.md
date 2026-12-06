@@ -87,6 +87,9 @@ per-tier list — see `TIER_PROPOSAL.md` §3.
 farmland. Not a bypass by itself — but once both mods are open, essence production is effectively
 unlimited, so the recipe-id removals above have to be in place before Thermal opens.
 
+**Closed 5 December 2026:** `agricraft_only.js` removes these recipes (106 were loaded on the test server), and
+Mystical Agriculture's crops grow only as AgriCraft plants. See `tools/kubejs/AGRICRAFT_ONLY.md`.
+
 ---
 
 ## 2. Tinkers' end-game alloys — four independent cross-mod routes each

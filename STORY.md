@@ -244,6 +244,7 @@ Technoblade's Potato War, revived. **The Pool decides what the server can make; 
   - **The numbers never change; what they count does.** From then on the ranks, upgrade-tree nodes and tithe of Tiers 6–8 count **Enchanted Potatoes**, and of Tiers 9–12 **Enchanted Baked Potatoes**. Dragonsteel's "500,000" was always 500,000 Enchanted Baked Potatoes. Until the reveal the quest book shows the late numbers without a unit and hides those nodes' details.
   - **Hypixel's ratios:** the **Potato Press** (craftable from Tier 5) turns 160 potatoes into an Enchanted Potato, and the **Potato Oven** (Tier 8) turns 160 Enchanted Potatoes into an Enchanted Baked Potato (25,600 potatoes). They work with hoppers, pipes and AE2.
   - **Ranks 9–11 are out of reach by design** (billions of potatoes). Catch-up still brings each tier to everyone two tiers later, and Full Measure opens everything.
+  - **The war chest also keeps the Minister asleep** (owner decision, 9 December 2026; how is proposed): each day's offerings are his supper. See "Potatoes hold him at bay" under the Minister.
 - **The upgrade tree** ✅ (`part2/potato_tree.js` + FTB Quests, see [POTATO_TREE.md](tools/kubejs/POTATO_TREE.md)): Hypixel-style branches on top of the ranks (owner decisions).
   - **The book:** an FTB Quests chapter group, "Techno's Potato War": The Ranks, Tinkers' Smithy, Logistics, Autocrafting and Farms.
   - **Nodes** cost potatoes plus branch items. The potatoes count toward rank.
@@ -354,7 +355,7 @@ Technoblade's Potato War, revived. **The Pool decides what the server can make; 
 38. **Shrine Raids:** each relic restored brings Inspectors down on the Shrine. ✅ (`part2/shrine.js`, 2026-11-20: 10 seconds after, Inspectors in diamond on the ring round the Shrine, one per player near it, 3 to 10)
 
 ### Act III: The Seizure
-39. **The Confiscation:** the Ministry "seizes" a relic in a scripted event. Only the Shrine's progress is at stake, never players' items. 🔨
+39. **The Confiscation:** the Ministry "seizes" a relic in a scripted event. Only the Shrine's progress is at stake, never players' items. Proposed (9 December 2026): it's the Minister's dessert, the first time his hunger reaches Starving (see "Potatoes hold him at bay" under the Minister). 🔨
 40. **The Outpost Raid:** players storm a Ministry outpost to take it back. 🔨
 
 ### Act IV: Project Chaos
@@ -430,11 +431,28 @@ Starts at Blood Pool Tier 12. **The twelfth seal isn't the end of Part II; it be
   - *TBD:* the pet's name, and what his waking leads to beyond the lair (below).
 - **The Otherside is the Minister's lair** (owner decision, 28 November 2026: option A of three; the others were the Otherside as the Ministry's Deep Archive, or as the pipe of its siphon). Deeper and Darker's dimension becomes a central plot point and much more lethal (`part2/otherside.js`, see [OTHERSIDE.md](tools/kubejs/OTHERSIDE.md)).
   - **The pet is the Warden:** Records Security since the dragon died (the Deep Records). Players killed Wardens for the Heart of the Deep that opens the Otherside: that was "the pet attacked". Looting the ancient cities was "its house assaulted and looted, down to the last treat".
-  - **The Minister sleeps below the buried old world,** in the Otherside. Woken, and hungry, he has been drinking the Blood Pool from underneath ("Something on the other side has learned the taste of it"): a third leak beside the Purges' Tithe and the Harvest. *For now only told, never taken from the Pool: a real drain would be a balance call.*
+  - **The Minister sleeps below the buried old world,** in the Otherside. Woken, and hungry, he has been drinking the Blood Pool from underneath ("Something on the other side has learned the taste of it"): a third leak beside the Purges' Tithe and the Harvest. *For now only told, never taken from the Pool: a real drain would be a balance call.* Potatoes put him back to sleep (since 9 December, "Potatoes hold him at bay", below).
   - **Goruk's people dug the ancient cities.** Their carvings answered him ("Speak, and receive your lineage once again"). The Minister wants the one witness who can read what the Ministry buried.
   - **Act III moves there:** the Seizure (#39) carries a relic down into the Otherside, and the Outpost Raid (#40) becomes a raid on the Minister's deep outpost. His full reveal stays parked, with the Citadel.
   - **The Otherside listens:** it hunts the noisy, for the Minister. Its monsters are tougher, Stalkers stalk, and Elites carry pay; the Stalker and each player's first Warden pay Drops of Blood, and the Deep Records turn up in its temples.
   - *TBD (owner):* how the Seizure plays out, what the deep outpost is (a built structure, or a temple taken over), Goruk's part (a guide, a target, or both), and whether the Pool really drains while the Minister feeds.
+- **Potatoes hold him at bay** (owner decision, 9 December 2026: "the Minister can be held at bay with potatoes"). It comes with the release that adds Create: Enchantable Machinery, whose Mechanical Harvester takes Fortune, and with the story update of his awakening and hunger. *Only the decision is the owner's so far; everything below it is proposed.*
+  - **Why he slept:** potatoes fill him and feed him nothing. The Inspectors hoarded Technoblade's own potatoes for one mouth, his: the Potato King's Potatoes ("Hoarded by the Inspectors"), and the order overheard on the Shrine night, "keep the potatoes where they are". Full of them, he dozed below the buried old world.
+  - **Why he woke:** the players emptied his larder. The Shrine night took the King's Potatoes back, and his pet's house was looted "down to the last treat" (the first sign). On an empty plate he woke, and with no potatoes he drinks the Pool from underneath. Blood, unlike potatoes, does feed him.
+  - **Why the war chest matters:** the Blood God throws him Techno's potatoes from the war chest: "Let him eat potatoes. They fill him, and feed him nothing." It's the Tier 5 reveal made plain ("my power is all that holds back the Ministry. Every seal you break wakes more of it, and it is hungry"): every potato offered keeps the Minister asleep a little longer.
+  - **The Minister's Supper** (a new script, not built):
+    - **Each day at 4 am Central,** when the tithe quota reopens, the Blood God throws him the day's offerings: everything anyone gave Techno's war chest (`/potatowar offer` and tree payments), at its worth. Nothing extra is taken: those potatoes still count toward Potato Standing, so feeding him and ranking up are the same act.
+    - **The ration** grows with each seal broken (*placeholder:* sized from the server's real daily offerings, so a server that keeps offering keeps him asleep).
+    - **His hunger** has four states. Each day short of the ration moves him one up; each fed day, one down:
+      - **Asleep:** nothing happens.
+      - **Stirring:** a sign at the reset (the fork on the empty plate), and the Otherside listens harder: alarms fade more slowly.
+      - **Hungry:** he sends Inspectors up to fetch his supper, a patrol at each player in the Overworld, carrying Enchanted Potatoes. *Owner's call:* he also drinks a little of the Pool, never below the open tier.
+      - **Starving:** he comes up for dessert. The first time, that's the Seizure (Act III, #39); after that, a raid on the Shrine.
+    - **Seen by everyone:** `/potatowar` shows his state and the day's supper so far, and each reset is told in the signs' unsigned voice and by the Blood God.
+  - **A treat for the pet** (in `otherside.js`, not built): in the Otherside, a dropped Enchanted Potato is caught by something below, and the dropper's alarm falls by 25, once a minute. An Enchanted Baked Potato empties it.
+  - **The sixth sign** (draft, for the release): unsigned, in the same style. Below, a cupboard door opens: empty. Another: empty. Then a long, slow sniff, up toward the fields. It ends: *"The Minister smells potatoes."* With it (optional): the Sniffer's scenting sound, pitched low.
+  - **The Blood God answers** (draft, the same day): *"He smells my potatoes. Let him eat them. They fill him, and feed him nothing. Keep my war chest full, and he sleeps. Let it run thin, and he comes up for dessert."*
+  - *TBD (owner):* the ration at each tier, what each state does (and whether the Pool really drains), whether the Seizure waits for Starving or runs when ops choose, and the treat.
 - **The Minister:** a troll war with phases.
   - **The Minister's tricks:** fake deaths ("he's dead!" … "Phase 2"), hotbar swaps, a Cursed Food buffet, a decoy Minister, and a paperwork phase.
   - **The players' weapon:** trolls landed on him do real damage.
@@ -503,7 +521,7 @@ Starts at Blood Pool Tier 12. **The twelfth seal isn't the end of Part II; it be
   - where the vessel is kept;
   - whether the puppet's decrees are op-run or scripted.
 - **The Castellan:** her loyalty stays unconfirmed, unless she wants a story arc later (e.g. a double-agent turn in Act III, the Seizure).
-- **The Minister's waking** (signs on 2026-11-27 and 2026-11-28): decided on 2026-11-28 that the Otherside is his lair, the pet is the Warden, he hungers for the Blood Pool, and Goruk descends from the builders of the ancient cities (see "The Otherside is the Minister's lair"). Still open: the pet's name, how the Seizure plays out, what the deep outpost is, Goruk's part, whether the Pool really drains, and his reveal (still parked, with the Citadel).
+- **The Minister's waking** (signs on 2026-11-27 and 2026-11-28): decided on 2026-11-28 that the Otherside is his lair, the pet is the Warden, he hungers for the Blood Pool, and Goruk descends from the builders of the ancient cities (see "The Otherside is the Minister's lair"). Still open: the pet's name, how the Seizure plays out, what the deep outpost is, Goruk's part, whether the Pool really drains, and his reveal (still parked, with the Citadel). Since 9 December potatoes hold him at bay; still open there: the Supper's ration, what each hunger state does, the Seizure's trigger and the treat.
 - **Part II tiers:** decided (see BLOOD_POOL.md). Still to check on the server: Thermal's machine-frame recipes in JEI, the AlmostUnified config, and a Dragon Heart drop before Tier 10.
 - **The Potato War:**
   - tune the rank thresholds and the black market locks after a week of Part II;
